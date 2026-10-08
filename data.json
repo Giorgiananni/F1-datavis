@@ -1,0 +1,53 @@
+{
+  "year": 2020,
+  "event": "Emilia Romagna Grand Prix",
+  "date": "01-11-2020",
+  "drivers": [
+    "44",
+    "77",
+    "3",
+    "26",
+    "16",
+    "11",
+    "55",
+    "4",
+    "7",
+    "99",
+    "6",
+    "5",
+    "18",
+    "8",
+    "23",
+    "63",
+    "33",
+    "20",
+    "31",
+    "10"
+  ],
+  "session info": {
+    "Meeting": {
+      "Key": 1057,
+      "Name": "Emilia Romagna Grand Prix",
+      "Location": "Imola",
+      "Country": {
+        "Key": 13,
+        "Code": "ITA",
+        "Name": "Italy"
+      },
+      "Circuit": {
+        "Key": 6,
+        "ShortName": "Imola"
+      }
+    },
+    "ArchiveStatus": {
+      "Status": "Generating"
+    },
+    "Key": 5904,
+    "Type": "Race",
+    "Name": "Race",
+    "StartDate": "2020-11-01 13:10:00",
+    "EndDate": "2020-11-01 15:10:00",
+    "GmtOffset": "1:00:00",
+    "Path": "2020/2020-11-01_Emilia_Romagna_Grand_Prix/2020-11-01_Race/"
+  }
+}
