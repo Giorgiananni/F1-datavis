@@ -8,8 +8,9 @@ _races.json and track.json are the same for all the years, race.json, drivers.js
 - track.json - data about the Imola track: name, location, country, lapLenghtMeasured, x and y outline coordinates, corners coordinates, number, letter, angle, distance
 - race.json - single json file for each race: year, round, name, date, totalLaps, t0date, results (DriverId, abbreviation, fullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds), winnerFastestLap (DriverId, name, lapNumber, lapTime, compound), weather (time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed), LapWeather (LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed), raceControlMessages (time, category, message,status,flag,scope,sector,racingnumber,lap), trackStatus (time,status,message), sessionStatus (time, status)
 
-## da fare
-- drivers.json - fastestLaps (name, lapNumber, lapTime, compound, telemetry, speed, throttle, brake, rpm, gear), pitStops (driverId, code, stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter)
+## to do
+- fix race.json : missing 2024 and 2025 (don't know why)
+- create drivers.json - fastestLaps (name, lapNumber, lapTime, compound, telemetry, speed, throttle, brake, rpm, gear), pitStops (driverId, code, stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter)
   _TO CHECK PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
 
 
