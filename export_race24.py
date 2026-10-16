@@ -100,7 +100,7 @@ def openf1_race_control(session_key):
         "Scope": raw["scope"],
         "Sector": raw["sector"].astype("float64"),
         "RacingNumber": raw["driver_number"].apply(lambda x: None if pd.isna(x) else str(int(x))),
-        "Lap": raw["lap_number"].astype("float64"),
+        "Lap": raw["lap_number"].astype("int64"),
     }).sort_values("Time").reset_index(drop=True)
     return df
 
@@ -163,7 +163,6 @@ def export_year(year):
         "name": session.event["EventName"],
         "date": session.date.strftime("%Y-%m-%d"),
         "totalLaps": int(session.total_laps),
-        "t0date": t0date.isoformat(),                      
         "results": results,
         "winnerFastestLap": winner_fastest_lap,
         "weather": weather,

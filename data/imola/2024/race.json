@@ -4,7 +4,6 @@
   "name": "Emilia Romagna Grand Prix",
   "date": "2024-05-19",
   "totalLaps": 63,
-  "t0date": "2024-05-19T12:07:39.986000",
   "results": [
     {
       "DriverId": "max_verstappen",
@@ -1447,7 +1446,7 @@
       "Scope": "Track",
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:30:00.000",
@@ -1458,7 +1457,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:32:58.000",
@@ -1469,7 +1468,7 @@
       "Scope": "Sector",
       "Sector": 14.0,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:33:01.000",
@@ -1480,7 +1479,7 @@
       "Scope": "Sector",
       "Sector": 14.0,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:33:05.000",
@@ -1491,7 +1490,7 @@
       "Scope": "Sector",
       "Sector": 14.0,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:33:08.000",
@@ -1502,7 +1501,7 @@
       "Scope": "Sector",
       "Sector": 14.0,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:33:43.000",
@@ -1513,7 +1512,7 @@
       "Scope": "Sector",
       "Sector": 14.0,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:33:45.000",
@@ -1524,7 +1523,7 @@
       "Scope": "Sector",
       "Sector": 14.0,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:45:07.000",
@@ -1535,7 +1534,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T12:57:03.000",
@@ -1546,7 +1545,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T13:03:16.593",
@@ -1557,7 +1556,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T13:03:17.000",
@@ -1568,7 +1567,7 @@
       "Scope": "Track",
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 1.0
+      "Lap": 1
     },
     {
       "Time": "2024-05-19T13:04:52.000",
@@ -1579,7 +1578,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 2.0
+      "Lap": 2
     },
     {
       "Time": "2024-05-19T13:16:42.000",
@@ -1590,7 +1589,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 10.0
+      "Lap": 10
     },
     {
       "Time": "2024-05-19T13:17:02.000",
@@ -1601,7 +1600,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 11.0
+      "Lap": 11
     },
     {
       "Time": "2024-05-19T13:17:57.000",
@@ -1612,7 +1611,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 11.0
+      "Lap": 11
     },
     {
       "Time": "2024-05-19T13:18:08.000",
@@ -1623,7 +1622,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 12.0
+      "Lap": 12
     },
     {
       "Time": "2024-05-19T13:19:56.000",
@@ -1634,7 +1633,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 13.0
+      "Lap": 13
     },
     {
       "Time": "2024-05-19T13:24:45.000",
@@ -1645,7 +1644,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 16.0
+      "Lap": 16
     },
     {
       "Time": "2024-05-19T13:26:19.000",
@@ -1656,7 +1655,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 18.0
+      "Lap": 18
     },
     {
       "Time": "2024-05-19T13:28:00.000",
@@ -1667,7 +1666,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 19.0
+      "Lap": 19
     },
     {
       "Time": "2024-05-19T13:31:32.000",
@@ -1678,7 +1677,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 21.0
+      "Lap": 21
     },
     {
       "Time": "2024-05-19T13:31:58.000",
@@ -1689,7 +1688,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 22.0
+      "Lap": 22
     },
     {
       "Time": "2024-05-19T13:32:49.000",
@@ -1700,7 +1699,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 22.0
+      "Lap": 22
     },
     {
       "Time": "2024-05-19T13:34:26.000",
@@ -1711,7 +1710,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 24.0
+      "Lap": 24
     },
     {
       "Time": "2024-05-19T13:34:34.000",
@@ -1722,7 +1721,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "1",
-      "Lap": 24.0
+      "Lap": 24
     },
     {
       "Time": "2024-05-19T13:35:32.000",
@@ -1733,7 +1732,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 24.0
+      "Lap": 24
     },
     {
       "Time": "2024-05-19T13:38:24.000",
@@ -1744,7 +1743,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 26.0
+      "Lap": 26
     },
     {
       "Time": "2024-05-19T13:39:15.000",
@@ -1755,7 +1754,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 27.0
+      "Lap": 27
     },
     {
       "Time": "2024-05-19T13:39:20.000",
@@ -1766,7 +1765,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 27.0
+      "Lap": 27
     },
     {
       "Time": "2024-05-19T13:43:29.000",
@@ -1777,7 +1776,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 30.0
+      "Lap": 30
     },
     {
       "Time": "2024-05-19T13:46:25.000",
@@ -1788,7 +1787,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 32.0
+      "Lap": 32
     },
     {
       "Time": "2024-05-19T13:47:15.000",
@@ -1799,7 +1798,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 33.0
+      "Lap": 33
     },
     {
       "Time": "2024-05-19T13:50:51.000",
@@ -1810,7 +1809,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 35.0
+      "Lap": 35
     },
     {
       "Time": "2024-05-19T13:51:12.000",
@@ -1821,7 +1820,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 36.0
+      "Lap": 36
     },
     {
       "Time": "2024-05-19T13:53:08.000",
@@ -1832,7 +1831,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "24",
-      "Lap": 37.0
+      "Lap": 37
     },
     {
       "Time": "2024-05-19T13:54:14.000",
@@ -1843,7 +1842,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 38.0
+      "Lap": 38
     },
     {
       "Time": "2024-05-19T13:55:43.000",
@@ -1854,7 +1853,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 39.0
+      "Lap": 39
     },
     {
       "Time": "2024-05-19T13:57:00.000",
@@ -1865,7 +1864,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 40.0
+      "Lap": 40
     },
     {
       "Time": "2024-05-19T13:58:00.000",
@@ -1876,7 +1875,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 41.0
+      "Lap": 41
     },
     {
       "Time": "2024-05-19T13:58:50.000",
@@ -1887,7 +1886,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 41.0
+      "Lap": 41
     },
     {
       "Time": "2024-05-19T14:00:58.000",
@@ -1898,7 +1897,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "20",
-      "Lap": 43.0
+      "Lap": 43
     },
     {
       "Time": "2024-05-19T14:00:59.000",
@@ -1909,7 +1908,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 43.0
+      "Lap": 43
     },
     {
       "Time": "2024-05-19T14:01:43.000",
@@ -1920,7 +1919,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "24",
-      "Lap": 43.0
+      "Lap": 43
     },
     {
       "Time": "2024-05-19T14:03:19.000",
@@ -1931,7 +1930,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 45.0
+      "Lap": 45
     },
     {
       "Time": "2024-05-19T14:04:10.000",
@@ -1942,7 +1941,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "31",
-      "Lap": 45.0
+      "Lap": 45
     },
     {
       "Time": "2024-05-19T14:04:44.000",
@@ -1953,7 +1952,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 46.0
+      "Lap": 46
     },
     {
       "Time": "2024-05-19T14:05:11.000",
@@ -1964,7 +1963,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 46.0
+      "Lap": 46
     },
     {
       "Time": "2024-05-19T14:07:06.000",
@@ -1975,7 +1974,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "31",
-      "Lap": 47.0
+      "Lap": 47
     },
     {
       "Time": "2024-05-19T14:07:28.000",
@@ -1986,7 +1985,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 48.0
+      "Lap": 48
     },
     {
       "Time": "2024-05-19T14:07:34.000",
@@ -1997,7 +1996,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "31",
-      "Lap": 48.0
+      "Lap": 48
     },
     {
       "Time": "2024-05-19T14:08:09.000",
@@ -2008,7 +2007,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 48.0
+      "Lap": 48
     },
     {
       "Time": "2024-05-19T14:08:26.000",
@@ -2019,7 +2018,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "20",
-      "Lap": 48.0
+      "Lap": 48
     },
     {
       "Time": "2024-05-19T14:08:29.000",
@@ -2030,7 +2029,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 48.0
+      "Lap": 48
     },
     {
       "Time": "2024-05-19T14:09:01.000",
@@ -2041,7 +2040,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "24",
-      "Lap": 49.0
+      "Lap": 49
     },
     {
       "Time": "2024-05-19T14:10:31.000",
@@ -2052,7 +2051,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "20",
-      "Lap": 50.0
+      "Lap": 50
     },
     {
       "Time": "2024-05-19T14:10:56.000",
@@ -2063,7 +2062,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "31",
-      "Lap": 50.0
+      "Lap": 50
     },
     {
       "Time": "2024-05-19T14:11:04.000",
@@ -2074,7 +2073,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 50.0
+      "Lap": 50
     },
     {
       "Time": "2024-05-19T14:11:08.000",
@@ -2085,7 +2084,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "3",
-      "Lap": 50.0
+      "Lap": 50
     },
     {
       "Time": "2024-05-19T14:11:43.000",
@@ -2096,7 +2095,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 51.0
+      "Lap": 51
     },
     {
       "Time": "2024-05-19T14:12:17.000",
@@ -2107,7 +2106,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "24",
-      "Lap": 51.0
+      "Lap": 51
     },
     {
       "Time": "2024-05-19T14:12:49.000",
@@ -2118,7 +2117,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "27",
-      "Lap": 52.0
+      "Lap": 52
     },
     {
       "Time": "2024-05-19T14:13:04.000",
@@ -2129,7 +2128,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "23",
-      "Lap": 52.0
+      "Lap": 52
     },
     {
       "Time": "2024-05-19T14:13:14.000",
@@ -2140,7 +2139,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "31",
-      "Lap": 52.0
+      "Lap": 52
     },
     {
       "Time": "2024-05-19T14:13:40.000",
@@ -2151,7 +2150,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "3",
-      "Lap": 52.0
+      "Lap": 52
     },
     {
       "Time": "2024-05-19T14:14:10.000",
@@ -2162,7 +2161,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 53.0
+      "Lap": 53
     },
     {
       "Time": "2024-05-19T14:14:21.000",
@@ -2173,7 +2172,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "14",
-      "Lap": 53.0
+      "Lap": 53
     },
     {
       "Time": "2024-05-19T14:14:42.000",
@@ -2184,7 +2183,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 53.0
+      "Lap": 53
     },
     {
       "Time": "2024-05-19T14:14:48.000",
@@ -2195,7 +2194,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "27",
-      "Lap": 53.0
+      "Lap": 53
     },
     {
       "Time": "2024-05-19T14:15:04.000",
@@ -2206,7 +2205,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "3",
-      "Lap": 53.0
+      "Lap": 53
     },
     {
       "Time": "2024-05-19T14:16:05.000",
@@ -2217,7 +2216,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "27",
-      "Lap": 54.0
+      "Lap": 54
     },
     {
       "Time": "2024-05-19T14:16:52.000",
@@ -2228,7 +2227,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "22",
-      "Lap": 55.0
+      "Lap": 55
     },
     {
       "Time": "2024-05-19T14:17:35.000",
@@ -2239,7 +2238,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "22",
-      "Lap": 55.0
+      "Lap": 55
     },
     {
       "Time": "2024-05-19T14:19:17.000",
@@ -2250,7 +2249,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 56.0
+      "Lap": 56
     },
     {
       "Time": "2024-05-19T14:19:31.000",
@@ -2261,7 +2260,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "14",
-      "Lap": 57.0
+      "Lap": 57
     },
     {
       "Time": "2024-05-19T14:19:47.000",
@@ -2272,7 +2271,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "3",
-      "Lap": 57.0
+      "Lap": 57
     },
     {
       "Time": "2024-05-19T14:20:00.000",
@@ -2283,7 +2282,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "22",
-      "Lap": 57.0
+      "Lap": 57
     },
     {
       "Time": "2024-05-19T14:20:06.000",
@@ -2294,7 +2293,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 57.0
+      "Lap": 57
     },
     {
       "Time": "2024-05-19T14:20:22.000",
@@ -2305,7 +2304,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 57.0
+      "Lap": 57
     },
     {
       "Time": "2024-05-19T14:20:45.000",
@@ -2316,7 +2315,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "24",
-      "Lap": 58.0
+      "Lap": 58
     },
     {
       "Time": "2024-05-19T14:21:08.000",
@@ -2327,7 +2326,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "27",
-      "Lap": 58.0
+      "Lap": 58
     },
     {
       "Time": "2024-05-19T14:21:20.000",
@@ -2338,7 +2337,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "20",
-      "Lap": 58.0
+      "Lap": 58
     },
     {
       "Time": "2024-05-19T14:21:27.000",
@@ -2349,7 +2348,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 58.0
+      "Lap": 58
     },
     {
       "Time": "2024-05-19T14:21:33.000",
@@ -2360,7 +2359,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "31",
-      "Lap": 58.0
+      "Lap": 58
     },
     {
       "Time": "2024-05-19T14:21:56.000",
@@ -2371,7 +2370,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 58.0
+      "Lap": 58
     },
     {
       "Time": "2024-05-19T14:25:15.000",
@@ -2382,7 +2381,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "22",
-      "Lap": 61.0
+      "Lap": 61
     },
     {
       "Time": "2024-05-19T14:25:16.000",
@@ -2393,7 +2392,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 61.0
+      "Lap": 61
     },
     {
       "Time": "2024-05-19T14:25:41.000",
@@ -2404,7 +2403,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "3",
-      "Lap": 61.0
+      "Lap": 61
     },
     {
       "Time": "2024-05-19T14:26:20.000",
@@ -2415,7 +2414,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "2",
-      "Lap": 62.0
+      "Lap": 62
     },
     {
       "Time": "2024-05-19T14:26:53.000",
@@ -2426,7 +2425,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 62.0
+      "Lap": 62
     },
     {
       "Time": "2024-05-19T14:26:58.000",
@@ -2437,7 +2436,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 62.0
+      "Lap": 62
     },
     {
       "Time": "2024-05-19T14:27:02.000",
@@ -2448,7 +2447,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "14",
-      "Lap": 62.0
+      "Lap": 62
     },
     {
       "Time": "2024-05-19T14:27:06.000",
@@ -2459,7 +2458,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "27",
-      "Lap": 62.0
+      "Lap": 62
     },
     {
       "Time": "2024-05-19T14:27:09.000",
@@ -2470,7 +2469,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "10",
-      "Lap": 62.0
+      "Lap": 62
     },
     {
       "Time": "2024-05-19T14:27:30.000",
@@ -2481,7 +2480,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 63.0
+      "Lap": 63
     },
     {
       "Time": "2024-05-19T14:28:42.000",
@@ -2492,7 +2491,7 @@
       "Scope": "Track",
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 63.0
+      "Lap": 63
     },
     {
       "Time": "2024-05-19T14:28:42.051",
@@ -2503,7 +2502,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 63.0
+      "Lap": 63
     },
     {
       "Time": "2024-05-19T14:28:50.000",
@@ -2514,7 +2513,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "14",
-      "Lap": 63.0
+      "Lap": 63
     },
     {
       "Time": "2024-05-19T14:28:51.000",
@@ -2525,7 +2524,7 @@
       "Scope": null,
       "Sector": null,
       "RacingNumber": null,
-      "Lap": 63.0
+      "Lap": 63
     },
     {
       "Time": "2024-05-19T14:28:59.000",
@@ -2536,7 +2535,7 @@
       "Scope": "Driver",
       "Sector": null,
       "RacingNumber": "77",
-      "Lap": 63.0
+      "Lap": 63
     }
   ],
   "trackStatus": [
