@@ -1,8 +1,10 @@
-#additional methods: to_naive_utc(series), openf1_weather(session_key, t0date), openf1_race_control(session_key)
+#additional methods: to_naive_utc(series), openf1_weather(session_key, t0date), 
+# openf1_race_control(session_key), lap_weather(winner_laps, weather_df):
 
 import json
 import os
 import traceback
+import numpy as np
 
 import fastf1
 import pandas as pd
@@ -104,6 +106,35 @@ def openf1_race_control(session_key):
     }).sort_values("Time").reset_index(drop=True)
     return df
 
+# take the lap mid point time (if the start time is missing, estimate by subtracting the median 
+# lap time from the end time) then for each lap, estimates the weather measurement at the
+# lap's midpoint for the 4 variables, rainfall is the maximum of the samples between the lap start and end 
+
+def lap_weather(winner_laps, weather_df):
+    """Per-lap weather for the winner's laps: interpolated at lap midpoint"""
+    laps = winner_laps.sort_values("LapNumber").set_index("LapNumber")
+    end = laps["Time"].dt.total_seconds()
+    start = laps["LapStartTime"].dt.total_seconds()
+    start = start.fillna(end.shift(1))               # lap 1 / missing starts
+    start = start.fillna(end - end.diff().median()) 
+    mid = (start + end) / 2
+
+    w = weather_df.sort_values("Time").reset_index(drop=True)
+    t = w["Time"].to_numpy()
+    rain = w["Rainfall"].to_numpy()
+
+    out = pd.DataFrame({"LapNumber": end.index.astype(int)})
+    for col in ["AirTemp", "TrackTemp", "Humidity", "WindSpeed"]:
+        out[col] = np.round(np.interp(mid.to_numpy(), t, w[col].to_numpy()), 2)
+
+    rainfall = []
+    for s, e in zip(start.to_numpy(), end.to_numpy()):
+        i0 = max(np.searchsorted(t, s, side="right") - 1, 0)  # sample in effect at lap start
+        i1 = np.searchsorted(t, e, side="right")              # samples up to lap end
+        rainfall.append(int(rain[i0:max(i1, i0 + 1)].max()))
+    out["Rainfall"] = rainfall
+
+    return out[["LapNumber", "AirTemp", "TrackTemp", "Humidity", "Rainfall", "WindSpeed"]]
 
 # year
 def export_year(year):
@@ -124,7 +155,6 @@ def export_year(year):
     results.loc[results.index[0], "TotalTimeSeconds"] = round(winner_total, 3)
     results = json.loads(results.to_json(orient="records"))
 
-    weather = columns_as_lists(openf1_weather(session_key, t0date))
     rc_df = openf1_race_control(session_key)
     messages = json.loads(rc_df.to_json(orient="records", date_format="iso"))
 
@@ -140,6 +170,11 @@ def export_year(year):
         "compound": None if pd.isna(fastest["Compound"]) else fastest["Compound"],
     }
 
+    #weather and lap weather from OpenF1, converted to FastF1 format
+    weather_df = openf1_weather(session_key, t0date)
+    weather = columns_as_lists(weather_df)
+    lap_weather_df = lap_weather(winner_laps, weather_df)
+    lapWeather = columns_as_lists(lap_weather_df)
 
 
     try:
@@ -166,7 +201,7 @@ def export_year(year):
         "results": results,
         "winnerFastestLap": winner_fastest_lap,
         "weather": weather,
-        "lapWeather": None,
+        "lapWeather": lapWeather,
         "raceControlMessages": messages,
         "trackStatus": track_status,
         "sessionStatus": session_status,
