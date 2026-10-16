@@ -11,8 +11,8 @@ _races.json and track.json are the same for all the years, race.json, drivers.js
 
 ## hypotetical workflow
 1. the main page loads track.json and races.json, showing the track and year selector
-2. once the year is selected (shown by races.json) drivers.json shows all the drivers for that specific year
-3. once the driver is selected (read values in drivers.json) telemetry.json shows the relative information
+2. once the year is selected (shown by races.json) load race.json and drivers.json for that specific year 
+3. once the driver is selected (read values in race.json) telemetry.json shows the relative information
 
 ## problems with the data
 race.json for 2024 and 2025 fasf1 is missing data:
@@ -33,12 +33,15 @@ mapping data fastf1-openf1
 | raceControlMessages  | /race_control  | convert driver_number to string|
 | totalLaps            | /lap           | max of lap_number                 |
 |                      |                |                                |
+|lap_weather   | doesn't exist | interpolate data** |
 | raceControlMessages.Status  | doesn't exist | set to null |
-|lap_weather   | doesn't exist | need to be calculated |
+
 
 
 
 *fastf1 time is based on t0date value which is the zero of the live timing clock. OpenF1 doesn't have the same exact value, but has date_start which is the scheduled start. As we have the t0date value for all the years, we will use the FastF1 t0date as the reference and compute, where needed, the OpenF1 time as _date - t0date_.
+
+**Weather data is interpolated at the midpoint of each lap to estimate the weather conditions for that lap. Rainfall (0/1) is handled separately, checking whether rain occurred at any point during the lap
 
 
 2025
@@ -47,6 +50,7 @@ mapping data fastf1-openf1
 | sessionStatus        | doesn't exist  | 
 
 ## to do
-- fix race.json :  2024 lap_weather and 2025 all -merge with openf1
-- create drivers.json - fastestLaps (name, lapNumber, lapTime, compound, telemetry, speed, throttle, brake, rpm, gear), pitStops (driverId, code, stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter)
+- fix race.json :  2025 all -merge with openf1
+- create drivers.json - ....., fastestLaps (name, lapNumber, lapTime, compound, telemetry, speed, throttle, brake, rpm, gear), pitStops (driverId, code, stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter)
   _TO CHECK PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
+- create telemetry.json (telemetry for each lap)
