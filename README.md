@@ -20,8 +20,33 @@ race.json for 2024 and 2025 fasf1 is missing data:
 - 2025 missing laps, total_laps, weather_data, race_control_messages, track_status, session_status
 -> available in openf1
 
+2024
+
+mapping data fastf1-openf1 
+
+
+| fastf1               | openf1         | actions on openf1              | 
+|----------------------|----------------|--------------------------------|
+| weather              | /weather       |rainfall converted into boolean |
+| weather.time         | date           | calculate offset*              |
+| raceControlMessages  | /race_control  | nothing-time is already absolute ISO timestamp |  
+| raceControlMessages  | /race_control  | convert driver_number to string|
+| totalLaps            | /lap           | max of lap_number                 |
+|                      |                |                                |
+| raceControlMessages.Status  | doesn't exist | set to null |
+|lap_weather   | doesn't exist | need to be calculated |
+
+
+
+*fastf1 time is based on t0date value which is the zero of the live timing clock. OpenF1 doesn't have the same exact value, but has date_start which is the scheduled start. As we have the t0date value for all the years, we will use the FastF1 t0date as the reference and compute, where needed, the OpenF1 time as _date - t0date_.
+
+
+2025
+
+| trackStatus          | doesn't exist  | could be rebuilt from race control message |
+| sessionStatus        | doesn't exist  | 
 
 ## to do
-- fix race.json : missing 2024 and 2025 -merge with openf1
+- fix race.json :  2024 lap_weather and 2025 all -merge with openf1
 - create drivers.json - fastestLaps (name, lapNumber, lapTime, compound, telemetry, speed, throttle, brake, rpm, gear), pitStops (driverId, code, stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter)
   _TO CHECK PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
