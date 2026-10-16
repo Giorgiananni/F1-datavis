@@ -1,14 +1,11 @@
 import json
 import os
-import socket
-
 import fastf1
 import pandas as pd
 
-socket.setdefaulttimeout(30)  # a stuck download raises an error after 30 s 
 fastf1.Cache.enable_cache("cache")
 
-YEARS = [2020, 2021, 2022, 2024, 2025]  # 2023 was cancelled
+YEARS = [2020, 2021, 2022]  # 2023 was cancelled, 2024 and 2025 have missing values-different file
 RESULT_COLUMNS = ["DriverId", "Abbreviation", "FullName", "TeamName", "DriverNumber",
                   "GridPosition", "Position", "ClassifiedPosition", "Status", "Points"]
 

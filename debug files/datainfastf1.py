@@ -1,3 +1,6 @@
+# This script is used to generate a list of FastF1 classes and methods.
+# It categorizes them into different files based on their functionality
+
 import inspect
 import fastf1
 from fastf1.core import Session, Laps, Lap, Telemetry, SessionResults, DriverResult
@@ -5,7 +8,7 @@ from fastf1.events import EventSchedule, Event
 
 fastf1.Cache.enable_cache("cache")
 
-YEAR = 2024  # insertion point: any year with an Imola race
+YEAR = 2024 
 
 #  load laps and take the class from a real object.
 try:
@@ -27,8 +30,7 @@ CLASSES = {
     "CircuitInfo": CircuitInfo,
 }
 
-# insertion point: move names between files here as you decide.
-# A name can appear under more than one file.
+
 FILES = {
     "track.json": [
         "CircuitInfo.corners", "CircuitInfo.marshal_lights",
