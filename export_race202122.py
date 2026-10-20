@@ -85,7 +85,7 @@ def export_year(year):
         "sessionStatus": session_status,
     }
 
-    with open(f"{folder}/race.json", "w", encoding="utf-8") as f:
+    with open(f"{folder}/{year}race.json", "w", encoding="utf-8") as f:
         json.dump(race, f, indent=2, ensure_ascii=False)
 
     print(f"{year} ok: {len(results)} drivers, {len(weather['Time'])} weather samples, "
