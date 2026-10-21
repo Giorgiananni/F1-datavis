@@ -11,6 +11,7 @@ import pandas as pd
 import requests
 import requests_cache
 
+os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
 requests_cache.install_cache("cache/openf1")
 fastf1.Cache.enable_cache("cache")
 

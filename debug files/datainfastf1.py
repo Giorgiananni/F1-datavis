@@ -1,11 +1,13 @@
 # This script is used to generate a list of FastF1 classes and methods.
 # It categorizes them into different files based on their functionality
 
+import os
 import inspect
 import fastf1
 from fastf1.core import Session, Laps, Lap, Telemetry, SessionResults, DriverResult
 from fastf1.events import EventSchedule, Event
 
+os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
 fastf1.Cache.enable_cache("cache")
 
 YEAR = 2024 

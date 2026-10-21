@@ -3,6 +3,7 @@ import os
 import fastf1
 import pandas as pd
 
+os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
 fastf1.Cache.enable_cache("cache")
 
 YEARS = [2020, 2021, 2022]  # 2023 was cancelled, 2024 and 2025 have missing values-different file
