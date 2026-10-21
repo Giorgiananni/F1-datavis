@@ -2392,6 +2392,56 @@
       "Lap": 63
     }
   ],
-  "trackStatus": [],
-  "sessionStatus": []
+  "trackStatus": [
+    {
+      "Time": -2613.061,
+      "Status": "1",
+      "Message": "AllClear"
+    },
+    {
+      "Time": 2317.939,
+      "Status": "2",
+      "Message": "Yellow"
+    },
+    {
+      "Time": 2340.939,
+      "Status": "6",
+      "Message": "VSCDeployed"
+    },
+    {
+      "Time": 2549.939,
+      "Status": "7",
+      "Message": "VSCEnding"
+    },
+    {
+      "Time": 2560.939,
+      "Status": "1",
+      "Message": "AllClear"
+    },
+    {
+      "Time": 3753.939,
+      "Status": "2",
+      "Message": "Yellow"
+    },
+    {
+      "Time": 3773.939,
+      "Status": "4",
+      "Message": "SCDeployed"
+    },
+    {
+      "Time": 4688.939,
+      "Status": "1",
+      "Message": "AllClear"
+    }
+  ],
+  "sessionStatus": [
+    {
+      "Time": 0.0,
+      "Status": "Started"
+    },
+    {
+      "Time": 5492.939,
+      "Status": "Finished"
+    }
+  ]
 }

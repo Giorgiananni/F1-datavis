@@ -1,6 +1,6 @@
 # Race export for 2025: results from FastF1, everything else from OpenF1
 # (FastF1 has no laps, weather, messages or status for this race).
-# trackStatus and sessionStatus stay empty: no source has them yet.
+# trackStatus and sessionStatus are rebuilt from the race control messages.
 # Run from the project root: python "export scripts/export_race25.py"
 
 import json
@@ -11,7 +11,7 @@ import fastf1
 
 from common import (iso, columns_as_lists, results_records, openf1_session_key, openf1_race_start,
                     openf1_weather, openf1_race_control, openf1_laps_seconds, openf1_fastest_lap,
-                    lap_weather)
+                    lap_weather, rebuild_track_status, rebuild_session_status)
 
 fastf1.Cache.enable_cache("cache")
 
@@ -54,8 +54,8 @@ def export_year(year):
         "weather": columns_as_lists(weather_df),
         "lapWeather": columns_as_lists(lap_weather(winner_laps, weather_df)),
         "raceControlMessages": messages,
-        "trackStatus": [],    # not available, could be rebuilt from race control messages
-        "sessionStatus": [],  # not available, could be rebuilt from race control messages
+        "trackStatus": rebuild_track_status(messages, race_start_utc),      # not in FastF1/OpenF1
+        "sessionStatus": rebuild_session_status(messages, race_start_utc),  # not in FastF1/OpenF1
     }
 
     with open(f"{folder}/{year}race.json", "w", encoding="utf-8") as f:

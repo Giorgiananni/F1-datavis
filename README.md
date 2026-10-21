@@ -64,19 +64,22 @@ result from FastF1, everything else from OpenF1
 | winner_laps.pick_fastest() | /lap           | takes smallest value in LapTime for the winner |
 | weather            | /weather           | same as 2024           |
 |lap_weather   | doesn't exist | same as 2024 |
-| trackStatus          | doesn't exist  | could be rebuilt from race control message ?? NOT DONE |
-| sessionStatus        | doesn't exist  | could be rebuilt from race control message ?? NOT DONE |
+| trackStatus          | doesn't exist  | rebuilt from race control messages **** |
+| sessionStatus        | doesn't exist  | rebuilt from race control messages **** |
 
 OpenF1/laps are the same as FasfF1 session.laps 
 
 winner fastest lap, tyre compound taken from /stints
 
 #### negative values in weather.Time are samples before the race start (2025: race start 13:03:33 UTC, first weather sample 12:08:08)
-#### trackStatus and SessionStatus are empty now
+
+****trackStatus and sessionStatus for 2025 are rebuilt from the race control messages (rebuild_track_status, rebuild_session_status in export scripts/common.py), with the same codes as FastF1: 1 AllClear, 2 Yellow, 4 SCDeployed, 5 Red, 6 VSCDeployed, 7 VSCEnding.
+- trackStatus: reads the messages in order and keeps the state: SC / VSC / VSC ending / red flag until TRACK CLEAR, sectors under yellow until CLEAR IN TRACK SECTOR. Shown status = the most important one (Red > SC > VSC > VSC ending > Yellow > AllClear)
+- sessionStatus: Started at 0, Aborted / Started again / Finished from SESSION ABORTED / SESSION STARTED / SESSION FINISHED (OpenF1) or red / chequered flag. Inactive, Finalised and Ends are not in the messages, so 2025 has only Started and Finished
+- checked against the real FastF1 trackStatus 2020-2024: every SC, VSC and red flag within 1-2 s, all yellows in the race match. Restarts after a red flag also checked on OpenF1 Australia 2023 (3 red flags)
 
 
 ## to do
-- fix race.json :  2025 trackStatus and SessionStatus are empty now -could be rebuilt from race control message
 - create drivers.json - ....., fastestLaps (name, lapNumber, lapTime, compound, telemetry, speed, throttle, brake, rpm, gear), pitStops (driverId, code, stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter)
   _TO CHECK PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
 - create telemetry.json (telemetry for each lap)
