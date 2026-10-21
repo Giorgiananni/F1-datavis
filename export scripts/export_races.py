@@ -2,6 +2,7 @@ import json
 import os
 import fastf1
 
+os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
 fastf1.Cache.enable_cache("cache")
 
 YEARS = [2020, 2021, 2022, 2024, 2025]  # 2023 was cancelled

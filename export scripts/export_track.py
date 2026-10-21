@@ -2,6 +2,7 @@ import json
 import os
 import fastf1
 
+os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
 fastf1.Cache.enable_cache("cache")
 
 YEAR = 2024  # any year works the track is the same 

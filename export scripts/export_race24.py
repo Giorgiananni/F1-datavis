@@ -10,6 +10,7 @@ import fastf1
 import pandas as pd
 import requests
 
+os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
 fastf1.Cache.enable_cache("cache")
 
 YEARS = [2024]

@@ -1,9 +1,11 @@
 # to understand what is going on with the 2024 race data, some of them are not available in fastf1
 # missing 2024 weather_data , race_control_messages  
 # missing 2025 laps, total_laps, weather_data, race_control_messages, track_status, session_status
+import os
 import fastf1
 import pandas as pd
 
+os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
 fastf1.Cache.enable_cache("cache")
 fastf1.logger.set_log_level("DEBUG")
 
