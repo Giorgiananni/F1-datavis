@@ -1,0 +1,11 @@
+# Libraries used by the export scripts.
+# Install with: pip install -r requirements.txt
+
+# FastF1 version the cache/ data was downloaded with
+fastf1==3.8.3
+
+# Also installed by FastF1; listed because the scripts import them directly
+pandas>=2.1
+numpy
+requests>=2.31
+requests-cache
