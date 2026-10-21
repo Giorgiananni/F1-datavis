@@ -6,7 +6,15 @@ _races.json and track.json are the same for all the years, YEARrace.json, YEARdr
 
 - races.json - races indexed by year, for each race: year, round, name, date, winner, drivers, for each driver: DriverId, abbreviation, full name, country code, teamName, driverNumber, position
 - track.json - data about the Imola track: name, location, country, lapLenghtMeasured, x and y outline coordinates, corners coordinates, number, letter, angle, distance
-- YEARrace.json - single json file for each year race: year, round, name, date, totalLaps, t0date, results (DriverId, abbreviation, fullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds), winnerFastestLap (DriverId, name, lapNumber, lapTime, compound), weather (time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed), LapWeather (LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed), raceControlMessages (time, category, message,status,flag,scope,sector,racingnumber,lap), trackStatus (time,status,message), sessionStatus (time, status)
+- YEARrace.json - single json file for each year race: year, round, name, date, raceStartUtc, totalLaps, results (DriverId, abbreviation, fullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds), winnerFastestLap (DriverId, name, lapNumber, lapTime, compound), weather (time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed), LapWeather (LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed), raceControlMessages (time, category, message,status,flag,scope,sector,racingnumber,lap), trackStatus (time,status,message), sessionStatus (time, status)
+
+
+## time convention (all years)
+- every relative time (weather.Time, trackStatus.Time, sessionStatus.Time) is in **seconds from the race start** (lights out = start of lap 1). Samples before the start are negative.
+- raceStartUtc = absolute race start (UTC). raceControlMessages.Time is an absolute UTC timestamp: seconds from start = Time - raceStartUtc
+- race start comes from FastF1 (first "Started" in session status) for 2020-2024 and from OpenF1 (date_start of lap 1) for 2025. Checked on 2024: both give 13:03:16.59 UTC
+- lapWeather is computed the same way for every year (see ** below)
+- shared code for the race exports is in export scripts/common.py
 
 
 ## hypotetical workflow
@@ -28,7 +36,7 @@ mapping data fastf1-openf1
 | fastf1               | openf1         | actions on openf1              | 
 |----------------------|----------------|--------------------------------|
 | weather              | /weather       |rainfall converted into boolean |
-| weather.time         | date           | calculate offset*              |
+| weather.time         | date           | seconds from race start*       |
 |lap_weather   | doesn't exist | interpolate data** |
 | raceControlMessages  | /race_control  | nothing-time is already absolute ISO timestamp |  
 | raceControlMessages  | /race_control  | convert driver_number to string|
@@ -37,9 +45,9 @@ mapping data fastf1-openf1
 
 
 
-*fastf1 time is based on t0date value which is the zero of the live timing clock. OpenF1 doesn't have the same exact value, but has date_start which is the scheduled start. As we have the t0date value for all the years, we will use the FastF1 t0date as the reference and compute, where needed, the OpenF1 time as _date - t0date_.
+*FastF1 times are relative to t0date, the zero of the live timing clock, which is 33-62 minutes before the race start and different every year. To make years comparable, every time is converted to seconds from the race start: FastF1 time - race start, OpenF1 date - raceStartUtc.
 
-**Weather data is interpolated at the midpoint of each lap to estimate the weather conditions for that lap. Rainfall (0/1) is handled separately, checking whether rain occurred at any point during the lap
+**Weather data is interpolated at the midpoint of each lap to estimate the weather conditions for that lap. Rainfall (0/1) is handled separately, checking whether rain occurred at any point during the lap. Used for all years (2020-2022 too, with the FastF1 weather and laps)
 
 ***could be rebuilt from race control message ?? 
 
@@ -51,7 +59,7 @@ result from FastF1, everything else from OpenF1
 
 | fastf1               | openf1         | actions on openf1              | 
 |----------------------|----------------|--------------------------------|
-| t0date               | date_start     |                                |
+| race start           | /laps          | date_start of lap 1            |
 | totalLaps            | /lap           | max of lap_number              |
 | winner_laps.pick_fastest() | /lap           | takes smallest value in LapTime for the winner |
 | weather            | /weather           | same as 2024           |
@@ -63,9 +71,7 @@ OpenF1/laps are the same as FasfF1 session.laps
 
 winner fastest lap, tyre compound taken from /stints
 
-#### BE CAREFUL: in weather there are negative values in time because OpenF1 provides weather samples before the scheduled race start (t0date)
-t0date: 2025-05-18 13:00:00
-First weather date: 2025-05-18 12:08:08.577000
+#### negative values in weather.Time are samples before the race start (2025: race start 13:03:33 UTC, first weather sample 12:08:08)
 #### trackStatus and SessionStatus are empty now
 
 
