@@ -247,3 +247,93 @@ def lap_weather(laps, weather_df):
     out["Rainfall"] = rainfall
 
     return out[LAP_WEATHER_COLUMNS]
+
+
+# ---------- track / session status rebuilt from race control messages ----------
+# Used when FastF1 has no status data (2025). Same codes and names as FastF1:
+#   1 AllClear, 2 Yellow, 4 SCDeployed, 5 Red, 6 VSCDeployed, 7 VSCEnding
+# Validated on 2020-2024 against the real FastF1 trackStatus (see README).
+
+TRACK_STATUS_NAMES = {"1": "AllClear", "2": "Yellow", "4": "SCDeployed",
+                      "5": "Red", "6": "VSCDeployed", "7": "VSCEnding"}
+
+
+def _messages_in_race_seconds(messages, race_start_utc):
+    """Race control records -> DataFrame sorted by time, with t = seconds from race start."""
+    rc = pd.DataFrame(messages)
+    rc["t"] = (pd.to_datetime(rc["Time"]) - race_start_utc).dt.total_seconds().round(3)
+    for c in ["Category", "Flag", "Scope", "Message"]:
+        rc[c] = rc[c].fillna("").astype(str).str.upper()
+    return rc.sort_values("t", kind="stable").reset_index(drop=True)
+
+
+def rebuild_track_status(messages, race_start_utc):
+    """trackStatus records (Time in seconds from race start) rebuilt from race control messages.
+
+    Keeps a state while reading the messages in order:
+      - neutralisation: SC / VSC / VSC ending / red flag, ended by TRACK CLEAR
+      - sectors under yellow or double yellow, removed by CLEAR IN TRACK SECTOR
+    The shown status is the most important one: Red > SC > VSC > VSC ending > Yellow > AllClear.
+    """
+    rc = _messages_in_race_seconds(messages, race_start_utc)
+    neutral = None          # None, "4", "5", "6" or "7"
+    yellow = set()          # sectors with a yellow flag
+    out = []
+
+    def current():
+        if neutral is not None:
+            return neutral
+        return "2" if yellow else "1"
+
+    def emit(t):
+        code = current()
+        if not out or out[-1]["Status"] != code:
+            out.append({"Time": float(t), "Status": code, "Message": TRACK_STATUS_NAMES[code]})
+
+    for m in rc.itertuples():
+        msg, flag, scope = m.Message, m.Flag, m.Scope
+        if m.Category == "SAFETYCAR":
+            if "VIRTUAL SAFETY CAR DEPLOYED" in msg:
+                neutral = "6"
+            elif "VIRTUAL SAFETY CAR ENDING" in msg:
+                neutral = "7"
+            elif "SAFETY CAR DEPLOYED" in msg:
+                neutral = "4"
+            # "SAFETY CAR IN THIS LAP": status stays SC until TRACK CLEAR
+        elif m.Category == "FLAG":
+            if flag == "RED":
+                neutral = "5"
+            elif scope == "TRACK" and flag in ("CLEAR", "GREEN"):
+                neutral = None
+                yellow.clear()
+            elif scope == "SECTOR" and flag in ("YELLOW", "DOUBLE YELLOW"):
+                yellow.add(m.Sector)
+            elif scope == "SECTOR" and flag == "CLEAR":
+                yellow.discard(m.Sector)
+        emit(m.t)
+
+    return out
+
+
+def rebuild_session_status(messages, race_start_utc):
+    """sessionStatus records (Time in seconds from race start) rebuilt from race control messages.
+
+    Started = race start (0 s). OpenF1 messages have SESSION ABORTED / SESSION STARTED /
+    SESSION FINISHED; without them (FastF1 messages) the red flag and the chequered flag are used.
+    A restart after a red flag is only found with the OpenF1 messages.
+    Inactive / Finalised / Ends are not in the messages, so they are left out.
+    """
+    rc = _messages_in_race_seconds(messages, race_start_utc)
+    out = [{"Time": 0.0, "Status": "Started"}]
+    for m in rc.itertuples():
+        if m.t <= 1:  # the start itself is already in the list
+            continue
+        last = out[-1]["Status"]
+        msg = m.Message
+        if last == "Started" and (msg == "SESSION ABORTED" or m.Flag == "RED"):
+            out.append({"Time": float(m.t), "Status": "Aborted"})
+        elif last == "Aborted" and msg == "SESSION STARTED":
+            out.append({"Time": float(m.t), "Status": "Started"})
+        elif last == "Started" and (msg == "SESSION FINISHED" or m.Flag == "CHEQUERED"):
+            out.append({"Time": float(m.t), "Status": "Finished"})
+    return out
