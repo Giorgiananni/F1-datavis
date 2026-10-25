@@ -7,6 +7,7 @@ _races.json and track.json are the same for all the years, YEARrace.json, YEARdr
 - races.json - races indexed by year, for each race: year, round, name, date, winner, drivers, for each driver: DriverId, abbreviation, full name, country code, teamName, driverNumber, position
 - track.json - data about the Imola track: name, location, country, lapLenghtMeasured, x and y outline coordinates, corners coordinates, number, letter, angle, distance
 - YEARrace.json - single json file for each year race: year, round, name, date, raceStartUtc, totalLaps, results (DriverId, abbreviation, fullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds), winnerFastestLap (DriverId, name, lapNumber, lapTime, compound), weather (time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed), LapWeather (LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed), raceControlMessages (time, category, message,status,flag,scope,sector,racingnumber,lap), trackStatus (time,status,message), sessionStatus (time, status)
+- YEARdrivers.json - single json file for all the drivers in that year, data for each driver: laps(lapNumber, lapTime, sector1, sector2, sector3, lapStart, lapEnd, position, stint, compound, tyreLife, freshTyre, pitIn, pitOut, trackStatus), stints (stint, compound, startLap, endLap, laps, tyreAgeStart, freshTyre), pitStops (stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, redFlag, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter), fastestLap (lapNumber, lapTime, sector1,sector2, sector3, compound, tyreLife, deleted, telemetry: time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y)
 
 
 ## time convention (all years)
@@ -23,7 +24,7 @@ _races.json and track.json are the same for all the years, YEARrace.json, YEARdr
 3. once the driver is selected (read values in race.json) telemetry.json shows the relative information
 
 ## problems with the data
-race.json for 2024 and 2025 fasf1 is missing data:
+### race.json for 2024 and 2025 fasf1 is missing data:
 - 2024 missing weather_data , race_control_messages  
 - 2025 missing laps, total_laps, weather_data, race_control_messages, track_status, session_status
 -> available in openf1
@@ -63,7 +64,8 @@ result from FastF1, everything else from OpenF1
 | totalLaps            | /lap           | max of lap_number              |
 | winner_laps.pick_fastest() | /lap           | takes smallest value in LapTime for the winner |
 | weather            | /weather           | same as 2024           |
-|lap_weather   | doesn't exist | same as 2024 |
+|lap_weather   | doesn't exist | same as 2024 
+| raceControlMessages.Status  | doesn't exist | set to null |
 | trackStatus          | doesn't exist  | rebuilt from race control messages **** |
 | sessionStatus        | doesn't exist  | rebuilt from race control messages **** |
 
@@ -78,8 +80,15 @@ winner fastest lap, tyre compound taken from /stints
 - sessionStatus: Started at 0, Aborted / Started again / Finished from SESSION ABORTED / SESSION STARTED / SESSION FINISHED (OpenF1) or red / chequered flag. Inactive, Finalised and Ends are not in the messages, so 2025 has only Started and Finished
 - checked against the real FastF1 trackStatus 2020-2024: every SC, VSC and red flag within 1-2 s, all yellows in the race match. Restarts after a red flag also checked on OpenF1 Australia 2023 (3 red flags)
 
+### drivers.json
+
+- 2021: latifi: pitStops empty, no fastest lap
+- 2022: sainz: pitStops empty, no fastest lap
+- 2025: no data from fastF1
+
+ _added added "redFlag" check in PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
 
 ## to do
-- create drivers.json - ....., fastestLaps (name, lapNumber, lapTime, compound, telemetry, speed, throttle, brake, rpm, gear), pitStops (driverId, code, stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter)
-  _TO CHECK PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
+- create drivers.json - for 2025
+ 
 - create telemetry.json (telemetry for each lap)
