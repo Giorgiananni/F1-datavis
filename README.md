@@ -88,7 +88,19 @@ winner fastest lap, tyre compound taken from /stints
 
  _added added "redFlag" check in PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
 
+ 2025 missing from fastf1
+
+| fastf1               | openf1         | actions on openf1              | 
+|----------------------|----------------|--------------------------------|
+| DriverId              | name_acronym   |mapped |
+| lap end              | /       |date_start for next lap |
+| lap end (last lap)   | /       |date_start+lap duration |
+| tyreLife             | tyre_age_at_start  |tyre_age_at_start + (lap − lap_start) + 1 |
+| pitOut              | pit_date   |pit date + lane_duration |
+| trackStatus              | /race_control   |rebuilt flags and messages as Fastf1 codes |
+| redFlag            | /race_control   |rebuilt flags from code 5 messages |
+
+
+
 ## to do
-- create drivers.json - for 2025
- 
 - create telemetry.json (telemetry for each lap)
