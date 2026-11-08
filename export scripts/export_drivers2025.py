@@ -266,7 +266,7 @@ def build_telemetry(number, t0, t1):
         "Throttle": tel["throttle"].astype(float),
         "Brake": (tel["brake"] > 0).astype(int),          # FastF1 exports Brake as 0/1
         "nGear": tel["n_gear"],
-        "RPM": tel["rpm"].astype,
+        "RPM": tel["rpm"].astype(float),
         "DRS": tel["drs"],
         "Distance": (tel["speed"] / 3.6 * dt).cumsum(),   # integrated from speed
         "X": tel["x"].astype(float),
