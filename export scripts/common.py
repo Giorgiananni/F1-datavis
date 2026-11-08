@@ -112,12 +112,13 @@ def fastf1_winner_fastest_lap(session):
 BASE = "https://api.openf1.org/v1"
 
 
-def get(endpoint, retries=5, **params):
-    """GET an OpenF1 endpoint; waits and retries when the API rate limit is hit (HTTP 429)."""
+def get(endpoint, retries=8, **params):
+    """GET an OpenF1 endpoint; waits and retries when the API rate limit is hit (HTTP 429).
+    Waits 5, 10, 15... s (up to 3 min in total) before giving up."""
     for attempt in range(retries):
-        r = requests.get(f"{BASE}/{endpoint}", params=params, timeout=60)
+        r = requests.get(f"{BASE}/{endpoint}", params=params, timeout=120)
         if r.status_code == 429:
-            time.sleep(2 * (attempt + 1))
+            time.sleep(5 * (attempt + 1))
             continue
         r.raise_for_status()
         return r.json()

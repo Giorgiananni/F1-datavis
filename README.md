@@ -2,12 +2,13 @@ datainfastf1.py can be deleted later, prints out all callable functions and meth
 
 ## json files:
 
-_races.json and track.json are the same for all the years, YEARrace.json, YEARdrivers.json, YEARtelemetry.json are divided into years_
+_races.json and track.json are the same for all the years, YEARrace.json, YEARdrivers.json and telemetry/ are divided into years_
 
 - races.json - races indexed by year, for each race: year, round, name, date, winner, drivers, for each driver: DriverId, abbreviation, full name, country code, teamName, driverNumber, position
 - track.json - data about the Imola track: name, location, country, lapLenghtMeasured, x and y outline coordinates, corners coordinates, number, letter, angle, distance
 - YEARrace.json - single json file for each year race: year, round, name, date, raceStartUtc, totalLaps, results (DriverId, abbreviation, fullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds), winnerFastestLap (DriverId, name, lapNumber, lapTime, compound), weather (time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed), LapWeather (LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed), raceControlMessages (time, category, message,status,flag,scope,sector,racingnumber,lap), trackStatus (time,status,message), sessionStatus (time, status)
 - YEARdrivers.json - single json file for all the drivers in that year, data for each driver: laps(lapNumber, lapTime, sector1, sector2, sector3, lapStart, lapEnd, position, stint, compound, tyreLife, freshTyre, pitIn, pitOut, trackStatus), stints (stint, compound, startLap, endLap, laps, tyreAgeStart, freshTyre), pitStops (stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, redFlag, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter), fastestLap (lapNumber, lapTime, sector1,sector2, sector3, compound, tyreLife, deleted, telemetry: time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y)
+- YEAR/telemetry/DRIVERID.json - one file per driver, telemetry of every lap: {"lapNumber": {Time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y}}. See "telemetry" below
 
 
 ## time convention (all years)
@@ -21,7 +22,7 @@ _races.json and track.json are the same for all the years, YEARrace.json, YEARdr
 ## hypotetical workflow
 1. the main page loads track.json and races.json, showing the track and year selector
 2. once the year is selected (shown by races.json) load race.json and drivers.json for that specific year 
-3. once the driver is selected (read values in race.json) telemetry.json shows the relative information
+3. once the driver is selected (read values in race.json) load telemetry/DRIVERID.json for the laps of that driver
 
 ## problems with the data
 ### race.json for 2024 and 2025 fasf1 is missing data:
@@ -102,5 +103,18 @@ winner fastest lap, tyre compound taken from /stints
 
 
 
+### telemetry
+
+export scripts/export_telemetry.py, run after the race and drivers exports (it reads YEARrace.json and YEARdrivers.json)
+
+- one file per driver so the page only loads the selected driver (~1 MB each, ~20 MB per year). Compact JSON, no indentation
+- samples = car sensor samples, ~4 per second, ~300 per lap, for every year (2025 from OpenF1 has the same rate). X/Y = nearest position sample within 300 ms
+- laps are cut with lapStart / lapEnd from YEARdrivers.json, so telemetry matches the other files
+- Time = seconds from the lap start (race time = lapStart + Time), Distance = metres from the lap start integrated from the speed
+- 2020-2024: FastF1 car_data + pos_data. 2025: OpenF1 /car_data + /location, one request per driver for the whole race
+- Brake is 0/1 for every year (OpenF1 gives 0/100)
+- checked: green-lap distance ~4860 m (track.json 4875 m), top speed of the fastest lap equal to the fastestLap telemetry in drivers.json
+- the fastestLap telemetry in drivers.json has more samples (~620 per lap, FastF1 get_telemetry) than these files
+
+
 ## to do
-- create telemetry.json (telemetry for each lap)
