@@ -1,120 +1,194 @@
-datainfastf1.py can be deleted later, prints out all callable functions and methods available in FastF1 - used to understand which data export
+# Imola F1 Explorer
 
-## json files:
+Interactive visualization of the Formula 1 Emilia Romagna Grand Prix at Imola, 2020–2025
+(no race in 2023: it was cancelled). Data Visualization course project, Aarhus University.
 
-_races.json and track.json are the same for all the years, YEARrace.json, YEARdrivers.json and telemetry/ are divided into years_
-
-- races.json - races indexed by year, for each race: year, round, name, date, winner, drivers, for each driver: DriverId, abbreviation, full name, country code, teamName, driverNumber, position
-- track.json - data about the Imola track: name, location, country, lapLenghtMeasured, x and y outline coordinates, corners coordinates, number, letter, angle, distance
-- YEARrace.json - single json file for each year race: year, round, name, date, raceStartUtc, totalLaps, results (DriverId, abbreviation, fullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds), winnerFastestLap (DriverId, name, lapNumber, lapTime, compound), weather (time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed), LapWeather (LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed), raceControlMessages (time, category, message,status,flag,scope,sector,racingnumber,lap), trackStatus (time,status,message), sessionStatus (time, status)
-- YEARdrivers.json - single json file for all the drivers in that year, data for each driver: laps(lapNumber, lapTime, sector1, sector2, sector3, lapStart, lapEnd, position, stint, compound, tyreLife, freshTyre, pitIn, pitOut, trackStatus), stints (stint, compound, startLap, endLap, laps, tyreAgeStart, freshTyre), pitStops (stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, redFlag, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter), fastestLap (lapNumber, lapTime, sector1,sector2, sector3, compound, tyreLife, deleted, telemetry: time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y)
-- YEAR/telemetry/DRIVERID.json - one file per driver, telemetry of every lap: {"lapNumber": {Time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y}}. See "telemetry" below
+Data comes from [FastF1](https://docs.fastf1.dev/) and the [OpenF1](https://openf1.org/) API, is exported once
+by Python scripts into JSON files, and is drawn in the browser with D3 and Observable Plot.
 
 
-## time convention (all years)
-- every relative time (weather.Time, trackStatus.Time, sessionStatus.Time) is in **seconds from the race start** (lights out = start of lap 1). Samples before the start are negative.
-- raceStartUtc = absolute race start (UTC). raceControlMessages.Time is an absolute UTC timestamp: seconds from start = Time - raceStartUtc
-- race start comes from FastF1 (first "Started" in session status) for 2020-2024 and from OpenF1 (date_start of lap 1) for 2025. Checked on 2024: both give 13:03:16.59 UTC
-- lapWeather is computed the same way for every year (see ** below)
-- shared code for the race exports is in export scripts/common.py
+## Quick start
+
+**See the page** (data is already in the repo):
+
+    python3 web/serve.py
+
+then open http://localhost:8000/web/
+
+**Re-export the data** (only needed after changing an export script):
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Run the scripts from the project root, in this order (later ones read the files written by earlier ones):
+
+| Step | Script | Writes |
+|---|---|---|
+| 1 | `export_races.py`, `export_track.py` | `races.json`, `track.json` |
+| 2 | `export_race202122.py`, `export_race24.py`, `export_race25.py` | `YEARrace.json` |
+| 3 | `export_drivers.py` (2020–2024), `export_drivers2025.py` | `YEARdrivers.json` |
+| 4 | `export_telemetry.py [years...]` | `YEAR/telemetry/DRIVERID.json` |
+
+    python "export scripts/export_race24.py"
+
+The first run downloads everything (a few minutes); FastF1 and OpenF1 answers are cached in `cache/`
+(not in git), so later runs work offline.
 
 
-## hypotetical workflow
-1. the main page loads track.json and races.json, showing the track and year selector
-2. once the year is selected (shown by races.json) load race.json and drivers.json for that specific year 
-3. once the driver is selected (read values in race.json) load telemetry/DRIVERID.json for the laps of that driver
+## Repository layout
 
-## problems with the data
-### race.json for 2024 and 2025 fasf1 is missing data:
-- 2024 missing weather_data , race_control_messages  
-- 2025 missing laps, total_laps, weather_data, race_control_messages, track_status, session_status
--> available in openf1
-
-2024
-
-mapping data fastf1-openf1 
+    export scripts/      Python: FastF1 / OpenF1 -> JSON (common.py = shared helpers)
+    data/imola/          the exported JSON, used by the page
+    web/                 the page (see "Web page")
+    debug files/         scripts used to explore the data, not part of the pipeline
+    cache/               FastF1 / OpenF1 download cache, created automatically, not in git
+    requirements.txt     Python packages (fastf1 3.8.3, pandas, numpy, requests, requests-cache)
 
 
-| fastf1               | openf1         | actions on openf1              | 
-|----------------------|----------------|--------------------------------|
-| weather              | /weather       |rainfall converted into boolean |
-| weather.time         | date           | seconds from race start*       |
-|lap_weather   | doesn't exist | interpolate data** |
-| raceControlMessages  | /race_control  | nothing-time is already absolute ISO timestamp |  
-| raceControlMessages  | /race_control  | convert driver_number to string|
-|                      |                |                                |
-| raceControlMessages.Status  | doesn't exist | set to null ***|
+## Data files (data/imola/)
+
+| File | Content |
+|---|---|
+| `races.json` | list of races: year, round, name, date, winner, drivers (id, abbreviation, name, team, number, position) |
+| `track.json` | the Imola track, same for every year |
+| `YEAR/YEARrace.json` | one race: results, weather, race control messages, track and session status |
+| `YEAR/YEARdrivers.json` | every driver of that race: laps, stints, pit stops, fastest lap with telemetry |
+| `YEAR/telemetry/DRIVERID.json` | telemetry of every lap of one driver |
+
+**track.json**: `name, location, country, lapLengthMeasured, rotation`,
+`outline {x, y}` (positions along the fastest lap, 2024),
+`corners [{X, Y, Number, Letter, Angle, Distance}]`,
+`startFinish {x, y, angle}` (first point of the lap; angle = direction of travel in degrees),
+`pitLane {driver, lap, x, y}` (car positions between pit entry and pit exit of a normal stop, VER lap 24 in 2024).
+
+**YEARrace.json**: `year, round, name, date, raceStartUtc, totalLaps`,
+`results [{DriverId, Abbreviation, FullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds}]`,
+`winnerFastestLap {driverId, name, lapNumber, lapTime, compound}`,
+`weather {Time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed}` (one list per column),
+`lapWeather {LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed}` (one list per column),
+`raceControlMessages [{Time, Category, Message, Status, Flag, Scope, Sector, RacingNumber, Lap}]`,
+`trackStatus [{Time, Status, Message}]`, `sessionStatus [{Time, Status}]`.
+
+**YEARdrivers.json**, keyed by driver id:
+`laps [{lapNumber, lapTime, sector1, sector2, sector3, lapStart, lapEnd, position, stint, compound, tyreLife, freshTyre, pitIn, pitOut, trackStatus}]`,
+`stints [{stint, compound, startLap, endLap, laps, tyreAgeStart, freshTyre}]`,
+`pitStops [{stop, inLap, outLap, pitInTime, pitOutTime, pitLaneTime, redFlag, compoundBefore, compoundAfter, tyreAgeBefore, tyreAgeAfter}]`,
+`fastestLap {lapNumber, lapTime, sector1, sector2, sector3, compound, tyreLife, deleted, telemetry}`.
+
+**telemetry/DRIVERID.json**, keyed by lap number: `{Time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y}`.
+Time = seconds from the lap start, Distance = metres from the lap start, Brake = 0/1.
+
+Track status codes (FastF1): 1 AllClear, 2 Yellow, 4 SCDeployed, 5 Red, 6 VSCDeployed, 7 VSCEnding.
 
 
+## Time convention
 
-*FastF1 times are relative to t0date, the zero of the live timing clock, which is 33-62 minutes before the race start and different every year. To make years comparable, every time is converted to seconds from the race start: FastF1 time - race start, OpenF1 date - raceStartUtc.
+All years use the same time axis:
 
-**Weather data is interpolated at the midpoint of each lap to estimate the weather conditions for that lap. Rainfall (0/1) is handled separately, checking whether rain occurred at any point during the lap. Used for all years (2020-2022 too, with the FastF1 weather and laps)
-
-***could be rebuilt from race control message ?? 
-
-
-2025
-
-result from FastF1, everything else from OpenF1
-
-
-| fastf1               | openf1         | actions on openf1              | 
-|----------------------|----------------|--------------------------------|
-| race start           | /laps          | date_start of lap 1            |
-| totalLaps            | /lap           | max of lap_number              |
-| winner_laps.pick_fastest() | /lap           | takes smallest value in LapTime for the winner |
-| weather            | /weather           | same as 2024           |
-|lap_weather   | doesn't exist | same as 2024 
-| raceControlMessages.Status  | doesn't exist | set to null |
-| trackStatus          | doesn't exist  | rebuilt from race control messages **** |
-| sessionStatus        | doesn't exist  | rebuilt from race control messages **** |
-
-OpenF1/laps are the same as FasfF1 session.laps 
-
-winner fastest lap, tyre compound taken from /stints
-
-#### negative values in weather.Time are samples before the race start (2025: race start 13:03:33 UTC, first weather sample 12:08:08)
-
-****trackStatus and sessionStatus for 2025 are rebuilt from the race control messages (rebuild_track_status, rebuild_session_status in export scripts/common.py), with the same codes as FastF1: 1 AllClear, 2 Yellow, 4 SCDeployed, 5 Red, 6 VSCDeployed, 7 VSCEnding.
-- trackStatus: reads the messages in order and keeps the state: SC / VSC / VSC ending / red flag until TRACK CLEAR, sectors under yellow until CLEAR IN TRACK SECTOR. Shown status = the most important one (Red > SC > VSC > VSC ending > Yellow > AllClear)
-- sessionStatus: Started at 0, Aborted / Started again / Finished from SESSION ABORTED / SESSION STARTED / SESSION FINISHED (OpenF1) or red / chequered flag. Inactive, Finalised and Ends are not in the messages, so 2025 has only Started and Finished
-- checked against the real FastF1 trackStatus 2020-2024: every SC, VSC and red flag within 1-2 s, all yellows in the race match. Restarts after a red flag also checked on OpenF1 Australia 2023 (3 red flags)
-
-### drivers.json
-
-- 2021: latifi: pitStops empty, no fastest lap
-- 2022: sainz: pitStops empty, no fastest lap
-- 2025: no data from fastF1
-
- _added added "redFlag" check in PIT TIMES->during a red flag, cars sit in the pit lane for many minutes, so pitLaneTime becomes huge_
-
- 2025 missing from fastf1
-
-| fastf1               | openf1         | actions on openf1              | 
-|----------------------|----------------|--------------------------------|
-| DriverId              | name_acronym   |mapped |
-| lap end              | /       |date_start for next lap |
-| lap end (last lap)   | /       |date_start+lap duration |
-| tyreLife             | tyre_age_at_start  |tyre_age_at_start + (lap − lap_start) + 1 |
-| pitOut              | pit_date   |pit date + lane_duration |
-| trackStatus              | /race_control   |rebuilt flags and messages as Fastf1 codes |
-| redFlag            | /race_control   |rebuilt flags from code 5 messages |
+- every relative time (`weather.Time`, `trackStatus.Time`, `sessionStatus.Time`, `lapStart`, `lapEnd`, `pitInTime`, `pitOutTime`)
+  is in **seconds from the race start** (lights out = start of lap 1). Samples before the start are negative.
+- `raceStartUtc` is the absolute race start (UTC). `raceControlMessages.Time` is an absolute UTC timestamp:
+  seconds from the start = `Time - raceStartUtc`.
+- Why: FastF1 times are relative to the start of the live timing feed, which is 33–62 minutes before the race
+  and different every year, so the years could not be compared on one axis.
+- Race start: first "Started" in the FastF1 session status (2020–2024), `date_start` of lap 1 in OpenF1 (2025).
+  On 2024, where both exist, they agree within 1 ms (13:03:16.59 UTC).
 
 
+## Data sources
 
-### telemetry
+FastF1 is the main source, but its live timing data is incomplete for the last two races:
 
-export scripts/export_telemetry.py, run after the race and drivers exports (it reads YEARrace.json and YEARdrivers.json)
+- **2024**: no weather and no race control messages
+- **2025**: only the results; no laps, total laps, weather, race control messages, track status,
+  session status, car or position data
 
-- one file per driver so the page only loads the selected driver (~1 MB each, ~20 MB per year). Compact JSON, no indentation
-- samples = car sensor samples, ~4 per second, ~300 per lap, for every year (2025 from OpenF1 has the same rate). X/Y = nearest position sample within 300 ms
-- laps are cut with lapStart / lapEnd from YEARdrivers.json, so telemetry matches the other files
-- Time = seconds from the lap start (race time = lapStart + Time), Distance = metres from the lap start integrated from the speed
-- 2020-2024: FastF1 car_data + pos_data. 2025: OpenF1 /car_data + /location, one request per driver for the whole race
-- Brake is 0/1 for every year (OpenF1 gives 0/100)
-- checked: green-lap distance ~4860 m (track.json 4875 m), top speed of the fastest lap equal to the fastestLap telemetry in drivers.json
-- the fastestLap telemetry in drivers.json has more samples (~620 per lap, FastF1 get_telemetry) than these files
+Those parts come from OpenF1; the 2025 track and session status exist nowhere and are rebuilt
+from the race control messages.
+
+| Data | 2020–2022 | 2024 | 2025 |
+|---|---|---|---|
+| results, `races.json`, `track.json` | FastF1 | FastF1 | FastF1 |
+| race start, laps, fastest lap | FastF1 | FastF1 | OpenF1 (`/laps`, compound from `/stints`) |
+| weather | FastF1 | OpenF1 (`/weather`) | OpenF1 (`/weather`) |
+| race control messages | FastF1 | OpenF1 (`/race_control`) | OpenF1 (`/race_control`) |
+| track / session status | FastF1 | FastF1 | rebuilt from the race control messages |
+| drivers: laps, stints, pit stops | FastF1 | FastF1 | OpenF1 (`/laps`, `/stints`, `/pit`, `/position`, `/race_control`) |
+| telemetry | FastF1 | FastF1 | OpenF1 (`/car_data`, `/location`) |
+
+**OpenF1 → FastF1 format** (so every year has the same fields):
+
+- weather: Time = seconds from the race start, rainfall as 0/1
+- race control messages: driver number as text; `Status` does not exist in OpenF1 and is null
+- 2025 laps: lap end = start of the next lap (last lap: start + duration); totalLaps = highest lap number
+- 2025 drivers: driver id from the acronym; tyreLife = `tyre_age_at_start + (lap - lap_start) + 1`;
+  pit out = pit date + lane duration
+
+**Weather per lap** (`lapWeather`, same method for every year): values interpolated at the midpoint of each
+lap of the winner; Rainfall = 1 if it rained at any point during the lap.
+
+**2025 track / session status** (`rebuild_track_status`, `rebuild_session_status` in `common.py`):
+the messages are read in order; SC / VSC / red flag last until TRACK CLEAR, yellow flags are tracked per sector,
+and the strongest status wins (red > SC > VSC > yellow > clear). Session status has only Started and Finished
+(Inactive, Finalised and Ends are not in the messages). Checked against the real FastF1 status of 2020–2024:
+every SC, VSC and red flag within 1–2 s. Restarts after a red flag checked on OpenF1 Australia 2023.
+
+**Telemetry**: one file per driver (~1 MB, ~20 MB per year), so the page loads only the selected driver.
+Car sensor samples, ~4 per second (~300 per lap) for every year; X/Y = nearest position sample within 300 ms.
+Laps are cut with `lapStart` / `lapEnd` from `YEARdrivers.json`. Checked: green-lap distance ~4860 m
+(`track.json` 4875 m), fastest-lap top speed equal to `drivers.json`. The `fastestLap.telemetry` in
+`drivers.json` has more samples (~620 per lap, FastF1 `get_telemetry`).
 
 
-## to do
+## Known gaps
+
+- 2021 Latifi and 2022 Sainz: one lap only, no pit stops and no fastest lap (both retired on lap 1)
+- 2025 telemetry: no data for the retirement laps of Antonelli (lap 45) and Ocon (lap 28)
+- 2025 session status: only Started and Finished
+- `raceControlMessages.Status`: null in 2024 and 2025 (not in OpenF1)
+- pit stops under a red flag have a very long `pitLaneTime`; they are marked with `redFlag: true`
+- 2022 telemetry: 37 samples (of ~400 000) without X/Y
+
+
+## Web page (web/)
+
+Static page, no Node and no backend: the browser downloads the JSON files and draws everything.
+D3 7.9 and Observable Plot 0.6.16 are imported from the jsDelivr CDN.
+
+`web/serve.py` is `python3 -m http.server` plus a no-cache header: with the plain server the browser keeps
+old JS / JSON for a while, so edits and re-exported data do not show up on reload. Another port:
+`python3 web/serve.py 8001`.
+
+**How the page loads data** (each file is downloaded once, only when needed):
+
+1. page opens → `races.json` (year selector) and `track.json` (track map)
+2. year selected → `YEARrace.json` and `YEARdrivers.json`: results, positions by lap, track status, weather;
+   the driver selector is filled from the results (default: the winner)
+3. driver and lap selected → `telemetry/DRIVERID.json`: the lap drawn on the track map, coloured by speed
+   (default lap: the driver's fastest lap)
+4. a click on a chart or the lap slider changes the selection, and every view redraws
+
+```
+web/
+  serve.py            local server without browser caching
+  index.html          header (year, driver, lap selection) and one card per view
+  css/style.css
+  js/
+    main.js           fills the selectors, keeps the selection valid, redraws all views
+    state.js          shared selection {year, driver, lap}, kept in the URL (?year=2021&driver=hamilton&lap=22)
+    data.js           loads and caches the JSON files
+    lib.js            D3 + Plot imports, track status colours, latestOnly helper
+    views/
+      track.js        track map (D3): corners, start/finish, pit lane, selected lap coloured by speed
+      results.js      results table, click a row = select driver
+      positions.js    positions by lap (Plot), SC / VSC / red flag bands, click = select driver and lap
+      weather.js      track and air temperature by lap, rainy laps shaded, click = select lap
+```
+
+**Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
+`latestOnly(async (state, isCurrent) => {...})`; load data with `data.js`, draw into `el`, call `setState({...})`
+on clicks. Then add a card in `index.html` and the view in `main.js`.
+
+
+## To do
