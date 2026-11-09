@@ -1,0 +1,127 @@
+// Entry point: selectors, lap control, redraw of all views.
+
+import { state, setState, onChange, readUrl } from "./state.js";
+import { loadRaces, loadRace, loadDrivers, fastestLapOf } from "./data.js";
+import { createTrack } from "./views/track.js";
+import { createResults } from "./views/results.js";
+import { createPositions } from "./views/positions.js";
+import { createWeather } from "./views/weather.js";
+
+const $ = (id) => document.getElementById(id);
+const yearSelect = $("year-select");
+const driverSelect = $("driver-select");
+const status = $("status");
+
+const views = [
+  createTrack($("track"), $("track-note")),
+  createResults($("results")),
+  createPositions($("positions")),
+  createWeather($("weather")),
+];
+
+// Closest selection that exists in the data (defaults: latest year, winner, fastest lap).
+async function validSelection(wanted, races) {
+  const years = races.map((r) => r.year);
+  const year = years.includes(wanted.year) ? wanted.year : years[years.length - 1];
+  const [race, drivers] = await Promise.all([loadRace(year), loadDrivers(year)]);
+  const driver = drivers[wanted.driver] ? wanted.driver : race.results[0].DriverId;
+  const laps = drivers[driver].laps.map((l) => l.lapNumber);
+  const lap = laps.includes(wanted.lap) ? wanted.lap : fastestLapOf(drivers[driver]) ?? laps[0];
+  return { year, driver, lap, race };
+}
+
+function fillDriverSelect(race, driver) {
+  driverSelect.replaceChildren(...race.results.map((r) =>
+    new Option(`${r.Abbreviation} · ${r.FullName}`, r.DriverId, false, r.DriverId === driver)));
+}
+
+const lapSlider = $("lap-slider");
+const lapPrev = $("lap-prev");
+const lapNext = $("lap-next");
+const lapValue = $("lap-value");
+const lapFastest = $("lap-fastest");
+let driverLaps = [];
+let fastestLap = null;
+
+async function updateLapControl() {
+  const drivers = await loadDrivers(state.year);
+  const d = drivers[state.driver];
+  driverLaps = d ? d.laps.map((l) => l.lapNumber) : [];
+  fastestLap = fastestLapOf(d);
+  lapSlider.min = driverLaps[0] ?? 1;
+  lapSlider.max = driverLaps[driverLaps.length - 1] ?? 1;
+  lapSlider.value = state.lap ?? lapSlider.min;
+  showLap(state.lap);
+}
+
+function showLap(lap) {
+  const last = driverLaps[driverLaps.length - 1] ?? "–";
+  lapValue.innerHTML = lap == null ? "" :
+    `${lap} / ${last}${lap === fastestLap ? '<span class="tag">fastest</span>' : ""}`;
+  lapPrev.disabled = lap == null || lap <= driverLaps[0];
+  lapNext.disabled = lap == null || lap >= driverLaps[driverLaps.length - 1];
+  lapFastest.disabled = fastestLap == null || lap === fastestLap;
+}
+
+function goToLap(lap) {
+  if (driverLaps.includes(lap)) setState({ lap });
+}
+
+let sliderTimer;
+lapSlider.addEventListener("input", () => {
+  const lap = Number(lapSlider.value);
+  showLap(lap);
+  clearTimeout(sliderTimer);
+  sliderTimer = setTimeout(() => goToLap(lap), 80); // redraw once the thumb pauses
+});
+lapPrev.addEventListener("click", () => goToLap(state.lap - 1));
+lapNext.addEventListener("click", () => goToLap(state.lap + 1));
+lapFastest.addEventListener("click", () => goToLap(fastestLap));
+
+async function redraw() {
+  await updateLapControl();
+  status.textContent = "loading…";
+  try {
+    await Promise.all(views.map((update) => update(state)));
+    status.textContent = "";
+  } catch (e) {
+    console.error(e);
+    status.textContent = `error: ${e.message}`;
+  }
+}
+
+async function start() {
+  const races = await loadRaces();
+  yearSelect.replaceChildren(...races.map((r) => new Option(`${r.year} · winner: ${r.winner}`, r.year)));
+
+  const first = await validSelection(readUrl(), races);
+  fillDriverSelect(first.race, first.driver);
+  yearSelect.value = first.year;
+
+  yearSelect.addEventListener("change", async () => {
+    const next = await validSelection({ year: Number(yearSelect.value), driver: state.driver }, races);
+    fillDriverSelect(next.race, next.driver);
+    setState({ year: next.year, driver: next.driver, lap: next.lap });
+  });
+  driverSelect.addEventListener("change", async () => {
+    const next = await validSelection({ year: state.year, driver: driverSelect.value }, races);
+    setState({ driver: next.driver, lap: next.lap });
+  });
+
+  onChange(() => {
+    driverSelect.value = state.driver;
+    redraw();
+  });
+  setState({ year: first.year, driver: first.driver, lap: first.lap });
+}
+
+let resizeTimer;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(redraw, 200);
+});
+
+start().catch((e) => {
+  console.error(e);
+  status.textContent = `error: ${e.message}`;
+});
