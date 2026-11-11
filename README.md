@@ -191,4 +191,5 @@ web/
 on clicks. Then add a card in `index.html` and the view in `main.js`.
 
 
-## To do
+## Initial plan docs
+(Google doc)[https://docs.google.com/document/d/1-coPe2yPsCshXQa4goQK2VJBtAFUExewNO0QOS5cv7M/edit?tab=t.0]
