@@ -190,6 +190,6 @@ web/
 `latestOnly(async (state, isCurrent) => {...})`; load data with `data.js`, draw into `el`, call `setState({...})`
 on clicks. Then add a card in `index.html` and the view in `main.js`.
 
+ ## Initial plan docs
 
-## Initial plan docs
-[Google doc]([url](https://docs.google.com/document/d/1-coPe2yPsCshXQa4goQK2VJBtAFUExewNO0QOS5cv7M/edit?tab=t.0))
+[Google Doc](https://docs.google.com/document/d/1-coPe2yPsCshXQa4goQK2VJBtAFUExewNO0QOS5cv7M/edit?tab=t.0)
