@@ -1,0 +1,2486 @@
+{
+ "year": 2020,
+ "lapLength": 4842.5,
+ "overtakes": [
+  {
+   "time": 1.8,
+   "lap": 1,
+   "overtaking": "gasly",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 452.6
+  },
+  {
+   "time": 1.8,
+   "lap": 1,
+   "overtaking": "ricciardo",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2968.9
+  },
+  {
+   "time": 2.1,
+   "lap": 1,
+   "overtaking": "gasly",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 424.9
+  },
+  {
+   "time": 2.3,
+   "lap": 1,
+   "overtaking": "ricciardo",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 447.6
+  },
+  {
+   "time": 2.5,
+   "lap": 1,
+   "overtaking": "ricciardo",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 417.3
+  },
+  {
+   "time": 2.6,
+   "lap": 1,
+   "overtaking": "albon",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 442.5
+  },
+  {
+   "time": 2.8,
+   "lap": 1,
+   "overtaking": "albon",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 411.9
+  },
+  {
+   "time": 3.1,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "latifi",
+   "type": "track",
+   "maxGap": 336.0
+  },
+  {
+   "time": 3.1,
+   "lap": 1,
+   "overtaking": "leclerc",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 444.6
+  },
+  {
+   "time": 3.3,
+   "lap": 1,
+   "overtaking": "leclerc",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 414.1
+  },
+  {
+   "time": 3.5,
+   "lap": 1,
+   "overtaking": "kvyat",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 433.5
+  },
+  {
+   "time": 3.6,
+   "lap": 1,
+   "overtaking": "kvyat",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 401.9
+  },
+  {
+   "time": 3.6,
+   "lap": 1,
+   "overtaking": "norris",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 418.6
+  },
+  {
+   "time": 3.7,
+   "lap": 1,
+   "overtaking": "norris",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 388.1
+  },
+  {
+   "time": 3.7,
+   "lap": 1,
+   "overtaking": "sainz",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 387.9
+  },
+  {
+   "time": 3.7,
+   "lap": 1,
+   "overtaking": "sainz",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 419.5
+  },
+  {
+   "time": 3.8,
+   "lap": 1,
+   "overtaking": "perez",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 403.6
+  },
+  {
+   "time": 4.0,
+   "lap": 1,
+   "overtaking": "perez",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 374.6
+  },
+  {
+   "time": 4.3,
+   "lap": 1,
+   "overtaking": "ocon",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 392.5
+  },
+  {
+   "time": 4.4,
+   "lap": 1,
+   "overtaking": "ocon",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 359.6
+  },
+  {
+   "time": 4.5,
+   "lap": 1,
+   "overtaking": "russell",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 367.5
+  },
+  {
+   "time": 4.6,
+   "lap": 1,
+   "overtaking": "russell",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 335.9
+  },
+  {
+   "time": 4.6,
+   "lap": 1,
+   "overtaking": "stroll",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 361.5
+  },
+  {
+   "time": 4.6,
+   "lap": 1,
+   "overtaking": "vettel",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 348.1
+  },
+  {
+   "time": 4.6,
+   "lap": 1,
+   "overtaking": "vettel",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 379.5
+  },
+  {
+   "time": 4.7,
+   "lap": 1,
+   "overtaking": "stroll",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 330.3
+  },
+  {
+   "time": 4.9,
+   "lap": 1,
+   "overtaking": "grosjean",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 354.6
+  },
+  {
+   "time": 5.0,
+   "lap": 1,
+   "overtaking": "grosjean",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 324.6
+  },
+  {
+   "time": 5.1,
+   "lap": 1,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 345.5
+  },
+  {
+   "time": 5.2,
+   "lap": 1,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 314.9
+  },
+  {
+   "time": 5.2,
+   "lap": 1,
+   "overtaking": "raikkonen",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 342.5
+  },
+  {
+   "time": 5.3,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 336.5
+  },
+  {
+   "time": 5.3,
+   "lap": 1,
+   "overtaking": "raikkonen",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 311.6
+  },
+  {
+   "time": 5.4,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 304.9
+  },
+  {
+   "time": 5.6,
+   "lap": 1,
+   "overtaking": "latifi",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 319.5
+  },
+  {
+   "time": 5.7,
+   "lap": 1,
+   "overtaking": "latifi",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 288.3
+  },
+  {
+   "time": 5.8,
+   "lap": 1,
+   "overtaking": "vettel",
+   "overtaken": "russell",
+   "type": "track",
+   "maxGap": 14.8
+  },
+  {
+   "time": 9.5,
+   "lap": 1,
+   "overtaking": "leclerc",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 159.0
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "giovinazzi",
+   "type": "track",
+   "maxGap": 4720.5
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "grosjean",
+   "type": "track",
+   "maxGap": 4793.5
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 77479.3
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "latifi",
+   "type": "track",
+   "maxGap": 4758.5
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "ocon",
+   "type": "track",
+   "maxGap": 171101.2
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "raikkonen",
+   "type": "track",
+   "maxGap": 4695.4
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "russell",
+   "type": "track",
+   "maxGap": 55296.9
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 5819.2
+  },
+  {
+   "time": 9.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "vettel",
+   "type": "track",
+   "maxGap": 4831.5
+  },
+  {
+   "time": 10.1,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "giovinazzi",
+   "type": "track",
+   "maxGap": 5574.5
+  },
+  {
+   "time": 10.1,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "grosjean",
+   "type": "track",
+   "maxGap": 6325.5
+  },
+  {
+   "time": 10.1,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 77480.0
+  },
+  {
+   "time": 10.1,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "latifi",
+   "type": "track",
+   "maxGap": 5671.1
+  },
+  {
+   "time": 10.1,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "raikkonen",
+   "type": "track",
+   "maxGap": 5275.4
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 4492.5
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "gasly",
+   "type": "track",
+   "maxGap": 266336.3
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "kvyat",
+   "type": "track",
+   "maxGap": 4561.3
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "leclerc",
+   "type": "track",
+   "maxGap": 4395.2
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "max_verstappen",
+   "type": "track",
+   "maxGap": 154.7
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "norris",
+   "type": "track",
+   "maxGap": 4708.3
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "ocon",
+   "type": "track",
+   "maxGap": 171101.9
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "perez",
+   "type": "track",
+   "maxGap": 4125.5
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "ricciardo",
+   "type": "track",
+   "maxGap": 4267.4
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "russell",
+   "type": "track",
+   "maxGap": 55297.6
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "sainz",
+   "type": "track",
+   "maxGap": 4626.2
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 6746.9
+  },
+  {
+   "time": 10.2,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "vettel",
+   "type": "track",
+   "maxGap": 5351.4
+  },
+  {
+   "time": 10.4,
+   "lap": 1,
+   "overtaking": "ricciardo",
+   "overtaken": "gasly",
+   "type": "track",
+   "maxGap": 266335.9
+  },
+  {
+   "time": 10.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "kvyat",
+   "type": "track",
+   "maxGap": 3762.3
+  },
+  {
+   "time": 10.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "norris",
+   "type": "track",
+   "maxGap": 3909.5
+  },
+  {
+   "time": 10.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "perez",
+   "type": "track",
+   "maxGap": 2426.5
+  },
+  {
+   "time": 10.9,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "sainz",
+   "type": "track",
+   "maxGap": 3827.2
+  },
+  {
+   "time": 10.9,
+   "lap": 1,
+   "overtaking": "raikkonen",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 9.8
+  },
+  {
+   "time": 11.0,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 3703.5
+  },
+  {
+   "time": 11.0,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "gasly",
+   "type": "track",
+   "maxGap": 266335.6
+  },
+  {
+   "time": 11.0,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "leclerc",
+   "type": "track",
+   "maxGap": 3610.4
+  },
+  {
+   "time": 11.0,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "max_verstappen",
+   "type": "track",
+   "maxGap": 1817.0
+  },
+  {
+   "time": 11.0,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "ricciardo",
+   "type": "track",
+   "maxGap": 3536.4
+  },
+  {
+   "time": 11.9,
+   "lap": 1,
+   "overtaking": "russell",
+   "overtaken": "vettel",
+   "type": "track",
+   "maxGap": 226.0
+  },
+  {
+   "time": 12.2,
+   "lap": 1,
+   "overtaking": "stroll",
+   "overtaken": "vettel",
+   "type": "track",
+   "maxGap": 17.0
+  },
+  {
+   "time": 12.8,
+   "lap": 1,
+   "overtaking": "hamilton",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 141.8
+  },
+  {
+   "time": 13.2,
+   "lap": 1,
+   "overtaking": "sainz",
+   "overtaken": "norris",
+   "type": "track",
+   "maxGap": 24.0
+  },
+  {
+   "time": 16.3,
+   "lap": 1,
+   "overtaking": "bottas",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 379.0
+  },
+  {
+   "time": 18.2,
+   "lap": 1,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "raikkonen",
+   "type": "track",
+   "maxGap": 26.8
+  },
+  {
+   "time": 18.7,
+   "lap": 1,
+   "overtaking": "max_verstappen",
+   "overtaken": "hamilton",
+   "type": "track",
+   "maxGap": 154.8
+  },
+  {
+   "time": 19.2,
+   "lap": 1,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "grosjean",
+   "type": "track",
+   "maxGap": 60.9
+  },
+  {
+   "time": 22.7,
+   "lap": 1,
+   "overtaking": "vettel",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 4022.5
+  },
+  {
+   "time": 23.4,
+   "lap": 1,
+   "overtaking": "raikkonen",
+   "overtaken": "grosjean",
+   "type": "track",
+   "maxGap": 2574.4
+  },
+  {
+   "time": 23.8,
+   "lap": 1,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 92.0
+  },
+  {
+   "time": 24.8,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "grosjean",
+   "type": "track",
+   "maxGap": 1834.8
+  },
+  {
+   "time": 24.9,
+   "lap": 1,
+   "overtaking": "raikkonen",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 3761.5
+  },
+  {
+   "time": 26.0,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 2376.5
+  },
+  {
+   "time": 27.1,
+   "lap": 1,
+   "overtaking": "grosjean",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 2256.5
+  },
+  {
+   "time": 28.9,
+   "lap": 1,
+   "overtaking": "norris",
+   "overtaken": "sainz",
+   "type": "track",
+   "maxGap": 69.9
+  },
+  {
+   "time": 38.0,
+   "lap": 1,
+   "overtaking": "latifi",
+   "overtaken": "stroll",
+   "type": "track",
+   "maxGap": 3390.5
+  },
+  {
+   "time": 38.8,
+   "lap": 1,
+   "overtaking": "raikkonen",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 77479.8
+  },
+  {
+   "time": 39.1,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 1435.0
+  },
+  {
+   "time": 39.9,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "raikkonen",
+   "type": "track",
+   "maxGap": 157.0
+  },
+  {
+   "time": 40.0,
+   "lap": 1,
+   "overtaking": "grosjean",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 1303.5
+  },
+  {
+   "time": 40.6,
+   "lap": 1,
+   "overtaking": "latifi",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 77479.2
+  },
+  {
+   "time": 40.9,
+   "lap": 1,
+   "overtaking": "stroll",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 993.0
+  },
+  {
+   "time": 47.7,
+   "lap": 1,
+   "overtaking": "giovinazzi",
+   "overtaken": "vettel",
+   "type": "track",
+   "maxGap": 87.0
+  },
+  {
+   "time": 114.7,
+   "lap": 2,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "stroll",
+   "type": "pit",
+   "maxGap": 1436.0
+  },
+  {
+   "time": 425.0,
+   "lap": 6,
+   "overtaking": "sainz",
+   "overtaken": "norris",
+   "type": "track",
+   "maxGap": 2049.4
+  },
+  {
+   "time": 653.5,
+   "lap": 8,
+   "overtaking": "leclerc",
+   "overtaken": "gasly",
+   "type": "track",
+   "maxGap": 266336.3
+  },
+  {
+   "time": 655.5,
+   "lap": 8,
+   "overtaking": "albon",
+   "overtaken": "gasly",
+   "type": "track",
+   "maxGap": 266334.7
+  },
+  {
+   "time": 656.8,
+   "lap": 9,
+   "overtaking": "kvyat",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266335.2
+  },
+  {
+   "time": 658.2,
+   "lap": 8,
+   "overtaking": "sainz",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266329.3
+  },
+  {
+   "time": 659.8,
+   "lap": 9,
+   "overtaking": "norris",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266336.2
+  },
+  {
+   "time": 661.0,
+   "lap": 8,
+   "overtaking": "perez",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266335.7
+  },
+  {
+   "time": 662.2,
+   "lap": 9,
+   "overtaking": "ocon",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 95234.4
+  },
+  {
+   "time": 663.9,
+   "lap": 8,
+   "overtaking": "russell",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 211038.7
+  },
+  {
+   "time": 664.9,
+   "lap": 8,
+   "overtaking": "giovinazzi",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266333.5
+  },
+  {
+   "time": 665.6,
+   "lap": 8,
+   "overtaking": "vettel",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266333.4
+  },
+  {
+   "time": 666.6,
+   "lap": 8,
+   "overtaking": "raikkonen",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266336.2
+  },
+  {
+   "time": 667.3,
+   "lap": 8,
+   "overtaking": "grosjean",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266326.0
+  },
+  {
+   "time": 668.5,
+   "lap": 8,
+   "overtaking": "latifi",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266335.6
+  },
+  {
+   "time": 680.6,
+   "lap": 9,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 188856.4
+  },
+  {
+   "time": 697.4,
+   "lap": 8,
+   "overtaking": "stroll",
+   "overtaken": "gasly",
+   "type": "retirement",
+   "maxGap": 266332.3
+  },
+  {
+   "time": 747.7,
+   "lap": 9,
+   "overtaking": "latifi",
+   "overtaken": "grosjean",
+   "type": "track",
+   "maxGap": 1997.4
+  },
+  {
+   "time": 763.6,
+   "lap": 10,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "grosjean",
+   "type": "pit",
+   "maxGap": 1313.4
+  },
+  {
+   "time": 826.8,
+   "lap": 10,
+   "overtaking": "vettel",
+   "overtaken": "giovinazzi",
+   "type": "pit",
+   "maxGap": 2494.4
+  },
+  {
+   "time": 828.5,
+   "lap": 10,
+   "overtaking": "raikkonen",
+   "overtaken": "giovinazzi",
+   "type": "pit",
+   "maxGap": 2228.4
+  },
+  {
+   "time": 830.2,
+   "lap": 10,
+   "overtaking": "latifi",
+   "overtaken": "giovinazzi",
+   "type": "pit",
+   "maxGap": 1884.1
+  },
+  {
+   "time": 843.9,
+   "lap": 11,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "giovinazzi",
+   "type": "pit",
+   "maxGap": 1206.5
+  },
+  {
+   "time": 908.1,
+   "lap": 11,
+   "overtaking": "vettel",
+   "overtaken": "russell",
+   "type": "pit",
+   "maxGap": 2258.4
+  },
+  {
+   "time": 910.0,
+   "lap": 11,
+   "overtaking": "raikkonen",
+   "overtaken": "russell",
+   "type": "pit",
+   "maxGap": 1968.5
+  },
+  {
+   "time": 912.4,
+   "lap": 12,
+   "overtaking": "latifi",
+   "overtaken": "russell",
+   "type": "pit",
+   "maxGap": 1581.0
+  },
+  {
+   "time": 924.9,
+   "lap": 12,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "russell",
+   "type": "pit",
+   "maxGap": 968.3
+  },
+  {
+   "time": 1057.8,
+   "lap": 13,
+   "overtaking": "albon",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 1573.7
+  },
+  {
+   "time": 1059.2,
+   "lap": 13,
+   "overtaking": "kvyat",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 1549.8
+  },
+  {
+   "time": 1062.3,
+   "lap": 14,
+   "overtaking": "sainz",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 1746.5
+  },
+  {
+   "time": 1063.0,
+   "lap": 13,
+   "overtaking": "perez",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 2309.5
+  },
+  {
+   "time": 1065.8,
+   "lap": 14,
+   "overtaking": "perez",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 2070.5
+  },
+  {
+   "time": 1069.1,
+   "lap": 13,
+   "overtaking": "vettel",
+   "overtaken": "ocon",
+   "type": "pit",
+   "maxGap": 171099.0
+  },
+  {
+   "time": 1069.9,
+   "lap": 14,
+   "overtaking": "vettel",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 2076.4
+  },
+  {
+   "time": 1070.8,
+   "lap": 14,
+   "overtaking": "vettel",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 1543.9
+  },
+  {
+   "time": 1071.8,
+   "lap": 14,
+   "overtaking": "raikkonen",
+   "overtaken": "ocon",
+   "type": "pit",
+   "maxGap": 171101.8
+  },
+  {
+   "time": 1072.5,
+   "lap": 14,
+   "overtaking": "raikkonen",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 1810.3
+  },
+  {
+   "time": 1073.3,
+   "lap": 14,
+   "overtaking": "raikkonen",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 1253.2
+  },
+  {
+   "time": 1074.6,
+   "lap": 14,
+   "overtaking": "latifi",
+   "overtaken": "ocon",
+   "type": "pit",
+   "maxGap": 171101.1
+  },
+  {
+   "time": 1075.2,
+   "lap": 14,
+   "overtaking": "latifi",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 1395.0
+  },
+  {
+   "time": 1076.1,
+   "lap": 14,
+   "overtaking": "latifi",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 953.3
+  },
+  {
+   "time": 1076.6,
+   "lap": 14,
+   "overtaking": "ocon",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 20.8
+  },
+  {
+   "time": 1080.3,
+   "lap": 14,
+   "overtaking": "norris",
+   "overtaken": "ocon",
+   "type": "pit",
+   "maxGap": 171101.8
+  },
+  {
+   "time": 1084.5,
+   "lap": 14,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "ocon",
+   "type": "pit",
+   "maxGap": 1160.5
+  },
+  {
+   "time": 1085.7,
+   "lap": 14,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 779.0
+  },
+  {
+   "time": 1088.1,
+   "lap": 14,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "leclerc",
+   "type": "pit",
+   "maxGap": 340.9
+  },
+  {
+   "time": 1100.4,
+   "lap": 14,
+   "overtaking": "russell",
+   "overtaken": "ocon",
+   "type": "pit",
+   "maxGap": 115804.3
+  },
+  {
+   "time": 1141.1,
+   "lap": 14,
+   "overtaking": "sainz",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1897.5
+  },
+  {
+   "time": 1141.3,
+   "lap": 14,
+   "overtaking": "sainz",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 1847.5
+  },
+  {
+   "time": 1142.5,
+   "lap": 15,
+   "overtaking": "sainz",
+   "overtaken": "ricciardo",
+   "type": "pit",
+   "maxGap": 1658.3
+  },
+  {
+   "time": 1144.3,
+   "lap": 14,
+   "overtaking": "perez",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 2120.3
+  },
+  {
+   "time": 1144.3,
+   "lap": 14,
+   "overtaking": "perez",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 2175.5
+  },
+  {
+   "time": 1145.2,
+   "lap": 15,
+   "overtaking": "perez",
+   "overtaken": "ricciardo",
+   "type": "pit",
+   "maxGap": 2011.5
+  },
+  {
+   "time": 1149.2,
+   "lap": 15,
+   "overtaking": "kvyat",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 64.0
+  },
+  {
+   "time": 1151.1,
+   "lap": 15,
+   "overtaking": "vettel",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 1652.1
+  },
+  {
+   "time": 1151.5,
+   "lap": 15,
+   "overtaking": "kvyat",
+   "overtaken": "ricciardo",
+   "type": "pit",
+   "maxGap": 16.7
+  },
+  {
+   "time": 1151.6,
+   "lap": 15,
+   "overtaking": "vettel",
+   "overtaken": "ricciardo",
+   "type": "pit",
+   "maxGap": 1356.0
+  },
+  {
+   "time": 1151.7,
+   "lap": 15,
+   "overtaking": "vettel",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1902.3
+  },
+  {
+   "time": 1153.4,
+   "lap": 15,
+   "overtaking": "raikkonen",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 1398.0
+  },
+  {
+   "time": 1153.9,
+   "lap": 15,
+   "overtaking": "raikkonen",
+   "overtaken": "ricciardo",
+   "type": "pit",
+   "maxGap": 1127.3
+  },
+  {
+   "time": 1154.1,
+   "lap": 15,
+   "overtaking": "raikkonen",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1618.4
+  },
+  {
+   "time": 1154.5,
+   "lap": 15,
+   "overtaking": "ricciardo",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1649.4
+  },
+  {
+   "time": 1156.1,
+   "lap": 15,
+   "overtaking": "latifi",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 1077.5
+  },
+  {
+   "time": 1156.3,
+   "lap": 15,
+   "overtaking": "latifi",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1225.5
+  },
+  {
+   "time": 1156.9,
+   "lap": 15,
+   "overtaking": "albon",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1350.4
+  },
+  {
+   "time": 1157.0,
+   "lap": 15,
+   "overtaking": "latifi",
+   "overtaken": "ricciardo",
+   "type": "pit",
+   "maxGap": 866.8
+  },
+  {
+   "time": 1167.5,
+   "lap": 15,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 528.9
+  },
+  {
+   "time": 1168.0,
+   "lap": 15,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 461.0
+  },
+  {
+   "time": 1168.9,
+   "lap": 15,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "ricciardo",
+   "type": "pit",
+   "maxGap": 242.9
+  },
+  {
+   "time": 1171.0,
+   "lap": 15,
+   "overtaking": "leclerc",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1433.2
+  },
+  {
+   "time": 1171.7,
+   "lap": 15,
+   "overtaking": "leclerc",
+   "overtaken": "albon",
+   "type": "pit",
+   "maxGap": 2682.2
+  },
+  {
+   "time": 1383.1,
+   "lap": 17,
+   "overtaking": "perez",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 2248.2
+  },
+  {
+   "time": 1391.5,
+   "lap": 18,
+   "overtaking": "vettel",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 1966.3
+  },
+  {
+   "time": 1394.5,
+   "lap": 18,
+   "overtaking": "raikkonen",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 1711.2
+  },
+  {
+   "time": 1397.7,
+   "lap": 18,
+   "overtaking": "latifi",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 1264.5
+  },
+  {
+   "time": 1407.9,
+   "lap": 18,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 669.0
+  },
+  {
+   "time": 1411.9,
+   "lap": 18,
+   "overtaking": "ricciardo",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 1720.4
+  },
+  {
+   "time": 1413.2,
+   "lap": 18,
+   "overtaking": "leclerc",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 1538.5
+  },
+  {
+   "time": 1415.8,
+   "lap": 18,
+   "overtaking": "albon",
+   "overtaken": "sainz",
+   "type": "track",
+   "maxGap": 1475.5
+  },
+  {
+   "time": 1417.8,
+   "lap": 18,
+   "overtaking": "kvyat",
+   "overtaken": "sainz",
+   "type": "track",
+   "maxGap": 420.0
+  },
+  {
+   "time": 1424.6,
+   "lap": 18,
+   "overtaking": "norris",
+   "overtaken": "sainz",
+   "type": "track",
+   "maxGap": 61.8
+  },
+  {
+   "time": 1426.0,
+   "lap": 18,
+   "overtaking": "sainz",
+   "overtaken": "norris",
+   "type": "track",
+   "maxGap": 255.9
+  },
+  {
+   "time": 1434.9,
+   "lap": 18,
+   "overtaking": "hamilton",
+   "overtaken": "max_verstappen",
+   "type": "pit",
+   "maxGap": 56601.6
+  },
+  {
+   "time": 1514.4,
+   "lap": 20,
+   "overtaking": "hamilton",
+   "overtaken": "bottas",
+   "type": "pit",
+   "maxGap": 1992.5
+  },
+  {
+   "time": 2134.3,
+   "lap": 27,
+   "overtaking": "ricciardo",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 77479.5
+  },
+  {
+   "time": 2155.8,
+   "lap": 27,
+   "overtaking": "leclerc",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 77479.9
+  },
+  {
+   "time": 2188.6,
+   "lap": 28,
+   "overtaking": "vettel",
+   "overtaken": "perez",
+   "type": "pit",
+   "maxGap": 1195.5
+  },
+  {
+   "time": 2192.7,
+   "lap": 28,
+   "overtaking": "raikkonen",
+   "overtaken": "perez",
+   "type": "pit",
+   "maxGap": 928.5
+  },
+  {
+   "time": 2199.6,
+   "lap": 28,
+   "overtaking": "latifi",
+   "overtaken": "perez",
+   "type": "pit",
+   "maxGap": 556.9
+  },
+  {
+   "time": 2207.8,
+   "lap": 27,
+   "overtaking": "albon",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 77478.3
+  },
+  {
+   "time": 2208.7,
+   "lap": 27,
+   "overtaking": "kvyat",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 77478.9
+  },
+  {
+   "time": 2209.1,
+   "lap": 27,
+   "overtaking": "sainz",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 77472.9
+  },
+  {
+   "time": 2210.4,
+   "lap": 27,
+   "overtaking": "norris",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 77479.8
+  },
+  {
+   "time": 2214.6,
+   "lap": 28,
+   "overtaking": "russell",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 22182.4
+  },
+  {
+   "time": 2220.5,
+   "lap": 28,
+   "overtaking": "ocon",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 1065.8
+  },
+  {
+   "time": 2224.0,
+   "lap": 28,
+   "overtaking": "giovinazzi",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 77477.1
+  },
+  {
+   "time": 2226.2,
+   "lap": 28,
+   "overtaking": "grosjean",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 77469.6
+  },
+  {
+   "time": 2227.9,
+   "lap": 28,
+   "overtaking": "stroll",
+   "overtaken": "kevin_magnussen",
+   "type": "pit",
+   "maxGap": 1085.5
+  },
+  {
+   "time": 2268.4,
+   "lap": 28,
+   "overtaking": "giovinazzi",
+   "overtaken": "ocon",
+   "type": "track",
+   "maxGap": 171099.1
+  },
+  {
+   "time": 2273.4,
+   "lap": 28,
+   "overtaking": "grosjean",
+   "overtaken": "ocon",
+   "type": "track",
+   "maxGap": 171091.6
+  },
+  {
+   "time": 2275.4,
+   "lap": 28,
+   "overtaking": "stroll",
+   "overtaken": "ocon",
+   "type": "track",
+   "maxGap": 171097.9
+  },
+  {
+   "time": 2289.5,
+   "lap": 28,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "ocon",
+   "type": "track",
+   "maxGap": 93621.9
+  },
+  {
+   "time": 2410.4,
+   "lap": 30,
+   "overtaking": "kevin_magnussen",
+   "overtaken": "stroll",
+   "type": "pit",
+   "maxGap": 626.0
+  },
+  {
+   "time": 2763.0,
+   "lap": 34,
+   "overtaking": "perez",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 4650.4
+  },
+  {
+   "time": 2771.1,
+   "lap": 35,
+   "overtaking": "ricciardo",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 4741.5
+  },
+  {
+   "time": 2774.5,
+   "lap": 35,
+   "overtaking": "leclerc",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 4700.5
+  },
+  {
+   "time": 2777.4,
+   "lap": 35,
+   "overtaking": "albon",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 4680.5
+  },
+  {
+   "time": 2781.4,
+   "lap": 35,
+   "overtaking": "kvyat",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 4590.5
+  },
+  {
+   "time": 2782.8,
+   "lap": 35,
+   "overtaking": "sainz",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 4563.5
+  },
+  {
+   "time": 2785.4,
+   "lap": 35,
+   "overtaking": "norris",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 4472.3
+  },
+  {
+   "time": 2789.5,
+   "lap": 35,
+   "overtaking": "russell",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 818.8
+  },
+  {
+   "time": 2794.7,
+   "lap": 35,
+   "overtaking": "giovinazzi",
+   "overtaken": "latifi",
+   "type": "pit",
+   "maxGap": 299.8
+  },
+  {
+   "time": 2900.1,
+   "lap": 36,
+   "overtaking": "stroll",
+   "overtaken": "kevin_magnussen",
+   "type": "track",
+   "maxGap": 77475.9
+  },
+  {
+   "time": 3154.7,
+   "lap": 40,
+   "overtaking": "raikkonen",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 2175.3
+  },
+  {
+   "time": 3158.7,
+   "lap": 40,
+   "overtaking": "perez",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 4738.5
+  },
+  {
+   "time": 3165.8,
+   "lap": 40,
+   "overtaking": "ricciardo",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 4823.5
+  },
+  {
+   "time": 3168.1,
+   "lap": 40,
+   "overtaking": "leclerc",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 4792.4
+  },
+  {
+   "time": 3170.5,
+   "lap": 40,
+   "overtaking": "albon",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 4771.5
+  },
+  {
+   "time": 3173.5,
+   "lap": 40,
+   "overtaking": "kvyat",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 4684.5
+  },
+  {
+   "time": 3175.6,
+   "lap": 40,
+   "overtaking": "sainz",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 4661.3
+  },
+  {
+   "time": 3179.6,
+   "lap": 40,
+   "overtaking": "norris",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 4590.5
+  },
+  {
+   "time": 3185.5,
+   "lap": 40,
+   "overtaking": "russell",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 909.0
+  },
+  {
+   "time": 3192.4,
+   "lap": 40,
+   "overtaking": "giovinazzi",
+   "overtaken": "vettel",
+   "type": "track",
+   "maxGap": 111.0
+  },
+  {
+   "time": 3367.3,
+   "lap": 43,
+   "overtaking": "max_verstappen",
+   "overtaken": "bottas",
+   "type": "track",
+   "maxGap": 846.4
+  },
+  {
+   "time": 3510.8,
+   "lap": 44,
+   "overtaking": "vettel",
+   "overtaken": "giovinazzi",
+   "type": "track",
+   "maxGap": 365.5
+  },
+  {
+   "time": 3866.0,
+   "lap": 48,
+   "overtaking": "perez",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 4582.5
+  },
+  {
+   "time": 3876.4,
+   "lap": 49,
+   "overtaking": "ricciardo",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 4675.5
+  },
+  {
+   "time": 3878.5,
+   "lap": 49,
+   "overtaking": "leclerc",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 4636.5
+  },
+  {
+   "time": 3880.4,
+   "lap": 49,
+   "overtaking": "albon",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 4616.5
+  },
+  {
+   "time": 3881.8,
+   "lap": 49,
+   "overtaking": "kvyat",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 4514.4
+  },
+  {
+   "time": 3882.8,
+   "lap": 49,
+   "overtaking": "sainz",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 4484.5
+  },
+  {
+   "time": 3885.4,
+   "lap": 49,
+   "overtaking": "norris",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 4405.5
+  },
+  {
+   "time": 3896.3,
+   "lap": 49,
+   "overtaking": "russell",
+   "overtaken": "raikkonen",
+   "type": "pit",
+   "maxGap": 199.9
+  },
+  {
+   "time": 4016.0,
+   "lap": 51,
+   "overtaking": "bottas",
+   "overtaken": "max_verstappen",
+   "type": "track",
+   "maxGap": 3535.6
+  },
+  {
+   "time": 4045.3,
+   "lap": 51,
+   "overtaking": "perez",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 2586.8
+  },
+  {
+   "time": 4061.4,
+   "lap": 51,
+   "overtaking": "ricciardo",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 2030.0
+  },
+  {
+   "time": 4063.9,
+   "lap": 51,
+   "overtaking": "leclerc",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 1919.4
+  },
+  {
+   "time": 4065.7,
+   "lap": 51,
+   "overtaking": "albon",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 1847.0
+  },
+  {
+   "time": 4068.8,
+   "lap": 51,
+   "overtaking": "kvyat",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 1670.2
+  },
+  {
+   "time": 4069.6,
+   "lap": 51,
+   "overtaking": "sainz",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 1622.5
+  },
+  {
+   "time": 4071.4,
+   "lap": 51,
+   "overtaking": "norris",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 1588.2
+  },
+  {
+   "time": 4091.0,
+   "lap": 51,
+   "overtaking": "russell",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 397.3
+  },
+  {
+   "time": 4092.4,
+   "lap": 51,
+   "overtaking": "stroll",
+   "overtaken": "grosjean",
+   "type": "pit",
+   "maxGap": 708.0
+  },
+  {
+   "time": 4092.6,
+   "lap": 51,
+   "overtaking": "raikkonen",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 367.4
+  },
+  {
+   "time": 4095.1,
+   "lap": 51,
+   "overtaking": "vettel",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 308.7
+  },
+  {
+   "time": 4096.2,
+   "lap": 51,
+   "overtaking": "giovinazzi",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 228.5
+  },
+  {
+   "time": 4097.8,
+   "lap": 51,
+   "overtaking": "latifi",
+   "overtaken": "max_verstappen",
+   "type": "neutralized",
+   "maxGap": 185.1
+  },
+  {
+   "time": 4105.5,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "giovinazzi",
+   "type": "neutralized",
+   "maxGap": 4602.5
+  },
+  {
+   "time": 4105.5,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "latifi",
+   "type": "neutralized",
+   "maxGap": 4649.9
+  },
+  {
+   "time": 4105.5,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "raikkonen",
+   "type": "neutralized",
+   "maxGap": 4469.1
+  },
+  {
+   "time": 4105.5,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "russell",
+   "type": "neutralized",
+   "maxGap": 4440.0
+  },
+  {
+   "time": 4105.5,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "vettel",
+   "type": "neutralized",
+   "maxGap": 4523.7
+  },
+  {
+   "time": 4105.6,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "albon",
+   "type": "neutralized",
+   "maxGap": 2979.1
+  },
+  {
+   "time": 4105.6,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "kvyat",
+   "type": "neutralized",
+   "maxGap": 3157.2
+  },
+  {
+   "time": 4105.6,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "leclerc",
+   "type": "neutralized",
+   "maxGap": 2908.5
+  },
+  {
+   "time": 4105.6,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "norris",
+   "type": "neutralized",
+   "maxGap": 3242.6
+  },
+  {
+   "time": 4105.6,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "perez",
+   "type": "neutralized",
+   "maxGap": 2245.7
+  },
+  {
+   "time": 4105.6,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "ricciardo",
+   "type": "neutralized",
+   "maxGap": 2802.9
+  },
+  {
+   "time": 4105.6,
+   "lap": 51,
+   "overtaking": "max_verstappen",
+   "overtaken": "sainz",
+   "type": "neutralized",
+   "maxGap": 3206.5
+  },
+  {
+   "time": 4105.7,
+   "lap": 52,
+   "overtaking": "max_verstappen",
+   "overtaken": "bottas",
+   "type": "pit",
+   "maxGap": 1300.6
+  },
+  {
+   "time": 4136.5,
+   "lap": 52,
+   "overtaking": "ricciardo",
+   "overtaken": "perez",
+   "type": "pit",
+   "maxGap": 858.4
+  },
+  {
+   "time": 4138.3,
+   "lap": 52,
+   "overtaking": "leclerc",
+   "overtaken": "perez",
+   "type": "pit",
+   "maxGap": 653.0
+  },
+  {
+   "time": 4138.7,
+   "lap": 51,
+   "overtaking": "norris",
+   "overtaken": "sainz",
+   "type": "pit",
+   "maxGap": 1229.4
+  },
+  {
+   "time": 4139.5,
+   "lap": 52,
+   "overtaking": "albon",
+   "overtaken": "perez",
+   "type": "pit",
+   "maxGap": 602.0
+  },
+  {
+   "time": 4140.4,
+   "lap": 51,
+   "overtaking": "norris",
+   "overtaken": "kvyat",
+   "type": "pit",
+   "maxGap": 1176.5
+  },
+  {
+   "time": 4141.8,
+   "lap": 52,
+   "overtaking": "bottas",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56600.9
+  },
+  {
+   "time": 4149.8,
+   "lap": 52,
+   "overtaking": "norris",
+   "overtaken": "perez",
+   "type": "pit",
+   "maxGap": 294.9
+  },
+  {
+   "time": 4162.1,
+   "lap": 52,
+   "overtaking": "ricciardo",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56601.2
+  },
+  {
+   "time": 4163.2,
+   "lap": 52,
+   "overtaking": "leclerc",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56601.6
+  },
+  {
+   "time": 4164.3,
+   "lap": 52,
+   "overtaking": "albon",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56600.0
+  },
+  {
+   "time": 4171.4,
+   "lap": 52,
+   "overtaking": "norris",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56601.5
+  },
+  {
+   "time": 4174.3,
+   "lap": 52,
+   "overtaking": "perez",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56600.9
+  },
+  {
+   "time": 4184.4,
+   "lap": 51,
+   "overtaking": "giovinazzi",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 937.3
+  },
+  {
+   "time": 4187.6,
+   "lap": 51,
+   "overtaking": "latifi",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 801.9
+  },
+  {
+   "time": 4188.9,
+   "lap": 52,
+   "overtaking": "kvyat",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56600.5
+  },
+  {
+   "time": 4189.3,
+   "lap": 52,
+   "overtaking": "sainz",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56594.6
+  },
+  {
+   "time": 4192.6,
+   "lap": 52,
+   "overtaking": "stroll",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 728.0
+  },
+  {
+   "time": 4204.6,
+   "lap": 52,
+   "overtaking": "grosjean",
+   "overtaken": "vettel",
+   "type": "pit",
+   "maxGap": 752.0
+  },
+  {
+   "time": 4221.1,
+   "lap": 52,
+   "overtaking": "russell",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 1304.0
+  },
+  {
+   "time": 4222.9,
+   "lap": 52,
+   "overtaking": "raikkonen",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56601.5
+  },
+  {
+   "time": 4223.6,
+   "lap": 52,
+   "overtaking": "giovinazzi",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56598.8
+  },
+  {
+   "time": 4225.2,
+   "lap": 52,
+   "overtaking": "latifi",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56600.8
+  },
+  {
+   "time": 4226.8,
+   "lap": 52,
+   "overtaking": "stroll",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56597.6
+  },
+  {
+   "time": 4227.9,
+   "lap": 52,
+   "overtaking": "grosjean",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56591.3
+  },
+  {
+   "time": 4236.5,
+   "lap": 52,
+   "overtaking": "vettel",
+   "overtaken": "max_verstappen",
+   "type": "retirement",
+   "maxGap": 56598.7
+  },
+  {
+   "time": 4260.5,
+   "lap": 52,
+   "overtaking": "raikkonen",
+   "overtaken": "russell",
+   "type": "neutralized",
+   "maxGap": 55297.5
+  },
+  {
+   "time": 4262.3,
+   "lap": 52,
+   "overtaking": "giovinazzi",
+   "overtaken": "russell",
+   "type": "neutralized",
+   "maxGap": 55294.8
+  },
+  {
+   "time": 4263.9,
+   "lap": 52,
+   "overtaking": "latifi",
+   "overtaken": "russell",
+   "type": "neutralized",
+   "maxGap": 55296.8
+  },
+  {
+   "time": 4265.4,
+   "lap": 52,
+   "overtaking": "stroll",
+   "overtaken": "russell",
+   "type": "neutralized",
+   "maxGap": 55293.6
+  },
+  {
+   "time": 4266.7,
+   "lap": 52,
+   "overtaking": "grosjean",
+   "overtaken": "russell",
+   "type": "neutralized",
+   "maxGap": 55287.3
+  },
+  {
+   "time": 4269.8,
+   "lap": 52,
+   "overtaking": "vettel",
+   "overtaken": "russell",
+   "type": "neutralized",
+   "maxGap": 55294.7
+  },
+  {
+   "time": 4317.8,
+   "lap": 52,
+   "overtaking": "grosjean",
+   "overtaken": "stroll",
+   "type": "pit",
+   "maxGap": 1320.0
+  },
+  {
+   "time": 4320.3,
+   "lap": 52,
+   "overtaking": "vettel",
+   "overtaken": "stroll",
+   "type": "pit",
+   "maxGap": 1006.0
+  },
+  {
+   "time": 4341.4,
+   "lap": 53,
+   "overtaking": "perez",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 1140.8
+  },
+  {
+   "time": 4352.7,
+   "lap": 54,
+   "overtaking": "kvyat",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 676.9
+  },
+  {
+   "time": 4356.2,
+   "lap": 54,
+   "overtaking": "sainz",
+   "overtaken": "norris",
+   "type": "pit",
+   "maxGap": 634.0
+  },
+  {
+   "time": 4860.2,
+   "lap": 58,
+   "overtaking": "kvyat",
+   "overtaken": "perez",
+   "type": "track",
+   "maxGap": 357.0
+  },
+  {
+   "time": 4866.9,
+   "lap": 58,
+   "overtaking": "kvyat",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2898.0
+  },
+  {
+   "time": 4867.2,
+   "lap": 58,
+   "overtaking": "latifi",
+   "overtaken": "giovinazzi",
+   "type": "track",
+   "maxGap": 6.6
+  },
+  {
+   "time": 4870.7,
+   "lap": 58,
+   "overtaking": "giovinazzi",
+   "overtaken": "latifi",
+   "type": "track",
+   "maxGap": 116.0
+  },
+  {
+   "time": 4879.8,
+   "lap": 58,
+   "overtaking": "perez",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2656.7
+  },
+  {
+   "time": 4884.1,
+   "lap": 58,
+   "overtaking": "sainz",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2611.0
+  },
+  {
+   "time": 4884.9,
+   "lap": 58,
+   "overtaking": "norris",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2566.5
+  },
+  {
+   "time": 4885.3,
+   "lap": 58,
+   "overtaking": "raikkonen",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2508.5
+  },
+  {
+   "time": 4885.7,
+   "lap": 58,
+   "overtaking": "giovinazzi",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2339.4
+  },
+  {
+   "time": 4886.3,
+   "lap": 58,
+   "overtaking": "latifi",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2287.5
+  },
+  {
+   "time": 4886.5,
+   "lap": 58,
+   "overtaking": "grosjean",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2250.3
+  },
+  {
+   "time": 4886.9,
+   "lap": 58,
+   "overtaking": "vettel",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2237.2
+  },
+  {
+   "time": 4887.3,
+   "lap": 58,
+   "overtaking": "stroll",
+   "overtaken": "albon",
+   "type": "track",
+   "maxGap": 2216.4
+  },
+  {
+   "time": 4894.0,
+   "lap": 58,
+   "overtaking": "kvyat",
+   "overtaken": "leclerc",
+   "type": "track",
+   "maxGap": 320.0
+  }
+ ]
+}
