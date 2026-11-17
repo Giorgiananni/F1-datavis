@@ -6,7 +6,7 @@ export const NEUTRALISATION = {
   "4": { name: "Safety car", color: "#f5c85a" },
   "6": { name: "VSC", color: "#fbe7ad" },
   "7": { name: "VSC", color: "#fbe7ad" },
-  "5": { name: "Red flag", color: "#f1a19b" },
+  "5": { name: "Red flag", color: "#e57368" },
 };
 
 // Only the latest call draws: results that arrive after a newer selection are dropped.

@@ -68,10 +68,23 @@ table { border-collapse: collapse; width: 100%; font-size: 13px; }
 th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--card); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.team { display: inline-flex; align-items: center; gap: 6px; }
+/* thin dark edge keeps white / pale team colours visible */
+.team-color { width: 10px; height: 10px; border-radius: 2px; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: #f0f0ee; }
 tbody tr.selected { background: #fde9e7; font-weight: 600; }
+tbody tr.retired td { color: var(--muted); }
+.dnf { display: inline-block; padding: 0 5px; border-radius: 4px; font-size: 11px; font-weight: 600;
+  color: #fff; background: #5b5b60; }
 
 @media (max-width: 800px) {
   main { grid-template-columns: 1fr; padding: 12px; }
 }
+
+/* weather of the selected lap, above the track map */
+.weather-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 2px 0 10px; font-size: 13px; }
+.weather-caption { color: var(--muted); font-size: 12px; }
+.weather-stat { display: inline-flex; flex-direction: column; }
+.weather-label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; }
+.weather-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
