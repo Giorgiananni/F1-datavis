@@ -1,8 +1,9 @@
-// Weather by lap (Plot): track/air temperature, rainy laps shaded. Click = select lap.
+// Weather of the selected lap, shown as a line of values above the track map.
 
-import { Plot, latestOnly } from "../lib.js";
+import { latestOnly } from "../lib.js";
 import { loadRace } from "../data.js";
-import { setState } from "../state.js";
+
+const RAIN = "#cde1f2";
 
 export function createWeather(el) {
   return latestOnly(async (state, isCurrent) => {
@@ -10,29 +11,31 @@ export function createWeather(el) {
     if (!isCurrent()) return;
 
     const w = race.lapWeather;
-    const rows = w.LapNumber.flatMap((lap, i) => [
-      { lap, what: "Track", temp: w.TrackTemp[i] },
-      { lap, what: "Air", temp: w.AirTemp[i] },
-    ]);
-    const rain = w.LapNumber.filter((_, i) => w.Rainfall[i]).map((lap) => ({ from: lap, to: lap + 1 }));
-
-    const plot = Plot.plot({
-      width: el.clientWidth || 450,
-      height: 260,
-      x: { label: "Lap", domain: [1, race.totalLaps + 1] },
-      y: { label: "°C", grid: true },
-      color: { legend: true, domain: ["Track", "Air", "Rain"], range: ["#d1291f", "#2f6db5", "#cde1f2"] },
-      marks: [
-        Plot.rectX(rain, { x1: "from", x2: "to", fill: () => "Rain" }),
-        Plot.line(rows, { x: "lap", y: "temp", stroke: "what", strokeWidth: 2 }),
-        state.lap ? Plot.ruleX([state.lap], { stroke: "#1d1d1f", strokeDasharray: "3,3" }) : null,
-        Plot.dot(rows, Plot.pointerX({ x: "lap", y: "temp", fill: "what", tip: true,
-          title: (r) => `lap ${r.lap} · ${r.what} ${r.temp} °C` })),
-      ],
-    });
-    plot.addEventListener("click", () => {
-      if (plot.value) setState({ lap: plot.value.lap });
-    });
-    el.replaceChildren(plot);
+    const i = Math.max(0, w.LapNumber.indexOf(state.lap));
+    el.replaceChildren(statsStrip([
+      ["Track", `${w.TrackTemp[i].toFixed(1)} °C`],
+      ["Air", `${w.AirTemp[i].toFixed(1)} °C`],
+      ["Humidity", `${Math.round(w.Humidity[i])} %`],
+      ["Wind", `${w.WindSpeed[i].toFixed(1)} m/s`],
+      [w.Rainfall[i] ? "Rain" : "Dry", w.Rainfall[i] ? "wet lap" : "no rain", w.Rainfall[i] ? RAIN : null],
+    ], `lap ${w.LapNumber[i]}`));
   });
+}
+
+// [[label, value, colour?], ...] -> row of small stats
+function statsStrip(items, caption) {
+  const strip = Object.assign(document.createElement("div"), { className: "weather-stats" });
+  strip.append(Object.assign(document.createElement("span"), { className: "weather-caption", textContent: caption }));
+  for (const [label, value, color] of items) {
+    const stat = Object.assign(document.createElement("span"), { className: "weather-stat" });
+    const key = Object.assign(document.createElement("span"), { className: "weather-label", textContent: label });
+    if (color) {
+      const dot = Object.assign(document.createElement("span"), { className: "weather-dot" });
+      dot.style.background = color;
+      key.prepend(dot);
+    }
+    stat.append(key, Object.assign(document.createElement("b"), { textContent: value }));
+    strip.append(stat);
+  }
+  return strip;
 }

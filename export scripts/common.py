@@ -52,6 +52,7 @@ def iso(ts):
 def results_records(session):
     """One row per driver; TotalTimeSeconds is the full race time (FastF1 gives gaps for non-winners)."""
     results = session.results[RESULT_COLUMNS].copy()
+    results.insert(4, "TeamColor", "#" + session.results["TeamColor"].str.upper())  # official colour of that season
     gap = session.results["Time"].dt.total_seconds()
     winner_total = gap.iloc[0]
     results["TotalTimeSeconds"] = (gap + winner_total).round(3)

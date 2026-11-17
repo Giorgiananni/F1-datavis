@@ -1,7 +1,7 @@
-// Positions by lap (Plot) with SC / VSC / red flag bands. Click = select driver and lap.
+// Positions by lap (Plot) with SC / VSC / red flag bands. Hover = highlight a driver, click = select driver and lap.
 
-import { Plot, NEUTRALISATION, latestOnly } from "../lib.js";
-import { loadRace, loadDrivers, lapAtTime } from "../data.js";
+import { d3, Plot, NEUTRALISATION, latestOnly } from "../lib.js";
+import { loadRace, loadDrivers, lapAtTime, isRetired } from "../data.js";
 import { setState } from "../state.js";
 
 export function createPositions(el) {
@@ -13,6 +13,8 @@ export function createPositions(el) {
     const rows = Object.entries(drivers).flatMap(([id, d]) =>
       d.laps.filter((l) => l.position != null).map((l) => ({ id, abbr: abbr[id], lap: l.lapNumber, position: l.position })));
     const selected = rows.filter((r) => r.id === state.driver);
+    const retired = new Set(race.results.filter(isRetired).map((r) => r.DriverId));
+    const ends = lineEnds(rows, race.results, retired);
 
     const leaderLaps = drivers[race.results[0].DriverId].laps;
     const bands = neutralisations(race.trackStatus, leaderLaps);
@@ -22,7 +24,7 @@ export function createPositions(el) {
     const plot = Plot.plot({
       width: el.clientWidth || 900,
       height: 360,
-      marginRight: 40,
+      marginRight: 56,
       x: { label: "Lap", domain: [1, race.totalLaps] },
       y: { label: "Position", reverse: true, domain: [1, 20], ticks: 10 },
       color: { legend: true, domain: kinds, range: kinds.map((k) => colors[k]) },
@@ -30,13 +32,17 @@ export function createPositions(el) {
         Plot.rectX(bands, { x1: "from", x2: "to", fill: "name" }),
         Plot.line(rows, { x: "lap", y: "position", z: "id", stroke: "#b8b8b4", strokeWidth: 1 }),
         Plot.line(selected, { x: "lap", y: "position", stroke: "#d1291f", strokeWidth: 2.5 }),
-        Plot.text(rows.filter((r) => r.lap === lastLap(rows, r.id)), { x: "lap", y: "position", text: "abbr", dx: 18, fontSize: 9, fill: "#6b6b70" }),
+        Plot.dot(ends.filter((r) => retired.has(r.id)), { x: "lap", y: "position", symbol: "times", r: 4, stroke: "#1d1d1f", strokeWidth: 2 }),
+        Plot.text(ends, { x: "lap", y: "labelY", text: (r) => (retired.has(r.id) ? `${r.abbr} DNF` : r.abbr),
+          dx: 8, textAnchor: "start", fontSize: 9, fill: (r) => (retired.has(r.id) ? "#1d1d1f" : "#6b6b70"),
+          fontWeight: (r) => (retired.has(r.id) ? 600 : 400) }),
         state.lap ? Plot.ruleX([state.lap], { stroke: "#1d1d1f", strokeDasharray: "3,3" }) : null,
         Plot.dot(rows, Plot.pointer({ x: "lap", y: "position", r: 4, fill: "#1d1d1f", tip: true,
           title: (r) => `${r.abbr} · lap ${r.lap} · P${r.position}` })),
       ],
     });
 
+    highlightOnHover(plot, rows);
     plot.addEventListener("click", () => {
       if (plot.value) setState({ driver: plot.value.id, lap: plot.value.lap });
     });
@@ -44,10 +50,38 @@ export function createPositions(el) {
   });
 }
 
-function lastLap(rows, id) {
-  let last = 0;
-  for (const r of rows) if (r.id === id && r.lap > last) last = r.lap;
-  return last;
+// Draws the whole line of the driver under the pointer, below the pointer dot.
+function highlightOnHover(plot, rows) {
+  const svg = d3.select(plot.tagName.toLowerCase() === "svg" ? plot : plot.querySelector(":scope > svg"));
+  const x = plot.scale("x"), y = plot.scale("y");
+  const line = d3.line().x((r) => x.apply(r.lap)).y((r) => y.apply(r.position));
+  const path = svg.insert("path", 'g[aria-label="dot"]')
+    .attr("fill", "none").attr("stroke", "#1d1d1f").attr("stroke-width", 2).attr("pointer-events", "none");
+  let shown = null;
+  plot.addEventListener("input", () => {
+    const id = plot.value?.id ?? null;
+    if (id === shown) return;
+    shown = id;
+    path.attr("d", id ? line(rows.filter((r) => r.id === id)) : null);
+  });
+}
+
+// Last point of every line (for labels and the DNF cross). Drivers out before their first recorded
+// position (lap 1 crash) get a point at lap 1 on their grid slot. Labels that would overlap move up.
+function lineEnds(rows, results, retired) {
+  const last = new Map();
+  for (const r of rows) if (!last.has(r.id) || r.lap > last.get(r.id).lap) last.set(r.id, r);
+  for (const res of results) {
+    if (!last.has(res.DriverId) && retired.has(res.DriverId) && res.GridPosition) {
+      last.set(res.DriverId, { id: res.DriverId, abbr: res.Abbreviation, lap: 1, position: res.GridPosition });
+    }
+  }
+  const ends = [...last.values()].sort((a, b) => a.lap - b.lap);
+  ends.forEach((e, i) => {
+    const near = ends.slice(0, i).filter((o) => o.position === e.position && Math.abs(o.lap - e.lap) <= 6);
+    e.labelY = e.position - 0.6 * near.length; // half a position up per overlapping label
+  });
+  return ends;
 }
 
 // trackStatus -> bands [{name, from, to}] in leader laps; a band ends where the next starts, so they never overlap.

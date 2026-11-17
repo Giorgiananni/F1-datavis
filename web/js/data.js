@@ -28,6 +28,11 @@ export function lapAtTime(leaderLaps, t) {
   return (lap ?? leaderLaps[leaderLaps.length - 1]).lapNumber;
 }
 
+// Did not finish: any status other than Finished / +N Lap(s) / Lapped (a late retirement can still be classified).
+export function isRetired(result) {
+  return !/^(Finished|Lapped|\+\d+ Laps?)$/.test(result.Status);
+}
+
 export function fastestLapOf(driverData) {
   return driverData?.fastestLap?.lapNumber ?? null;
 }

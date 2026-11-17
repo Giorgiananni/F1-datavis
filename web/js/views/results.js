@@ -1,7 +1,7 @@
-// Results table: click a row to select that driver.
+// Results table with team colours: click a row to select that driver.
 
 import { latestOnly } from "../lib.js";
-import { loadRace, loadDrivers, fastestLapOf } from "../data.js";
+import { loadRace, loadDrivers, fastestLapOf, isRetired } from "../data.js";
 import { setState } from "../state.js";
 
 export function createResults(el) {
@@ -16,9 +16,16 @@ export function createResults(el) {
     const body = table.createTBody();
     for (const r of race.results) {
       const tr = body.insertRow();
-      if (r.DriverId === state.driver) tr.className = "selected";
-      tr.innerHTML = `<td class="num">${r.ClassifiedPosition}</td><td>${r.FullName}</td><td>${r.TeamName}</td>
-        <td class="num">${r.GridPosition ?? ""}</td><td>${r.Status}</td><td class="num">${r.Points ?? 0}</td>`;
+      const dnf = isRetired(r);
+      tr.classList.toggle("selected", r.DriverId === state.driver);
+      tr.classList.toggle("retired", dnf);
+      const pos = r.ClassifiedPosition === "R" ? "DNF" : r.ClassifiedPosition;
+      const status = dnf ? `<span class="dnf">DNF</span> ${r.Status}` : r.Status;
+      tr.innerHTML = `<td class="num">${pos}</td><td>${r.FullName}</td><td><span class="team"></span></td>
+        <td class="num">${r.GridPosition ?? ""}</td><td>${status}</td><td class="num">${r.Points ?? 0}</td>`;
+      const swatch = Object.assign(document.createElement("span"), { className: "team-color" });
+      swatch.style.background = r.TeamColor ?? "transparent";
+      tr.querySelector(".team").append(swatch, r.TeamName);
       tr.addEventListener("click", () =>
         setState({ driver: r.DriverId, lap: fastestLapOf(drivers[r.DriverId]) ?? state.lap }));
     }

@@ -3,9 +3,27 @@
 import { d3, Plot, latestOnly } from "../lib.js";
 import { loadTrack, loadTelemetry } from "../data.js";
 
-// fixed scale: the same colour means the same speed on every lap, driver and year
+// fixed scale: the same colour means the same speed on every lap, driver and year;
+// viridis: brightness grows with speed, readable with colour blindness
 const SPEED_DOMAIN = [0, 340];
 const SPEED_TICKS = [0, 50, 100, 150, 200, 250, 300, 340];
+
+// The lap as short segments along the track outline (smooth, no GPS noise), each coloured by the speed
+// at the same share of the lap distance, linearly interpolated between telemetry samples.
+function speedSegments(xs, ys, lap) {
+  const along = [0];
+  for (let i = 1; i < xs.length; i++) along.push(along[i - 1] + Math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]));
+  const total = along[along.length - 1];
+  const lapDistance = lap.Distance[lap.Distance.length - 1];
+  const speedAt = d3.scaleLinear().domain(lap.Distance).range(lap.Speed).clamp(true);
+
+  const segments = [];
+  for (let i = 0; i < xs.length - 1; i++) {
+    const share = (along[i] + along[i + 1]) / 2 / total;
+    segments.push({ x1: xs[i], y1: ys[i], x2: xs[i + 1], y2: ys[i + 1], v: speedAt(share * lapDistance) });
+  }
+  return segments;
+}
 
 export function createTrack(el, note) {
   return latestOnly(async (state, isCurrent) => {
@@ -36,13 +54,14 @@ export function createTrack(el, note) {
 
     let legend = null;
     if (lap) {
-      const speed = d3.scaleSequential(d3.interpolateTurbo).domain(SPEED_DOMAIN).clamp(true);
-      const pts = lap.X.map((x, i) => ({ x, y: lap.Y[i], v: lap.Speed[i] })).filter((p) => p.x != null);
-      svg.append("g").selectAll("circle").data(pts).join("circle")
-        .attr("cx", (p) => px(p.x)).attr("cy", (p) => py(p.y)).attr("r", 2.6)
-        .attr("fill", (p) => speed(p.v));
+      const speed = d3.scaleSequential(d3.interpolateViridis).domain(SPEED_DOMAIN).clamp(true);
+      svg.append("g").attr("stroke-width", 5).attr("stroke-linecap", "round")
+        .selectAll("line").data(speedSegments(xs, ys, lap)).join("line")
+        .attr("x1", (s) => px(s.x1)).attr("y1", (s) => py(s.y1))
+        .attr("x2", (s) => px(s.x2)).attr("y2", (s) => py(s.y2))
+        .attr("stroke", (s) => speed(s.v));
       legend = Plot.legend({
-        color: { type: "linear", scheme: "turbo", domain: SPEED_DOMAIN, label: "Speed (km/h)" },
+        color: { type: "linear", scheme: "viridis", domain: SPEED_DOMAIN, label: "Speed (km/h)" },
         width: 300, ticks: SPEED_TICKS,
       });
       const [lo, hi] = d3.extent(lap.Speed);

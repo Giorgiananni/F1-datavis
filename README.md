@@ -63,7 +63,7 @@ The first run downloads everything (a few minutes); FastF1 and OpenF1 answers ar
 `pitLane {driver, lap, x, y}` (car positions between pit entry and pit exit of a normal stop, VER lap 24 in 2024).
 
 **YEARrace.json**: `year, round, name, date, raceStartUtc, totalLaps`,
-`results [{DriverId, Abbreviation, FullName, TeamName, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds}]`,
+`results [{DriverId, Abbreviation, FullName, TeamName, TeamColor, DriverNumber, GridPosition, Position, ClassifiedPosition, Status, Points, TotalTimeSeconds}]` (TeamColor = official team colour of that season, from FastF1),
 `winnerFastestLap {driverId, name, lapNumber, lapTime, compound}`,
 `weather {Time, AirTemp, Humidity, Pressure, Rainfall, TrackTemp, WindDirection, WindSpeed}` (one list per column),
 `lapWeather {LapNumber, AirTemp, TrackTemp, Humidity, Rainfall, WindSpeed}` (one list per column),
@@ -163,10 +163,10 @@ old JS / JSON for a while, so edits and re-exported data do not show up on reloa
 **How the page loads data** (each file is downloaded once, only when needed):
 
 1. page opens → `races.json` (year selector) and `track.json` (track map)
-2. year selected → `YEARrace.json` and `YEARdrivers.json`: results, positions by lap, track status, weather;
+2. year selected → `YEARrace.json` and `YEARdrivers.json`: results, positions by lap, track status, weather by lap;
    the driver selector is filled from the results (default: the winner)
-3. driver and lap selected → `telemetry/DRIVERID.json`: the lap drawn on the track map, coloured by speed
-   (default lap: the driver's fastest lap)
+3. driver and lap selected → `telemetry/DRIVERID.json`: the lap drawn on the track map, coloured by speed,
+   and the weather of that lap (default lap: the driver's fastest lap)
 4. a click on a chart or the lap slider changes the selection, and every view redraws
 
 ```
@@ -183,7 +183,7 @@ web/
       track.js        track map (D3): corners, start/finish, pit lane, selected lap coloured by speed
       results.js      results table, click a row = select driver
       positions.js    positions by lap (Plot), SC / VSC / red flag bands, click = select driver and lap
-      weather.js      track and air temperature by lap, rainy laps shaded, click = select lap
+      weather.js      weather of the selected lap, above the track map
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
