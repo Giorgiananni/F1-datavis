@@ -58,7 +58,7 @@ export function createGaps(el) {
         height: (ids.length - 1) * 80 + 40,
         ...MARGIN,
         x: { ...X, label: "Lap" },
-        y: { label: "Gap (s)", grid: true },
+        y: { label: "Gap to ref (s) · + behind, - ahead", grid: true, ticks: 4},
         fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
         color: COLOR,
         marks: [
@@ -66,10 +66,9 @@ export function createGaps(el) {
             Plot.ruleY([0]),
         ],
     });
-    const picker = driverPicker(race, abbr, chosen, (next) => {
-        chosen = next;
-        update(state);
-    });
+    const picker = driverPicker(race, abbr, chosen, refId, 
+        (next) => {chosen = next; update(state);},
+        (next) => {ref = next; update(state);});
     el.replaceChildren(picker,legend,strip, plot);
     });
     return update;
@@ -97,25 +96,41 @@ function gapRows(drivers, ids) {
 }
 
 // Row of driver buttons: 2 to 4 can be on; calls onChange with the new list.
-function driverPicker(race, abbr, chosen, onChange) {
-  const box = document.createElement("div");
-  box.className = "gap-picker";
-  for (const r of race.results) {
-    const id = r.DriverId;
-    const on = chosen.includes(id);
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = abbr[id];
-    b.classList.toggle("on", on);
-    b.style.setProperty("--team", r.TeamColor);
-    b.classList.toggle("dnf", isRetired(r));
-    b.title = `${r.FullName} · ${r.TeamName} · ${isRetired(r) ? r.Status : `P${r.Position}`}`;
-    b.setAttribute("aria-pressed", on);
-    b.disabled = (on && chosen.length === 2) || (!on && chosen.length === 4);
-    b.addEventListener("click", () => {
-      onChange(on ? chosen.filter((x) => x!==id) : [...chosen,id]);
-    });
-    box.append(b);
-  }
-  return box;
+function driverPicker(race, abbr, chosen, refId, onChange, onRef) {
+    const box = document.createElement("div");
+    box.className = "gap-picker";
+    for (const r of race.results) {
+        const id = r.DriverId;
+        const on = chosen.includes(id);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = abbr[id];
+        b.classList.add("name");
+        b.classList.toggle("on", on);
+        b.style.setProperty("--team", r.TeamColor);
+        b.classList.toggle("dnf", isRetired(r));
+        b.title = `${r.FullName} · ${r.TeamName} · ${isRetired(r) ? r.Status : `P${r.Position}`}`;
+        b.setAttribute("aria-pressed", on);
+        b.disabled = (on && chosen.length === 2) || (!on && chosen.length === 4);
+        b.addEventListener("click", () => {
+            onChange(on ? chosen.filter((x) => x!==id) : [...chosen,id]);
+        });
+        if (!on) {box.append(b); continue;}
+        
+        const isRef = id ===refId;
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "pin";
+        pin.classList.toggle("isref",isRef);
+        pin.textContent = isRef ? "●" : "○";
+        pin.title = isRef ? `${abbr[id]} is the reference` : `Use ${abbr[id]} as reference`;
+        pin.setAttribute("aria-label", pin.title);
+        pin.addEventListener("click", () => onRef(id));
+
+        const group = document.createElement("span");
+        group.className = "split";
+        group.append(b,pin);
+        box.append(group);
+    }
+    return box;
 }

@@ -92,11 +92,21 @@ tbody tr.retired td { color: var(--muted); }
 /* gaps view: driver picker */
 .gap-picker { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
 .gap-picker button {
-  font: inherit; font-size: 12px; padding: 2px 8px; cursor: pointer;
+  font: inherit; font-size: 12px; min-height: 24px; padding: 2px 8px; cursor: pointer;
   border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted);
 }
 .gap-picker button.on { background: var(--text); color: var(--card); border-color: var(--text); }
 .gap-picker button:disabled { opacity: 0.35; cursor: default; }
-.gap-picker button { border-left: 4px solid color-mix(in srgb, var(--team) 45%, white); }
-.gap-picker button.on { border-left-color: var(--team); }
+.gap-picker button.name { border-left: 4px solid color-mix(in srgb, var(--team) 45%, white); }
+.gap-picker button.name.on { border-left-color: var(--team); }
 .gap-picker button.dnf::after { content: " DNF"; font-size: 9px; font-weight: 600; vertical-align: super; }
+
+/* chosen driver = name + reference circle joined as one button */
+.split { display: inline-flex; }
+.split .name { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.split .pin {
+  min-width: 24px; padding: 0 6px; font-size: 13px; line-height: 1;
+  border-top-left-radius: 0; border-bottom-left-radius: 0;
+  background: var(--text); color: var(--card); border-color: var(--text); border-left-color: #55555a;
+}
+.split .pin.isref { background: var(--card); color: var(--text); border-color: var(--text); }
