@@ -88,3 +88,15 @@ tbody tr.retired td { color: var(--muted); }
 .weather-stat { display: inline-flex; flex-direction: column; }
 .weather-label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; }
 .weather-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+
+/* gaps view: driver picker */
+.gap-picker { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.gap-picker button {
+  font: inherit; font-size: 12px; padding: 2px 8px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted);
+}
+.gap-picker button.on { background: var(--text); color: var(--card); border-color: var(--text); }
+.gap-picker button:disabled { opacity: 0.35; cursor: default; }
+.gap-picker button { border-left: 4px solid color-mix(in srgb, var(--team) 45%, white); }
+.gap-picker button.on { border-left-color: var(--team); }
+.gap-picker button.dnf::after { content: " DNF"; font-size: 9px; font-weight: 600; vertical-align: super; }

@@ -1,6 +1,6 @@
 // Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
 import { d3, Plot, latestOnly } from "../lib.js";
-import { loadRace, loadDrivers } from "../data.js";
+import { loadRace, loadDrivers, isRetired } from "../data.js";
 
 const COMPOUND = {
     SOFT: "#da291c",
@@ -10,12 +10,27 @@ const COMPOUND = {
     WET: "#0067ad",
 };
 
+const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
+
+
 export function createGaps(el) {
-  return latestOnly(async (state, isCurrent) => {
+    let chosen = null;
+    let ref = null;
+    let chosenYear = null;
+    const update = latestOnly(async (state, isCurrent) => {
     const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
     if (!isCurrent()) return;
 
-    const ids = race.results.slice(0, 4).map((r) => r.DriverId);
+    if (state.year !== chosenYear) {
+        chosen = race.results.slice(0, 4).map((r) => r.DriverId);
+        ref = null;
+        chosenYear = state.year;
+    }
+
+    const order = race.results.map((r) => r.DriverId).filter((id) => chosen.includes(id));
+    const refId = chosen.includes(ref) ? ref: order[0];
+    const ids = [refId, ...order.filter((id) => id !== refId)];
+
     const rows = gapRows(drivers, ids);
     const used = new Set(rows.map((r) => r.compound));
     const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
@@ -24,7 +39,6 @@ export function createGaps(el) {
     const W = el.clientWidth || 900;
     const MARGIN = {marginLeft: 50, marginRight: 70};
     const X = {domain: [1, race.totalLaps + 1]};
-    const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)}
     const legend = Plot.legend({
         color: {domain,range}
     });
@@ -52,9 +66,13 @@ export function createGaps(el) {
             Plot.ruleY([0]),
         ],
     });
-
-    el.replaceChildren(legend,strip, plot);
+    const picker = driverPicker(race, abbr, chosen, (next) => {
+        chosen = next;
+        update(state);
     });
+    el.replaceChildren(picker,legend,strip, plot);
+    });
+    return update;
 }
 
 function gapRows(drivers, ids) {
@@ -62,12 +80,12 @@ function gapRows(drivers, ids) {
   const rows = [];
   for (const id of ids) {
     for (const l of drivers[id].laps) {
-        const ref = refEnd.get(l.lapNumber);
-        if (ref == null || l.lapEnd == null) continue;
+        const refLapEnd = refEnd.get(l.lapNumber);
+        if (refLapEnd == null || l.lapEnd == null) continue;
         rows.push({
             id,
             lap: l.lapNumber,
-            gap: l.lapEnd - ref,
+            gap: l.lapEnd - refLapEnd,
             compound: l.compound,
             pit: l.pitIn != null || l.pitOut != null,
             trackStatus: l.trackStatus,
@@ -76,4 +94,28 @@ function gapRows(drivers, ids) {
   }
   
   return rows;
+}
+
+// Row of driver buttons: 2 to 4 can be on; calls onChange with the new list.
+function driverPicker(race, abbr, chosen, onChange) {
+  const box = document.createElement("div");
+  box.className = "gap-picker";
+  for (const r of race.results) {
+    const id = r.DriverId;
+    const on = chosen.includes(id);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = abbr[id];
+    b.classList.toggle("on", on);
+    b.style.setProperty("--team", r.TeamColor);
+    b.classList.toggle("dnf", isRetired(r));
+    b.title = `${r.FullName} · ${r.TeamName} · ${isRetired(r) ? r.Status : `P${r.Position}`}`;
+    b.setAttribute("aria-pressed", on);
+    b.disabled = (on && chosen.length === 2) || (!on && chosen.length === 4);
+    b.addEventListener("click", () => {
+      onChange(on ? chosen.filter((x) => x!==id) : [...chosen,id]);
+    });
+    box.append(b);
+  }
+  return box;
 }
