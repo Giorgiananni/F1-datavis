@@ -6,6 +6,7 @@ import { createTrack } from "./views/track.js";
 import { createResults } from "./views/results.js";
 import { createPositions } from "./views/positions.js";
 import { createWeather } from "./views/weather.js";
+import { createGaps } from "./views/gaps.js";
 
 const $ = (id) => document.getElementById(id);
 const yearSelect = $("year-select");
@@ -17,6 +18,7 @@ const views = [
   createResults($("results")),
   createPositions($("positions")),
   createWeather($("weather")),
+  createGaps($("gaps")),
 ];
 
 // Closest selection that exists in the data (defaults: latest year, winner, fastest lap).
