@@ -1,7 +1,8 @@
 // Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
 import { d3, Plot, NEUTRALISATION, latestOnly } from "../lib.js";
-import { loadRace, loadDrivers, isRetired } from "../data.js";
+import { loadRace, loadDrivers, isRetired, fastestLapOf } from "../data.js";
 import { neutralisations } from "./positions.js";
+import { setState } from "../state.js";
 
 const COMPOUND = {
     SOFT: "#da291c",
@@ -155,9 +156,20 @@ export function createGaps(el) {
                 Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 1.2, strokeDasharray: "4,3"}),
             ],
         });
-        const picker = driverPicker(race, abbr, chosen, refId, 
-            (next) => {chosen = next; update(state);},
-            (next) => {ref = next; update(state);});
+
+        const pickRef = (id) => {
+            const laps = drivers[id].laps.map((l) => l.lapNumber);
+            const lap = laps.includes(state.lap) ? state.lap : fastestLapOf(drivers[id]) ?? laps[0];
+            setState({ driver: id, lap });
+        };
+
+        const picker = driverPicker(race, abbr, chosen, refId,
+            (next) => {
+                chosen = next;
+                if (next.includes(refId)) update(state);
+                else pickRef(race.results.map((r) => r.DriverId).find((id) => next.includes(id)));
+            },
+            pickRef);
         const toggle = modeToggle(mode, (next) => {mode = next; update(state);});
         const legends = document.createElement("div");
         legends.className = "legends";
