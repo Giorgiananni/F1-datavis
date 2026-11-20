@@ -1,7 +1,7 @@
 // Shared selection {year, driver, lap, drivers}, mirrored in the URL (?year=2024&driver=hamilton&lap=12&drivers=hamilton,norris).
 
 const listeners = [];
-
+export const MAX_DRIVERS = 6;
 export const state = { year: null, driver: null, lap: null, drivers: [] };
 
 export function onChange(fn) {

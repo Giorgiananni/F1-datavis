@@ -2,7 +2,7 @@
 import { d3, Plot, NEUTRALISATION, latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, isRetired, validLap } from "../data.js";
 import { neutralisations } from "./positions.js";
-import { setState } from "../state.js";
+import { setState, MAX_DRIVERS } from "../state.js";
 
 const COMPOUND = {
     SOFT: "#da291c",
@@ -214,7 +214,7 @@ function notComparable(lap, refLap, prevGap, prevReason) {
     return null;
 }
 
-// Row of driver buttons: 2 to 4 can be on; calls onChange with the new list.
+// Row of driver buttons: 2 to MAX_DRIVERS can be on; calls onChange with the new list.
 function driverPicker(race, abbr, chosen, refId, onChange, onRef) {
     const box = document.createElement("div");
     box.className = "gap-picker";
@@ -230,8 +230,8 @@ function driverPicker(race, abbr, chosen, refId, onChange, onRef) {
         b.classList.toggle("dnf", isRetired(r));
         b.title = `${r.FullName} · ${r.TeamName} · ${isRetired(r) ? r.Status : `P${r.Position}`}`;
         b.setAttribute("aria-pressed", on);
-        b.disabled = (on && chosen.length === 2) || (!on && chosen.length === 4);
-        if (on && b.disabled) b.title += " · at least 2 drivers";
+        b.disabled = (on && chosen.length === 2) || (!on && chosen.length >= MAX_DRIVERS);
+        if (b.disabled) b.title += on ? " · at least 2 drivers" : ` · at most ${MAX_DRIVERS} drivers`;
         b.addEventListener("click", () => {
             onChange(on ? chosen.filter((x) => x!==id) : [...chosen,id]);
         });

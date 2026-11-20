@@ -2,7 +2,7 @@
 
 import { latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, fastestLapOf, isRetired, validLap } from "../data.js";
-import { setState } from "../state.js";
+import { setState, MAX_DRIVERS } from "../state.js";
 
 export function createResults(el) {
   return latestOnly(async (state, isCurrent) => {
@@ -40,6 +40,7 @@ export function createResults(el) {
           }
           const next = state.drivers.includes(id) ? state.drivers.filter((x) => x !== id) : [...state.drivers, id];
           if (new Set([state.driver, ...next]).size < 2) return;
+          if (new Set([state.driver, ...next]).size > MAX_DRIVERS) return;
           setState({ drivers: next });
           return;
         }
