@@ -15,13 +15,7 @@ const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
 
 const STATUS_CODE = {SC: "4", VSC: "6", RED: "5"};
 
-const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit"};
-const BAND = {
-    PIT: "#b5b5b5",
-    REF_PIT: "#dcdcdc",
-    LAP1: "#c9b8e6",
-    RESTART: "#e6dcf4",
-};
+const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit stop"};
 
 // Race status lane: our Start/Restart plus Vlad's neutralisation colours and names.
 const STATUS_COLOR = {
@@ -30,8 +24,6 @@ const STATUS_COLOR = {
     ...Object.fromEntries(Object.values(NEUTRALISATION).map((n) => [n.name, n.color])),
 };
 const STATUS_ORDER = Object.keys(STATUS_COLOR);
-
-const BAND_ORDER = ["LAP1", "RESTART", "PIT", "REF_PIT", "SC", "VSC", "RED"];
 
 export function createGaps(el) {
     let chosen = null;
@@ -122,17 +114,8 @@ export function createGaps(el) {
             color: {domain: statusNames, range: statusNames.map((n) => STATUS_COLOR[n])},
         });
 
-        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
-       
+        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
         const excluded = others.filter((r) => !r.comparable);
-        const reasons = new Set(excluded.map((r) => r.reason));
-        const present = BAND_ORDER.filter((k) => reasons.has(k));
-        const bandLegend = Plot.legend({
-            color: {
-                domain: present.map((k) => reasonText({reason: k})),
-                range: present.map(bandFill),
-            }
-        });
 
         const plot = Plot.plot({
             width: W,
@@ -285,11 +268,6 @@ function modeToggle(mode, onChange) {
         box.append(b);
     }
     return box;
-}
-
-// Background colour of a non-comparable lap
-function bandFill(reason) {
-    return NEUTRALISATION[STATUS_CODE[reason]]?.color ?? BAND[reason];
 }
 
 // A legend with its title above.
