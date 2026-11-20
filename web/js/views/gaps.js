@@ -111,6 +111,11 @@ export function createGaps(el) {
             ],
         });
 
+        const statusNames = STATUS_ORDER.filter((n) => lane.some((b) => b.name === n));
+        const statusLegend = Plot.legend({
+            color: {domain: statusNames, range: statusNames.map((n) => STATUS_COLOR[n])},
+        });
+
         const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
        
         const excluded = others.filter((r) => !r.comparable);
@@ -132,12 +137,12 @@ export function createGaps(el) {
             fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
             color: COLOR,
             marks: [
-                isLap ? Plot.rect(excluded, {
+                Plot.rect(isLap ? excluded : excluded.filter((r) => r.reason === "RED"), {
                     x1: "lap", x2: (r) => r.lap + 1,
                     fy: "id", fill: "#f1f1ef",
                     title: (r) => `Lap ${r.lap} · ${reasonText(r)}` + (r.lapDelta == null ? "" : ` · ${r.lapDelta.toFixed(1)} s`),
-                }) : null,
-                Plot.rectY(isLap ? others.filter((r) => r.comparable) : others, {
+                }),
+                Plot.rectY(isLap ? others.filter((r) => r.comparable) : others.filter((r) => r.reason !== "RED"), {
                     x: "lap", interval: 1, 
                     y: isLap ? "lapDelta" : "gap", 
                     fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75,
@@ -151,7 +156,14 @@ export function createGaps(el) {
             (next) => {chosen = next; update(state);},
             (next) => {ref = next; update(state);});
         const toggle = modeToggle(mode, (next) => {mode = next; update(state);});
-        el.replaceChildren(picker, toggle, legend, strip, laneP, plot);
+        const legends = document.createElement("div");
+        legends.className = "legends";
+        legends.append(
+            legendRow("Tyre", legend),
+            legendRow("Race status", statusLegend),
+            legendRow("Pit stop", pitKey(abbr[ids[0]])),
+        );
+        el.replaceChildren(picker, toggle, legends, strip, laneP, plot);
     });
     return update;
 }
@@ -272,4 +284,25 @@ function modeToggle(mode, onChange) {
 // Background colour of a non-comparable lap
 function bandFill(reason) {
     return NEUTRALISATION[STATUS_CODE[reason]]?.color ?? BAND[reason];
+}
+
+// A legend with its title above.
+function legendRow(title, node) {
+    const row = document.createElement("div");
+    row.className = "legend-row";
+    const t = document.createElement("span");
+    t.className = "legend-title";
+    t.textContent = title;
+    row.append(t, node);
+    return row;
+}
+
+// Key for the pit lines: solid = the driver's own stop, dashed = the reference's.
+function pitKey(refAbbr) {
+    const box = document.createElement("div");
+    box.className = "pit-key";
+    const line = (width, dash) =>
+        `<svg width="12" height="14"><line x1="6" x2="6" y1="0" y2="14" stroke="#000" stroke-width="${width}" stroke-dasharray="${dash}"/></svg>`;
+    box.innerHTML = `<span>${line(2.5, "none")} Own pit stop</span><span>${line(1.2, "4,3")} ${refAbbr} pit stop (reference)</span>`;
+    return box;
 }
