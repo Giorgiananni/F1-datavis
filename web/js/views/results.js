@@ -18,6 +18,7 @@ export function createResults(el) {
       const tr = body.insertRow();
       const dnf = isRetired(r);
       tr.classList.toggle("selected", r.DriverId === state.driver);
+      tr.classList.toggle("compared", r.DriverId === state.driver || state.drivers.includes(r.DriverId));
       tr.classList.toggle("retired", dnf);
       const pos = r.ClassifiedPosition === "R" ? "DNF" : r.ClassifiedPosition;
       const status = dnf ? `<span class="dnf">DNF</span> ${r.Status}` : r.Status;
@@ -26,8 +27,26 @@ export function createResults(el) {
       const swatch = Object.assign(document.createElement("span"), { className: "team-color" });
       swatch.style.background = r.TeamColor ?? "transparent";
       tr.querySelector(".team").append(swatch, r.TeamName);
-      tr.addEventListener("click", () =>
-        setState({ driver: r.DriverId, lap: fastestLapOf(drivers[r.DriverId]) ?? state.lap }));
+      tr.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          const id = r.DriverId;
+          if (id === state.driver) {
+            // removing the main driver: the best-placed of the others takes over
+            const next = state.drivers.filter((x) => x !== id);
+            if (next.length < 2) return;
+            const ref = race.results.map((x) => x.DriverId).find((x) => next.includes(x));
+            const laps = drivers[ref].laps.map((l) => l.lapNumber);
+            const lap = laps.includes(state.lap) ? state.lap : fastestLapOf(drivers[ref]) ?? laps[0];
+            setState({ driver: ref, lap, drivers: next });
+            return;
+          }
+          const next = state.drivers.includes(id) ? state.drivers.filter((x) => x !== id) : [...state.drivers, id];
+          if (new Set([state.driver, ...next]).size < 2) return;
+          setState({ drivers: next });
+          return;
+        }
+        setState({ driver: r.DriverId, lap: fastestLapOf(drivers[r.DriverId]) ?? state.lap });
+      });
     }
     el.replaceChildren(table);
   });
