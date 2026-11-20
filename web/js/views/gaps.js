@@ -55,9 +55,14 @@ export function createGaps(el) {
             fy: {domain: [ids[0]], label: null, axis: "right", tickFormat: (id) => `${abbr[id]} (ref)`,},
             color: COLOR,
             marks: [
-                Plot.rect(rows.filter((r) => r.id === ids[0]), {x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75})
+                Plot.rect(rows.filter((r) => r.id === ids[0]), {x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75}),
+                Plot.ruleX(drivers[ids[0]].laps.filter((l) => l.pitIn != null), {
+                    x: (l) => l.lapNumber + 1, fy: () => ids[0], stroke: "#000", strokeWidth: 2.5,
+                    insetTop: -5, insetBottom: -5,
+                }),
             ]
         });
+        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit` : r.reason;
         const plot = Plot.plot({
             width: W,
             height: (ids.length - 1) * 80 + 40,
@@ -70,7 +75,7 @@ export function createGaps(el) {
                 isLap ? Plot.rect(others.filter((r) => !r.comparable), {
                     x1: "lap", x2: (r) => r.lap + 1,
                     fy: "id", fill: "#000", fillOpacity: 0.07,
-                    title: (r) => `Lap ${r.lap} · ${r.reason}` + (r.lapDelta == null ? "" : ` · ${r.lapDelta.toFixed(1)} s`),
+                    title: (r) => `Lap ${r.lap} · ${reasonText(r)}` + (r.lapDelta == null ? "" : ` · ${r.lapDelta.toFixed(1)} s`),
                 }) : null,
                 Plot.rectY(isLap ? others.filter((r) => r.comparable) : others, {
                     x: "lap", interval: 1, 
@@ -130,7 +135,8 @@ function notComparable(lap, refLap, prevGap) {
     if (status.includes("5")) return "RED";
     if (status.includes("4")) return "SC";
     if (status.includes("6") || status.includes("7")) return "VSC";
-    if (isPit(lap) || isPit(refLap)) return "PIT";
+    if (isPit(lap)) return "PIT";
+    if (isPit(refLap)) return "REF_PIT";
     return null;
 }
 
