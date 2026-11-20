@@ -16,7 +16,7 @@ const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
 export function createGaps(el) {
     let chosen = null;
     let ref = null;
-    let mode = "lap"; // "cum" | "lap" ;per ora fisso
+    let mode = "cum"; // "cum" | "lap"
     let chosenYear = null;
     const update = latestOnly(async (state, isCurrent) => {
         const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
@@ -88,7 +88,8 @@ export function createGaps(el) {
         const picker = driverPicker(race, abbr, chosen, refId, 
             (next) => {chosen = next; update(state);},
             (next) => {ref = next; update(state);});
-        el.replaceChildren(picker,legend,strip, plot);
+        const toggle = modeToggle(mode, (next) => {mode = next; update(state);});
+        el.replaceChildren(picker, toggle, legend, strip, plot);
     });
     return update;
 }
@@ -184,3 +185,19 @@ function driverPicker(race, abbr, chosen, refId, onChange, onRef) {
     return box;
 }
 
+// Two buttons to switch between cumulative gap and per-lap time; calls onChange with the new mode.
+function modeToggle(mode, onChange) {
+    const box = document.createElement("div");
+    box.className = "gap-picker";
+    for (const [value, label] of [["cum", "Gap to ref"], ["lap", "Lap time"]]) {
+        const on = value === mode;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = label;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on);
+        b.addEventListener("click", () => {onChange(value)});
+        box.append(b);
+    }
+    return box;
+}
