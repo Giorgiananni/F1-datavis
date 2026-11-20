@@ -16,83 +16,122 @@ const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
 export function createGaps(el) {
     let chosen = null;
     let ref = null;
+    let mode = "lap"; // "cum" | "lap" ;per ora fisso
     let chosenYear = null;
     const update = latestOnly(async (state, isCurrent) => {
-    const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
-    if (!isCurrent()) return;
+        const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
+        if (!isCurrent()) return;
 
-    if (state.year !== chosenYear) {
-        chosen = race.results.slice(0, 4).map((r) => r.DriverId);
-        ref = null;
-        chosenYear = state.year;
-    }
+        if (state.year !== chosenYear) {
+            chosen = race.results.slice(0, 4).map((r) => r.DriverId);
+            ref = null;
+            chosenYear = state.year;
+        }
 
-    const order = race.results.map((r) => r.DriverId).filter((id) => chosen.includes(id));
-    const refId = chosen.includes(ref) ? ref: order[0];
-    const ids = [refId, ...order.filter((id) => id !== refId)];
+        const order = race.results.map((r) => r.DriverId).filter((id) => chosen.includes(id));
+        const refId = chosen.includes(ref) ? ref: order[0];
+        const ids = [refId, ...order.filter((id) => id !== refId)];
 
-    const rows = gapRows(drivers, ids);
-    const used = new Set(rows.map((r) => r.compound));
-    const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
-    const range = domain.map((c) => COMPOUND[c]);
-    const abbr = Object.fromEntries(race.results.map((r) => [r.DriverId,r.Abbreviation]));
-    const W = el.clientWidth || 900;
-    const MARGIN = {marginLeft: 50, marginRight: 70};
-    const X = {domain: [1, race.totalLaps + 1]};
-    const legend = Plot.legend({
-        color: {domain,range}
-    });
-    const strip = Plot.plot({
-        width: W,
-        height: 50,
-        ...MARGIN,
-        x: {...X, axis: null},
-        fy: {domain: [ids[0]], label: null, axis: "right", tickFormat: (id) => `${abbr[id]} (ref)`,},
-        color: COLOR,
-        marks: [
-            Plot.rect(rows.filter((r) => r.id === ids[0]), {x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75})
-        ]
-    });
-    const plot = Plot.plot({
-        width: W,
-        height: (ids.length - 1) * 80 + 40,
-        ...MARGIN,
-        x: { ...X, label: "Lap" },
-        y: { label: "Gap to ref (s) · + behind, - ahead", grid: true, ticks: 4},
-        fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
-        color: COLOR,
-        marks: [
-            Plot.rectY(rows.filter((r) => r.id !== ids[0]), { x: "lap", interval: 1, y: "gap", fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75}),
-            Plot.ruleY([0]),
-        ],
-    });
-    const picker = driverPicker(race, abbr, chosen, refId, 
-        (next) => {chosen = next; update(state);},
-        (next) => {ref = next; update(state);});
-    el.replaceChildren(picker,legend,strip, plot);
+        const rows = gapRows(drivers, ids);
+        const used = new Set(rows.map((r) => r.compound));
+        const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
+        const range = domain.map((c) => COMPOUND[c]);
+        const abbr = Object.fromEntries(race.results.map((r) => [r.DriverId,r.Abbreviation]));
+        const W = el.clientWidth || 900;
+        const MARGIN = {marginLeft: 50, marginRight: 70};
+        const X = {domain: [1, race.totalLaps + 1]};
+        const legend = Plot.legend({
+            color: {domain,range}
+        });
+
+        const isLap = mode === "lap";
+        const others = rows.filter((r) => r.id !== ids[0]);
+
+        const strip = Plot.plot({
+            width: W,
+            height: 50,
+            ...MARGIN,
+            x: {...X, axis: null},
+            fy: {domain: [ids[0]], label: null, axis: "right", tickFormat: (id) => `${abbr[id]} (ref)`,},
+            color: COLOR,
+            marks: [
+                Plot.rect(rows.filter((r) => r.id === ids[0]), {x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75})
+            ]
+        });
+        const plot = Plot.plot({
+            width: W,
+            height: (ids.length - 1) * 80 + 40,
+            ...MARGIN,
+            x: { ...X, label: "Lap" },
+            y: { label: isLap ? "Lap time vs ref (s) · + slower, - faster" : "Gap to ref (s) · + behind, - ahead", grid: true, ticks: 4},
+            fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
+            color: COLOR,
+            marks: [
+                isLap ? Plot.rect(others.filter((r) => !r.comparable), {
+                    x1: "lap", x2: (r) => r.lap + 1,
+                    fy: "id", fill: "#000", fillOpacity: 0.07,
+                    title: (r) => `Lap ${r.lap} · ${r.reason}` + (r.lapDelta == null ? "" : ` · ${r.lapDelta.toFixed(1)} s`),
+                }) : null,
+                Plot.rectY(isLap ? others.filter((r) => r.comparable) : others, {
+                    x: "lap", interval: 1, 
+                    y: isLap ? "lapDelta" : "gap", 
+                    fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75,
+                    }),
+                Plot.ruleY([0]),
+            ],
+        });
+        const picker = driverPicker(race, abbr, chosen, refId, 
+            (next) => {chosen = next; update(state);},
+            (next) => {ref = next; update(state);});
+        el.replaceChildren(picker,legend,strip, plot);
     });
     return update;
 }
 
 function gapRows(drivers, ids) {
-  const refEnd = new Map(drivers[ids[0]].laps.map((l) => [l.lapNumber,l.lapEnd]));
+  const refLaps = new Map(drivers[ids[0]].laps.map((l) => [l.lapNumber, l]));
   const rows = [];
   for (const id of ids) {
+    let prevGap = null;
     for (const l of drivers[id].laps) {
-        const refLapEnd = refEnd.get(l.lapNumber);
-        if (refLapEnd == null || l.lapEnd == null) continue;
+        const r = refLaps.get(l.lapNumber);
+        if (r == null || r.lapEnd == null || l.lapEnd == null) {
+            prevGap = null;
+            continue;
+        }
+        const gap = l.lapEnd - r.lapEnd;
+        const reason = notComparable(l, r, prevGap);
+
         rows.push({
             id,
             lap: l.lapNumber,
-            gap: l.lapEnd - refLapEnd,
+            gap,
+            lapDelta: prevGap == null ? null : gap - prevGap,
             compound: l.compound,
-            pit: l.pitIn != null || l.pitOut != null,
             trackStatus: l.trackStatus,
+            reason,
+            comparable: reason == null,
         });
+        prevGap = gap;
     }
   }
   
   return rows;
+}
+
+function isPit(lap) {
+    return lap.pitIn != null || lap.pitOut != null;
+}
+
+// Why a lap can't be compared with the reference, or null if it can.
+function notComparable(lap, refLap, prevGap) {
+    if (prevGap == null) return "LAP1";
+    const status = (lap.trackStatus ?? "") + (refLap.trackStatus ?? "");
+    if (status.includes("5")) return "RED";
+    if (status.includes("4")) return "SC";
+    if (status.includes("6") || status.includes("7")) return "VSC";
+    if (isPit(lap) || isPit(refLap)) return "PIT";
+    return null;
 }
 
 // Row of driver buttons: 2 to 4 can be on; calls onChange with the new list.
@@ -134,3 +173,4 @@ function driverPicker(race, abbr, chosen, refId, onChange, onRef) {
     }
     return box;
 }
+
