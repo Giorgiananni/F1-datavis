@@ -98,14 +98,16 @@ function gapRows(drivers, ids) {
   const rows = [];
   for (const id of ids) {
     let prevGap = null;
+    let prevReason = null;
     for (const l of drivers[id].laps) {
         const r = refLaps.get(l.lapNumber);
         if (r == null || r.lapEnd == null || l.lapEnd == null) {
             prevGap = null;
+            prevReason = null;
             continue;
         }
         const gap = l.lapEnd - r.lapEnd;
-        const reason = notComparable(l, r, prevGap);
+        const reason = notComparable(l, r, prevGap, prevReason);
 
         rows.push({
             id,
@@ -118,6 +120,7 @@ function gapRows(drivers, ids) {
             comparable: reason == null,
         });
         prevGap = gap;
+        prevReason = reason;
     }
   }
   
@@ -129,10 +132,11 @@ function isPit(lap) {
 }
 
 // Why a lap can't be compared with the reference, or null if it can.
-function notComparable(lap, refLap, prevGap) {
+function notComparable(lap, refLap, prevGap, prevReason) {
     if (prevGap == null) return "LAP1";
     const status = (lap.trackStatus ?? "") + (refLap.trackStatus ?? "");
     if (status.includes("5")) return "RED";
+    if (prevReason === "RED") return "RESTART";
     if (status.includes("4")) return "SC";
     if (status.includes("6") || status.includes("7")) return "VSC";
     if (isPit(lap)) return "PIT";
