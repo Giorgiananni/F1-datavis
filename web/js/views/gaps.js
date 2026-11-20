@@ -30,6 +30,7 @@ export function createGaps(el) {
     let ref = null;
     let mode = "cum"; // "cum" | "lap"
     let chosenYear = null;
+    let lastDriver = null;
     const update = latestOnly(async (state, isCurrent) => {
         const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
         if (!isCurrent()) return;
@@ -38,6 +39,19 @@ export function createGaps(el) {
             chosen = race.results.slice(0, 4).map((r) => r.DriverId);
             ref = null;
             chosenYear = state.year;
+            lastDriver = null;
+        }
+
+        if (state.driver !== lastDriver) {
+            lastDriver = state.driver;
+            ref = state.driver;
+            if (!chosen.includes(ref)) {
+                if (chosen.length === 4) {
+                const worst = race.results.map((r) => r.DriverId).filter((id) => chosen.includes(id)).at(-1);
+                chosen = chosen.filter((id) => id !== worst);
+                }   
+                chosen = [...chosen, ref];
+            }
         }
 
         const order = race.results.map((r) => r.DriverId).filter((id) => chosen.includes(id));
