@@ -1,7 +1,7 @@
 // Entry point: selectors, lap control, redraw of all views.
 
 import { state, setState, onChange, readUrl } from "./state.js";
-import { loadRaces, loadRace, loadDrivers, fastestLapOf } from "./data.js";
+import { loadRaces, loadRace, loadDrivers, fastestLapOf, validLap } from "./data.js";
 import { createTrack } from "./views/track.js";
 import { createResults } from "./views/results.js";
 import { createPositions } from "./views/positions.js";
@@ -27,8 +27,7 @@ async function validSelection(wanted, races) {
   const year = years.includes(wanted.year) ? wanted.year : years[years.length - 1];
   const [race, drivers] = await Promise.all([loadRace(year), loadDrivers(year)]);
   const driver = drivers[wanted.driver] ? wanted.driver : race.results[0].DriverId;
-  const laps = drivers[driver].laps.map((l) => l.lapNumber);
-  const lap = laps.includes(wanted.lap) ? wanted.lap : fastestLapOf(drivers[driver]) ?? laps[0];
+  const lap = validLap(drivers[driver], wanted.lap);
   const ids = race.results.map((r) => r.DriverId);
   const kept = (wanted.drivers ?? []).filter((id) => ids.includes(id));
   const compare = kept.length >= 2 ? kept : ids.slice(0, 4);

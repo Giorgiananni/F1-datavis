@@ -1,7 +1,7 @@
 // Results table with team colours: click a row to select that driver.
 
 import { latestOnly } from "../lib.js";
-import { loadRace, loadDrivers, fastestLapOf, isRetired } from "../data.js";
+import { loadRace, loadDrivers, fastestLapOf, isRetired, validLap } from "../data.js";
 import { setState } from "../state.js";
 
 export function createResults(el) {
@@ -35,9 +35,7 @@ export function createResults(el) {
             const next = state.drivers.filter((x) => x !== id);
             if (next.length < 2) return;
             const ref = race.results.map((x) => x.DriverId).find((x) => next.includes(x));
-            const laps = drivers[ref].laps.map((l) => l.lapNumber);
-            const lap = laps.includes(state.lap) ? state.lap : fastestLapOf(drivers[ref]) ?? laps[0];
-            setState({ driver: ref, lap, drivers: next });
+            setState({ driver: ref, lap: validLap(drivers[ref], state.lap), drivers: next });
             return;
           }
           const next = state.drivers.includes(id) ? state.drivers.filter((x) => x !== id) : [...state.drivers, id];

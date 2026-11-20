@@ -36,3 +36,9 @@ export function isRetired(result) {
 export function fastestLapOf(driverData) {
   return driverData?.fastestLap?.lapNumber ?? null;
 }
+
+// The wanted lap if this driver ran it, otherwise their fastest lap (or their first).
+export function validLap(driverData, lap) {
+  const laps = driverData.laps.map((l) => l.lapNumber);
+  return laps.includes(lap) ? lap : fastestLapOf(driverData) ?? laps[0];
+}

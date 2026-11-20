@@ -1,6 +1,6 @@
 // Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
 import { d3, Plot, NEUTRALISATION, latestOnly } from "../lib.js";
-import { loadRace, loadDrivers, isRetired, fastestLapOf } from "../data.js";
+import { loadRace, loadDrivers, isRetired, validLap } from "../data.js";
 import { neutralisations } from "./positions.js";
 import { setState } from "../state.js";
 
@@ -136,9 +136,7 @@ export function createGaps(el) {
         });
 
         const pickRef = (id, extra = {}) => {
-            const laps = drivers[id].laps.map((l) => l.lapNumber);
-            const lap = laps.includes(state.lap) ? state.lap : fastestLapOf(drivers[id]) ?? laps[0];
-            setState({ driver: id, lap, ...extra });
+            setState({ driver: id, lap: validLap(drivers[id], state.lap), ...extra });
         };
 
         const picker = driverPicker(race, abbr, chosen, refId,
