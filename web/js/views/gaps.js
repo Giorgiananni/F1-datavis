@@ -76,6 +76,10 @@ export function createGaps(el) {
         const isLap = mode === "lap";
         const others = rows.filter((r) => r.id !== ids[0]);
 
+        const refStops = drivers[ids[0]].laps.filter(isStop).map((l) => l.lapNumber + 1);
+
+        const ownStops = ids.slice(1).flatMap((id) => drivers[id].laps.filter(isStop).map((l) => ({id, lap: l.lapNumber + 1})));
+
         const strip = Plot.plot({
             width: W,
             height: 50,
@@ -85,8 +89,8 @@ export function createGaps(el) {
             color: COLOR,
             marks: [
                 Plot.rect(rows.filter((r) => r.id === ids[0]), {x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75}),
-                Plot.ruleX(drivers[ids[0]].laps.filter((l) => l.pitIn != null), {
-                    x: (l) => l.lapNumber + 1, fy: () => ids[0], stroke: "#000", strokeWidth: 2.5,
+                Plot.ruleX(refStops, {
+                    fy: () => ids[0], stroke: "#000", strokeWidth: 2.5,
                     insetTop: -5, insetBottom: -5,
                 }),
             ]
@@ -130,7 +134,7 @@ export function createGaps(el) {
             marks: [
                 isLap ? Plot.rect(excluded, {
                     x1: "lap", x2: (r) => r.lap + 1,
-                    fy: "id", fill: (r) => bandFill(r.reason),
+                    fy: "id", fill: "#f1f1ef",
                     title: (r) => `Lap ${r.lap} · ${reasonText(r)}` + (r.lapDelta == null ? "" : ` · ${r.lapDelta.toFixed(1)} s`),
                 }) : null,
                 Plot.rectY(isLap ? others.filter((r) => r.comparable) : others, {
@@ -139,13 +143,15 @@ export function createGaps(el) {
                     fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75,
                     }),
                 Plot.ruleY([0]),
+                Plot.ruleX(ownStops, {x: "lap", fy: "id", stroke: "#000", strokeWidth: 2.5}),
+                Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 1.2, strokeDasharray: "4,3"}),
             ],
         });
         const picker = driverPicker(race, abbr, chosen, refId, 
             (next) => {chosen = next; update(state);},
             (next) => {ref = next; update(state);});
         const toggle = modeToggle(mode, (next) => {mode = next; update(state);});
-        el.replaceChildren(picker, toggle, legend, ...(isLap ? [bandLegend] : []), strip, laneP, plot);
+        el.replaceChildren(picker, toggle, legend, strip, laneP, plot);
     });
     return update;
 }
@@ -186,6 +192,11 @@ function gapRows(drivers, ids) {
 
 function isPit(lap) {
     return lap.pitIn != null || lap.pitOut != null;
+}
+
+// A real pit stop: entering the pit lane, except during a red flag (the whole field is parked there).
+function isStop(lap) {
+    return lap.pitIn != null && !(lap.trackStatus ?? "").includes("5");
 }
 
 // Why a lap can't be compared with the reference, or null if it can.
