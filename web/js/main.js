@@ -29,7 +29,10 @@ async function validSelection(wanted, races) {
   const driver = drivers[wanted.driver] ? wanted.driver : race.results[0].DriverId;
   const laps = drivers[driver].laps.map((l) => l.lapNumber);
   const lap = laps.includes(wanted.lap) ? wanted.lap : fastestLapOf(drivers[driver]) ?? laps[0];
-  return { year, driver, lap, race };
+  const ids = race.results.map((r) => r.DriverId);
+  const kept = (wanted.drivers ?? []).filter((id) => ids.includes(id));
+  const compare = kept.length >= 2 ? kept : ids.slice(0, 4);
+  return { year, driver, lap, race, drivers: compare };
 }
 
 function fillDriverSelect(race, driver) {
@@ -103,7 +106,7 @@ async function start() {
   yearSelect.addEventListener("change", async () => {
     const next = await validSelection({ year: Number(yearSelect.value), driver: state.driver }, races);
     fillDriverSelect(next.race, next.driver);
-    setState({ year: next.year, driver: next.driver, lap: next.lap });
+    setState({ year: next.year, driver: next.driver, lap: next.lap, drivers: next.drivers });
   });
   driverSelect.addEventListener("change", async () => {
     const next = await validSelection({ year: state.year, driver: driverSelect.value }, races);
@@ -114,7 +117,7 @@ async function start() {
     driverSelect.value = state.driver;
     redraw();
   });
-  setState({ year: first.year, driver: first.driver, lap: first.lap });
+  setState({ year: first.year, driver: first.driver, lap: first.lap, drivers: first.drivers });
 }
 
 let resizeTimer;
