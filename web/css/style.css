@@ -96,7 +96,7 @@ tbody tr.retired td { color: var(--muted); }
   border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted);
 }
 .gap-picker button.on { background: var(--text); color: var(--card); border-color: var(--text); }
-.gap-picker button:disabled { opacity: 0.35; cursor: default; }
+.gap-picker button:disabled { opacity: 1; cursor: not-allowed; }
 .gap-picker button.name { border-left: 4px solid color-mix(in srgb, var(--team) 45%, white); }
 .gap-picker button.name.on { border-left-color: var(--team); }
 .gap-picker button.dnf::after { content: " DNF"; font-size: 9px; font-weight: 600; vertical-align: super; }

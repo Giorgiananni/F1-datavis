@@ -27,37 +27,15 @@ const STATUS_COLOR = {
 const STATUS_ORDER = Object.keys(STATUS_COLOR);
 
 export function createGaps(el) {
-    let chosen = null;
-    let ref = null;
     let mode = "cum"; // "cum" | "lap"
-    let chosenYear = null;
-    let lastDriver = null;
     const update = latestOnly(async (state, isCurrent) => {
         const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
         if (!isCurrent()) return;
 
-        if (state.year !== chosenYear) {
-            chosen = race.results.slice(0, 4).map((r) => r.DriverId);
-            ref = null;
-            chosenYear = state.year;
-            lastDriver = null;
-        }
-
-        if (state.driver !== lastDriver) {
-            lastDriver = state.driver;
-            ref = state.driver;
-            if (!chosen.includes(ref)) {
-                if (chosen.length === 4) {
-                const worst = race.results.map((r) => r.DriverId).filter((id) => chosen.includes(id)).at(-1);
-                chosen = chosen.filter((id) => id !== worst);
-                }   
-                chosen = [...chosen, ref];
-            }
-        }
-
-        const order = race.results.map((r) => r.DriverId).filter((id) => chosen.includes(id));
-        const refId = chosen.includes(ref) ? ref: order[0];
-        const ids = [refId, ...order.filter((id) => id !== refId)];
+        const refId = state.driver;
+        const chosen = race.results.map((r) => r.DriverId)
+            .filter((id) => id === refId || state.drivers.includes(id));
+        const ids = [refId, ...chosen.filter((id) => id !== refId)];
 
         const rows = gapRows(drivers, ids);
 
@@ -157,19 +135,18 @@ export function createGaps(el) {
             ],
         });
 
-        const pickRef = (id) => {
+        const pickRef = (id, extra = {}) => {
             const laps = drivers[id].laps.map((l) => l.lapNumber);
             const lap = laps.includes(state.lap) ? state.lap : fastestLapOf(drivers[id]) ?? laps[0];
-            setState({ driver: id, lap });
+            setState({ driver: id, lap, ...extra });
         };
 
         const picker = driverPicker(race, abbr, chosen, refId,
             (next) => {
-                chosen = next;
-                if (next.includes(refId)) update(state);
-                else pickRef(race.results.map((r) => r.DriverId).find((id) => next.includes(id)));
+                if (next.includes(refId)) setState({ drivers: next });
+                else pickRef(race.results.map((r) => r.DriverId).find((id) => next.includes(id)), { drivers: next });
             },
-            pickRef);
+            (id) => pickRef(id, { drivers: chosen }));
         const toggle = modeToggle(mode, (next) => {mode = next; update(state);});
         const legends = document.createElement("div");
         legends.className = "legends";
@@ -256,6 +233,7 @@ function driverPicker(race, abbr, chosen, refId, onChange, onRef) {
         b.title = `${r.FullName} · ${r.TeamName} · ${isRetired(r) ? r.Status : `P${r.Position}`}`;
         b.setAttribute("aria-pressed", on);
         b.disabled = (on && chosen.length === 2) || (!on && chosen.length === 4);
+        if (on && b.disabled) b.title += " · at least 2 drivers";
         b.addEventListener("click", () => {
             onChange(on ? chosen.filter((x) => x!==id) : [...chosen,id]);
         });
