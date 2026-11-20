@@ -1,6 +1,7 @@
 // Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
-import { d3, Plot, latestOnly } from "../lib.js";
+import { d3, Plot, NEUTRALISATION, latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, isRetired } from "../data.js";
+import { neutralisations } from "./positions.js";
 
 const COMPOUND = {
     SOFT: "#da291c",
@@ -12,6 +13,25 @@ const COMPOUND = {
 
 const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
 
+const STATUS_CODE = {SC: "4", VSC: "6", RED: "5"};
+
+const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit"};
+const BAND = {
+    PIT: "#b5b5b5",
+    REF_PIT: "#dcdcdc",
+    LAP1: "#c9b8e6",
+    RESTART: "#e6dcf4",
+};
+
+// Race status lane: our Start/Restart plus Vlad's neutralisation colours and names.
+const STATUS_COLOR = {
+    Start: "#c9b8e6",
+    Restart: "#9f88d1",
+    ...Object.fromEntries(Object.values(NEUTRALISATION).map((n) => [n.name, n.color])),
+};
+const STATUS_ORDER = Object.keys(STATUS_COLOR);
+
+const BAND_ORDER = ["LAP1", "RESTART", "PIT", "REF_PIT", "SC", "VSC", "RED"];
 
 export function createGaps(el) {
     let chosen = null;
@@ -33,6 +53,15 @@ export function createGaps(el) {
         const ids = [refId, ...order.filter((id) => id !== refId)];
 
         const rows = gapRows(drivers, ids);
+
+        const leaderLaps = drivers[race.results[0].DriverId].laps;
+        const neutral = neutralisations(race.trackStatus, leaderLaps);
+        const lane = [
+            {name: "Start", from: 1, to: 2},
+            ...neutral,
+            ...neutral.filter((b) => b.name === NEUTRALISATION["5"].name).map((b) => ({name: "Restart", from: b.to, to: b.to + 1})),
+        ];
+
         const used = new Set(rows.map((r) => r.compound));
         const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
         const range = domain.map((c) => COMPOUND[c]);
@@ -62,7 +91,34 @@ export function createGaps(el) {
                 }),
             ]
         });
-        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit` : r.reason;
+
+        const laneP = Plot.plot({
+            width: W,
+            height: 40, marginTop: 12, marginBottom: 12,
+            ...MARGIN,
+            x: {...X, axis: null},
+            fy: {domain: ["status"], label: null, axis: "right", tickFormat: () => "Race status"},
+            marks: [
+                Plot.rect(lane, {
+                    x1: "from", x2: "to", fy: () => "status",
+                    fill: (b) => STATUS_COLOR[b.name],
+                    title: (b) => `${b.name} · lap ${b.from}` + (b.to - b.from > 1 ? `–${b.to - 1}` : ""),
+                }),
+            ],
+        });
+
+        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
+       
+        const excluded = others.filter((r) => !r.comparable);
+        const reasons = new Set(excluded.map((r) => r.reason));
+        const present = BAND_ORDER.filter((k) => reasons.has(k));
+        const bandLegend = Plot.legend({
+            color: {
+                domain: present.map((k) => reasonText({reason: k})),
+                range: present.map(bandFill),
+            }
+        });
+
         const plot = Plot.plot({
             width: W,
             height: (ids.length - 1) * 80 + 40,
@@ -72,9 +128,9 @@ export function createGaps(el) {
             fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
             color: COLOR,
             marks: [
-                isLap ? Plot.rect(others.filter((r) => !r.comparable), {
+                isLap ? Plot.rect(excluded, {
                     x1: "lap", x2: (r) => r.lap + 1,
-                    fy: "id", fill: "#000", fillOpacity: 0.07,
+                    fy: "id", fill: (r) => bandFill(r.reason),
                     title: (r) => `Lap ${r.lap} · ${reasonText(r)}` + (r.lapDelta == null ? "" : ` · ${r.lapDelta.toFixed(1)} s`),
                 }) : null,
                 Plot.rectY(isLap ? others.filter((r) => r.comparable) : others, {
@@ -89,7 +145,7 @@ export function createGaps(el) {
             (next) => {chosen = next; update(state);},
             (next) => {ref = next; update(state);});
         const toggle = modeToggle(mode, (next) => {mode = next; update(state);});
-        el.replaceChildren(picker, toggle, legend, strip, plot);
+        el.replaceChildren(picker, toggle, legend, ...(isLap ? [bandLegend] : []), strip, laneP, plot);
     });
     return update;
 }
@@ -200,4 +256,9 @@ function modeToggle(mode, onChange) {
         box.append(b);
     }
     return box;
+}
+
+// Background colour of a non-comparable lap
+function bandFill(reason) {
+    return NEUTRALISATION[STATUS_CODE[reason]]?.color ?? BAND[reason];
 }
