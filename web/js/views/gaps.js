@@ -62,6 +62,8 @@ export function createGaps(el) {
             ...neutral.filter((b) => b.name === NEUTRALISATION["5"].name).map((b) => ({name: "Restart", from: b.to, to: b.to + 1})),
         ];
 
+        const laneCells = lane.flatMap((b) => d3.range(b.from, b.to).map((lap) => ({...b, lap})));
+
         const used = new Set(rows.map((r) => r.compound));
         const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
         const range = domain.map((c) => COMPOUND[c]);
@@ -103,10 +105,14 @@ export function createGaps(el) {
             x: {...X, axis: null},
             fy: {domain: ["status"], label: null, axis: "right", tickFormat: () => "Race status"},
             marks: [
-                Plot.rect(lane, {
-                    x1: "from", x2: "to", fy: () => "status",
-                    fill: (b) => STATUS_COLOR[b.name],
-                    title: (b) => `${b.name} · lap ${b.from}` + (b.to - b.from > 1 ? `–${b.to - 1}` : ""),
+                Plot.rect(d3.range(1, race.totalLaps + 1), {
+                    x1: (lap) => lap, x2: (lap) => lap + 1, fy: () => "status",
+                    fill: "none", stroke: "#e2e2e0", strokeWidth: 0.75,
+                }),
+                Plot.rect(laneCells, {
+                    x1: "lap", x2: (c) => c.lap + 1, fy: () => "status",
+                    fill: (c) => STATUS_COLOR[c.name], stroke: "#333", strokeWidth: 0.75,
+                    title: (c) => `${c.name} · lap ${c.from}` + (c.to - c.from > 1 ? `–${c.to - 1}` : ""),
                 }),
             ],
         });
