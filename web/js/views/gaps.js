@@ -46,7 +46,6 @@ export function createGaps(el) {
         const inView = (lap) => lap >= from && lap <= to;
         const inX = (x) => x >= from && x <= to + 1;
         const rows = gapRows(drivers, ids).filter((r) => inView(r.lap));
-
         const leaderLaps = drivers[race.results[0].DriverId].laps;
         const neutral = neutralisations(race.trackStatus, leaderLaps);
         const lane = [
@@ -116,7 +115,23 @@ export function createGaps(el) {
         });
 
         const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
-        const excluded = others.filter((r) => !r.comparable);
+
+        const isBar = (r) => isLap ? r.comparable : r.reason !== "RED";
+
+        const refAbbr = abbr[ids[0]];
+        const fmtTime = (s) => s == null ? "–" : `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, "0")}`;
+        const signed = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(3)} s`;
+        const tipText = (r) => [
+            `${abbr[r.id]} · lap ${r.lap}` + (r.position == null ? "" : ` · P${r.position}`),
+            !isBar(r)
+                ? `Not compared: ${reasonText(r)}`
+                : isLap
+                ? `Lap time vs ${refAbbr}  ${signed(r.lapDelta)} (${r.lapDelta >= 0 ? "slower" : "faster"})`
+                : `Gap to ${refAbbr}  ${signed(r.gap)} (${r.gap >= 0 ? "behind" : "ahead"})`,
+            `Lap time  ${fmtTime(r.lapTime)}  (${refAbbr} ${fmtTime(r.refLapTime)})`,
+            `Tyre  ${r.compound}` + (r.tyreLife == null ? "" : ` · ${r.tyreLife} laps old`),
+        ].join("\n");
+
         const H = (ids.length - 1) * 80 + 40;
         const plot = Plot.plot({
             width: W,
@@ -127,19 +142,25 @@ export function createGaps(el) {
             fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
             color: COLOR,
             marks: [
-                Plot.rect(isLap ? excluded : excluded.filter((r) => r.reason === "RED"), {
+                Plot.rect(others.filter((r) => !isBar(r)), {
                     x1: "lap", x2: (r) => r.lap + 1,
                     fy: "id", fill: "#f1f1ef",
-                    title: (r) => `Lap ${r.lap} · ${reasonText(r)}` + (r.lapDelta == null ? "" : ` · ${r.lapDelta.toFixed(1)} s`),
                 }),
-                Plot.rectY(isLap ? others.filter((r) => r.comparable) : others.filter((r) => r.reason !== "RED"), {
-                    x: "lap", interval: 1, 
-                    y: isLap ? "lapDelta" : "gap", 
+                Plot.rectY(others.filter(isBar), {
+                    x: "lap", interval: 1,
+                    y: isLap ? "lapDelta" : "gap",
                     fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75,
-                    }),
+                }),
                 Plot.ruleY([0]),
                 Plot.ruleX(ownStops, {x: "lap", fy: "id", stroke: "#000", strokeWidth: 2.5}),
                 Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 1.2, strokeDasharray: "4,3"}),
+                Plot.tip(others, Plot.pointerX({
+                    x: (r) => r.lap + 0.5,
+                    y: (r) => isBar(r) ? (isLap ? r.lapDelta : r.gap) : 0,
+                    fy: "id",
+                    title: tipText,
+                    maxRadius: Infinity,
+                })),
             ],
         });
         // Brush on the chart: drag over some laps to zoom in.
@@ -206,6 +227,10 @@ function gapRows(drivers, ids) {
             trackStatus: l.trackStatus,
             reason,
             comparable: reason == null,
+            lapTime: l.lapTime,
+            refLapTime: r.lapTime,
+            position: l.position,
+            tyreLife: l.tyreLife,
         });
         prevGap = gap;
         prevReason = reason;
