@@ -28,16 +28,24 @@ const STATUS_ORDER = Object.keys(STATUS_COLOR);
 
 export function createGaps(el) {
     let mode = "cum"; // "cum" | "lap"
+    let range = null;
+    let rangeYear = null;
     const update = latestOnly(async (state, isCurrent) => {
         const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
         if (!isCurrent()) return;
-
+        if (state.year !== rangeYear) {
+            range = null;
+            rangeYear = state.year;
+        }
         const refId = state.driver;
         const chosen = race.results.map((r) => r.DriverId)
             .filter((id) => id === refId || state.drivers.includes(id));
         const ids = [refId, ...chosen.filter((id) => id !== refId)];
 
-        const rows = gapRows(drivers, ids);
+        const [from, to] = range ?? [1, race.totalLaps];
+        const inView = (lap) => lap >= from && lap <= to;
+        const inX = (x) => x >= from && x <= to + 1;
+        const rows = gapRows(drivers, ids).filter((r) => inView(r.lap));
 
         const leaderLaps = drivers[race.results[0].DriverId].laps;
         const neutral = neutralisations(race.trackStatus, leaderLaps);
@@ -47,25 +55,25 @@ export function createGaps(el) {
             ...neutral.filter((b) => b.name === NEUTRALISATION["5"].name).map((b) => ({name: "Restart", from: b.to, to: b.to + 1})),
         ];
 
-        const laneCells = lane.flatMap((b) => d3.range(b.from, b.to).map((lap) => ({...b, lap})));
-
+        const laneCells = lane.flatMap((b) => d3.range(b.from, b.to).map((lap) => ({...b, lap}))).filter((c) => inView(c.lap));
+        
         const used = new Set(rows.map((r) => r.compound));
         const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
-        const range = domain.map((c) => COMPOUND[c]);
+        const colors = domain.map((c) => COMPOUND[c]);
         const abbr = Object.fromEntries(race.results.map((r) => [r.DriverId,r.Abbreviation]));
         const W = el.clientWidth || 900;
         const MARGIN = {marginLeft: 50, marginRight: 70};
-        const X = {domain: [1, race.totalLaps + 1]};
+        const X = {domain: [from, to + 1]};
         const legend = Plot.legend({
-            color: {domain,range}
+            color: {domain,range: colors}
         });
 
         const isLap = mode === "lap";
         const others = rows.filter((r) => r.id !== ids[0]);
 
-        const refStops = drivers[ids[0]].laps.filter(isStop).map((l) => l.lapNumber + 1);
+        const refStops = drivers[ids[0]].laps.filter(isStop).map((l) => l.lapNumber + 1).filter(inX);
 
-        const ownStops = ids.slice(1).flatMap((id) => drivers[id].laps.filter(isStop).map((l) => ({id, lap: l.lapNumber + 1})));
+        const ownStops = ids.slice(1).flatMap((id) => drivers[id].laps.filter(isStop).map((l) => ({id, lap: l.lapNumber + 1}))).filter((s) => inX(s.lap));
 
         const strip = Plot.plot({
             width: W,
@@ -90,7 +98,7 @@ export function createGaps(el) {
             x: {...X, axis: null},
             fy: {domain: ["status"], label: null, axis: "right", tickFormat: () => "Race status"},
             marks: [
-                Plot.rect(d3.range(1, race.totalLaps + 1), {
+                Plot.rect(d3.range(from, to + 1), {
                     x1: (lap) => lap, x2: (lap) => lap + 1, fy: () => "status",
                     fill: "none", stroke: "#e2e2e0", strokeWidth: 0.75,
                 }),
