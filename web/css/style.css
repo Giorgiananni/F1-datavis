@@ -73,7 +73,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .team-color { width: 10px; height: 10px; border-radius: 2px; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: #f0f0ee; }
-tbody tr.selected { background: #fde9e7; font-weight: 600; }
+tbody tr.selected { background: #fbd6d2; font-weight: 600; }
+tbody tr.compared td:first-child { box-shadow: inset 3px 0 0 var(--text); }
+tbody tr.selected td:first-child { box-shadow: inset 5px 0 0 var(--accent); }
+#results tbody { user-select: none; }
 tbody tr.retired td { color: var(--muted); }
 .dnf { display: inline-block; padding: 0 5px; border-radius: 4px; font-size: 11px; font-weight: 600;
   color: #fff; background: #5b5b60; }
@@ -88,3 +91,35 @@ tbody tr.retired td { color: var(--muted); }
 .weather-stat { display: inline-flex; flex-direction: column; }
 .weather-label { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; }
 .weather-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2); }
+
+/* gaps view: driver picker */
+.gap-picker { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+.gap-picker button {
+  font: inherit; font-size: 12px; min-height: 24px; padding: 2px 8px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--muted);
+}
+.gap-picker button.on { background: var(--text); color: var(--card); border-color: var(--text); }
+.gap-picker button:disabled { opacity: 1; cursor: not-allowed; }
+.gap-picker button.name { border-left: 4px solid color-mix(in srgb, var(--team) 45%, white); }
+.gap-picker button.name.on { border-left-color: var(--team); }
+.gap-picker button.dnf::after { content: " DNF"; font-size: 9px; font-weight: 600; vertical-align: super; }
+.gap-picker .zoom-reset { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.gap-picker .zoom-reset button { border: none; background: none; padding: 0; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Gaps view: legends side by side, each with its title above. */
+.legends { display: flex; flex-wrap: wrap; gap: 8px 0; margin-bottom: 10px; }
+.legend-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.legend-row + .legend-row { border-left: 1px solid var(--line); margin-left: 18px; padding-left: 18px; }
+.legend-title { color: var(--muted); font-size: 12px; font-weight: 600; }
+.legend-row figure, .legend-row div[class$="swatches"] { margin: 0; }
+.pit-key { display: flex; gap: 14px; font-size: 12px; align-items: center; }
+
+/* chosen driver = name + reference circle joined as one button */
+.split { display: inline-flex; }
+.split .name { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.split .pin {
+  min-width: 24px; padding: 0 6px; font-size: 13px; line-height: 1;
+  border-top-left-radius: 0; border-bottom-left-radius: 0;
+  background: var(--text); color: var(--card); border-color: var(--text); border-left-color: #55555a;
+}
+.split .pin.isref { background: var(--card); color: var(--text); border-color: var(--text); }

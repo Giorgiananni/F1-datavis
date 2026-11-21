@@ -1,8 +1,8 @@
-// Shared selection {year, driver, lap}, mirrored in the URL (?year=2024&driver=hamilton&lap=12).
+// Shared selection {year, driver, lap, drivers}, mirrored in the URL (?year=2024&driver=hamilton&lap=12&drivers=hamilton,norris).
 
 const listeners = [];
-
-export const state = { year: null, driver: null, lap: null };
+export const MAX_DRIVERS = 6;
+export const state = { year: null, driver: null, lap: null, drivers: [] };
 
 export function onChange(fn) {
   listeners.push(fn);
@@ -21,11 +21,15 @@ export function readUrl() {
     year: p.has("year") ? Number(p.get("year")) : null,
     driver: p.get("driver"),
     lap: p.has("lap") ? Number(p.get("lap")) : null,
+    drivers: p.has("drivers") ? p.get("drivers").split(",") : [],
   };
 }
 
 function writeUrl() {
   const p = new URLSearchParams();
-  for (const [k, v] of Object.entries(state)) if (v != null) p.set(k, v);
+  for (const [k, v] of Object.entries(state)) {
+    if (v == null || (Array.isArray(v) && v.length === 0)) continue;
+    p.set(k, v);
+  }
   history.replaceState(null, "", `${location.pathname}?${p}`);
 }

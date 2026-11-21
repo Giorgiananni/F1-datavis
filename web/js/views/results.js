@@ -1,8 +1,8 @@
 // Results table with team colours: click a row to select that driver.
 
 import { latestOnly } from "../lib.js";
-import { loadRace, loadDrivers, fastestLapOf, isRetired } from "../data.js";
-import { setState } from "../state.js";
+import { loadRace, loadDrivers, fastestLapOf, isRetired, validLap } from "../data.js";
+import { setState, MAX_DRIVERS } from "../state.js";
 
 export function createResults(el) {
   return latestOnly(async (state, isCurrent) => {
@@ -18,6 +18,7 @@ export function createResults(el) {
       const tr = body.insertRow();
       const dnf = isRetired(r);
       tr.classList.toggle("selected", r.DriverId === state.driver);
+      tr.classList.toggle("compared", r.DriverId === state.driver || state.drivers.includes(r.DriverId));
       tr.classList.toggle("retired", dnf);
       const pos = r.ClassifiedPosition === "R" ? "DNF" : r.ClassifiedPosition;
       const status = dnf ? `<span class="dnf">DNF</span> ${r.Status}` : r.Status;
@@ -26,8 +27,25 @@ export function createResults(el) {
       const swatch = Object.assign(document.createElement("span"), { className: "team-color" });
       swatch.style.background = r.TeamColor ?? "transparent";
       tr.querySelector(".team").append(swatch, r.TeamName);
-      tr.addEventListener("click", () =>
-        setState({ driver: r.DriverId, lap: fastestLapOf(drivers[r.DriverId]) ?? state.lap }));
+      tr.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          const id = r.DriverId;
+          if (id === state.driver) {
+            // removing the main driver: the best-placed of the others takes over
+            const next = state.drivers.filter((x) => x !== id);
+            if (next.length < 2) return;
+            const ref = race.results.map((x) => x.DriverId).find((x) => next.includes(x));
+            setState({ driver: ref, lap: validLap(drivers[ref], state.lap), drivers: next });
+            return;
+          }
+          const next = state.drivers.includes(id) ? state.drivers.filter((x) => x !== id) : [...state.drivers, id];
+          if (new Set([state.driver, ...next]).size < 2) return;
+          if (new Set([state.driver, ...next]).size > MAX_DRIVERS) return;
+          setState({ drivers: next });
+          return;
+        }
+        setState({ driver: r.DriverId, lap: fastestLapOf(drivers[r.DriverId]) ?? state.lap });
+      });
     }
     el.replaceChildren(table);
   });
