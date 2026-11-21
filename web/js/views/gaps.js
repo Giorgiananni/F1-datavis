@@ -155,6 +155,8 @@ export function createGaps(el) {
                 update(state);
             });
         const brushG = d3.select(plot).append("g").attr("class", "brush").call(brush);
+        const reset = () => { range = null; update(state); };
+        d3.select(plot).on("dblclick", () => { if (range) reset(); });
         const pickRef = (id, extra = {}) => {
             setState({ driver: id, lap: validLap(drivers[id], state.lap), ...extra });
         };
@@ -166,6 +168,7 @@ export function createGaps(el) {
             },
             (id) => pickRef(id, { drivers: chosen }));
         const toggle = modeToggle(mode, (next) => {mode = next; update(state);});
+        if (range) toggle.append(zoomReset(range,reset));
         const legends = document.createElement("div");
         legends.className = "legends";
         legends.append(
@@ -289,6 +292,18 @@ function modeToggle(mode, onChange) {
         b.addEventListener("click", () => {onChange(value)});
         box.append(b);
     }
+    return box;
+}
+
+// Zoom status, right of the mode toggle: the laps shown and a link back to the whole race.
+function zoomReset(range, onReset) {
+    const box = document.createElement("span");
+    box.className = "zoom-reset";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "↺ Reset zoom";
+    b.addEventListener("click", onReset);
+    box.append(`Laps ${range[0]}–${range[1]}`, b);
     return box;
 }
 

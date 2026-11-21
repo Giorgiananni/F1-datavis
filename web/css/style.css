@@ -103,6 +103,8 @@ tbody tr.retired td { color: var(--muted); }
 .gap-picker button.name { border-left: 4px solid color-mix(in srgb, var(--team) 45%, white); }
 .gap-picker button.name.on { border-left-color: var(--team); }
 .gap-picker button.dnf::after { content: " DNF"; font-size: 9px; font-weight: 600; vertical-align: super; }
+.gap-picker .zoom-reset { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+.gap-picker .zoom-reset button { border: none; background: none; padding: 0; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
 
 /* Gaps view: legends side by side, each with its title above. */
 .legends { display: flex; flex-wrap: wrap; gap: 8px 0; margin-bottom: 10px; }
