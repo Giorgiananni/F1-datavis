@@ -117,12 +117,12 @@ export function createGaps(el) {
 
         const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
         const excluded = others.filter((r) => !r.comparable);
-
+        const H = (ids.length - 1) * 80 + 40;
         const plot = Plot.plot({
             width: W,
-            height: (ids.length - 1) * 80 + 40,
+            height: H,
             ...MARGIN,
-            x: { ...X, label: "Lap" },
+            x: { ...X, label: "Lap", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
             y: { label: isLap ? "Lap time vs ref (s) · + slower, - faster" : "Gap to ref (s) · + behind, - ahead", grid: true, ticks: 4},
             fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
             color: COLOR,
@@ -142,7 +142,19 @@ export function createGaps(el) {
                 Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 1.2, strokeDasharray: "4,3"}),
             ],
         });
-
+        // Brush on the chart: drag over some laps to zoom in.
+        const sx = plot.scale("x");
+        const brush = d3.brushX()
+            .extent([[MARGIN.marginLeft, 0], [W - MARGIN.marginRight, H - 30]])
+            .on("end", ({selection}) => {
+                if (!selection) return;
+                const a = Math.round(sx.invert(selection[0]));
+                const b = Math.round(sx.invert(selection[1])) - 1;
+                if (b - a < 1) { brushG.call(brush.move, null); return; }
+                range = [Math.max(1, a), Math.min(race.totalLaps, b)];
+                update(state);
+            });
+        const brushG = d3.select(plot).append("g").attr("class", "brush").call(brush);
         const pickRef = (id, extra = {}) => {
             setState({ driver: id, lap: validLap(drivers[id], state.lap), ...extra });
         };
