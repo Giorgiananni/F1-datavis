@@ -29,6 +29,7 @@ Run the scripts from the project root, in this order (later ones read the files 
 | 2 | `export_race202122.py`, `export_race24.py`, `export_race25.py` | `YEARrace.json` |
 | 3 | `export_drivers.py` (2020–2024), `export_drivers2025.py` | `YEARdrivers.json` |
 | 4 | `export_telemetry.py [years...]` | `YEAR/telemetry/DRIVERID.json` |
+| 5 | `export_overtakes.py [years...]` | `YEAR/YEARovertakes.json` |
 
     python "export scripts/export_race24.py"
 
@@ -54,6 +55,7 @@ The first run downloads everything (a few minutes); FastF1 and OpenF1 answers ar
 | `track.json` | the Imola track, same for every year |
 | `YEAR/YEARrace.json` | one race: results, weather, race control messages, track and session status |
 | `YEAR/YEARdrivers.json` | every driver of that race: laps, stints, pit stops, fastest lap with telemetry |
+| `YEAR/YEARovertakes.json` | every change of order between two cars, found in the telemetry |
 | `YEAR/telemetry/DRIVERID.json` | telemetry of every lap of one driver |
 
 **track.json**: `name, location, country, lapLengthMeasured, rotation`,
@@ -78,6 +80,15 @@ The first run downloads everything (a few minutes); FastF1 and OpenF1 answers ar
 
 **telemetry/DRIVERID.json**, keyed by lap number: `{Time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y}`.
 Time = seconds from the lap start, Distance = metres from the lap start, Brake = 0/1.
+
+**YEARovertakes.json**: `year, lapLength, overtakes [{time, lap, overtaking, overtaken, type, maxGap}]`.
+time = seconds from the race start, lap = lap of the overtaking driver, maxGap = largest distance in metres
+between the two cars while the new order lasts.
+type: `track` (on track), `pit` (within 2 s of a pit stop of either driver), `neutralized` (SC, VSC or red flag),
+`retirement` (the overtaken car had already stopped).
+Method: every car is projected on a reference line (lap 10 of the first driver with clean X/Y); a new order counts
+only if it lasts at least 1 s and the lead reaches one car length (5.5 m). From lap 2 on it finds 100% of the
+OpenF1 `/overtakes` of 2024 (118/118) and 2025 (208/208).
 
 Track status codes (FastF1): 1 AllClear, 2 Yellow, 4 SCDeployed, 5 Red, 6 VSCDeployed, 7 VSCEnding.
 
@@ -176,14 +187,15 @@ web/
   css/style.css
   js/
     main.js           fills the selectors, keeps the selection valid, redraws all views
-    state.js          shared selection {year, driver, lap}, kept in the URL (?year=2021&driver=hamilton&lap=22)
+    state.js          shared selection {year, driver, drivers, lap}, kept in the URL (?year=2021&driver=hamilton&drivers=hamilton,norris&lap=22)
     data.js           loads and caches the JSON files
     lib.js            D3 + Plot imports, track status colours, latestOnly helper
     views/
       track.js        track map (D3): corners, start/finish, pit lane, selected lap coloured by speed
-      results.js      results table, click a row = select driver
+      results.js      results table, click a row = select driver, Ctrl/⌘+click = add/remove from the comparison
       positions.js    positions by lap (Plot), SC / VSC / red flag bands, click = select driver and lap
       weather.js      weather of the selected lap, above the track map
+      gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
