@@ -197,7 +197,7 @@ export function createGaps(el) {
             legendRow("Race status", statusLegend),
             legendRow("Pit stop", pitKey(abbr[ids[0]])),
         );
-        el.replaceChildren(picker, toggle, legends, strip, laneP, plot);
+        el.replaceChildren(picker, toggle, legends, laneP, strip, plot);
     });
     return update;
 }
