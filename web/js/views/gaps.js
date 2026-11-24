@@ -44,7 +44,7 @@ export function createGaps(el) {
 
         const [from, to] = range ?? [1, race.totalLaps];
         const inView = (lap) => lap >= from && lap <= to;
-        const inX = (x) => x >= from && x <= to + 1;
+        const inX = (x) => x > from && x <= to + 1;
         const rows = gapRows(drivers, ids).filter((r) => inView(r.lap));
         const leaderLaps = drivers[race.results[0].DriverId].laps;
         const neutral = neutralisations(race.trackStatus, leaderLaps);
@@ -84,7 +84,7 @@ export function createGaps(el) {
             marks: [
                 Plot.rect(rows.filter((r) => r.id === ids[0]), {x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75}),
                 Plot.ruleX(refStops, {
-                    fy: () => ids[0], stroke: "#000", strokeWidth: 2.5,
+                    fy: () => ids[0], stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3",
                     insetTop: -5, insetBottom: -5,
                 }),
             ]
@@ -153,7 +153,7 @@ export function createGaps(el) {
                 }),
                 Plot.ruleY([0]),
                 Plot.ruleX(ownStops, {x: "lap", fy: "id", stroke: "#000", strokeWidth: 2.5}),
-                Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 1.2, strokeDasharray: "4,3"}),
+                Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3"}),
                 Plot.tip(others, Plot.pointerX({
                     x: (r) => r.lap + 0.5,
                     y: (r) => isBar(r) ? (isLap ? r.lapDelta : r.gap) : 0,
@@ -349,6 +349,6 @@ function pitKey(refAbbr) {
     box.className = "pit-key";
     const line = (width, dash) =>
         `<svg width="12" height="14"><line x1="6" x2="6" y1="0" y2="14" stroke="#000" stroke-width="${width}" stroke-dasharray="${dash}"/></svg>`;
-    box.innerHTML = `<span>${line(2.5, "none")} Own pit stop</span><span>${line(1.2, "4,3")} ${refAbbr} pit stop (reference)</span>`;
+    box.innerHTML = `<span>${line(2.5, "none")} Own pit stop</span><span>${line(2.5, "4,3")} ${refAbbr} pit stop (reference)</span>`;
     return box;
 }
