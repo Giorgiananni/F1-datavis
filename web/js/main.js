@@ -1,4 +1,4 @@
-// Entry point: selectors, lap control, redraw of all views.
+// Entry point: page menu, selectors, lap control, redraw of the views of the open page.
 
 import { state, setState, onChange, readUrl, MAX_DRIVERS } from "./state.js";
 import { loadRaces, loadRace, loadDrivers, fastestLapOf, validLap  } from "./data.js";
@@ -13,13 +13,25 @@ const yearSelect = $("year-select");
 const driverSelect = $("driver-select");
 const status = $("status");
 
+// Each view belongs to one page; only the open page is drawn (hidden elements have no width).
 const views = [
-  createTrack($("track"), $("track-note")),
-  createResults($("results")),
-  createPositions($("positions")),
-  createWeather($("weather")),
-  createGaps($("gaps")),
+  { page: "overview", update: createTrack($("track"), $("track-note")) },
+  { page: "overview", update: createResults($("results")) },
+  { page: "overview", update: createPositions($("positions")) },
+  { page: "overview", update: createWeather($("weather")) },
+  { page: "compare", update: createGaps($("gaps")) },
 ];
+
+const navButtons = [...document.querySelectorAll("#page-nav [data-goto]")];
+navButtons.forEach((b) => b.addEventListener("click", () => setState({ page: b.dataset.goto })));
+
+function showPage() {
+  document.body.dataset.page = state.page;
+  for (const b of navButtons) {
+    if (b.dataset.goto === state.page) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  }
+}
 
 // Closest selection that exists in the data (defaults: latest year, winner, fastest lap).
 async function validSelection(wanted, races) {
@@ -83,10 +95,12 @@ lapNext.addEventListener("click", () => goToLap(state.lap + 1));
 lapFastest.addEventListener("click", () => goToLap(fastestLap));
 
 async function redraw() {
+  showPage();
+  if (state.year == null) return; // menu used before the data has loaded
   await updateLapControl();
   status.textContent = "loading…";
   try {
-    await Promise.all(views.map((update) => update(state)));
+    await Promise.all(views.filter((v) => v.page === state.page).map((v) => v.update(state)));
     status.textContent = "";
   } catch (e) {
     console.error(e);
@@ -98,7 +112,8 @@ async function start() {
   const races = await loadRaces();
   yearSelect.replaceChildren(...races.map((r) => new Option(`${r.year} · winner: ${r.winner}`, r.year)));
 
-  const first = await validSelection(readUrl(), races);
+  const wanted = readUrl();
+  const first = await validSelection(wanted, races);
   fillDriverSelect(first.race, first.driver);
   yearSelect.value = first.year;
 
@@ -116,7 +131,7 @@ async function start() {
     driverSelect.value = state.driver;
     redraw();
   });
-  setState({ year: first.year, driver: first.driver, lap: first.lap, drivers: first.drivers });
+  setState({ page: wanted.page, year: first.year, driver: first.driver, lap: first.lap, drivers: first.drivers });
 }
 
 let resizeTimer;

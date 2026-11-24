@@ -123,3 +123,38 @@ tbody tr.retired td { color: var(--muted); }
   background: var(--text); color: var(--card); border-color: var(--text); border-left-color: #55555a;
 }
 .split .pin.isref { background: var(--card); color: var(--text); border-color: var(--text); }
+/* ---------- pages + page menu ---------- */
+/* each card / control is tagged data-page; only the open page is shown */
+body[data-page="overview"] [data-page="compare"],
+body[data-page="compare"] [data-page="overview"] { display: none; }
+#status { margin-left: auto; }
+
+/* footer: light grey strip with a raised tab in the middle that holds the buttons;
+   the tab has the strip's colour and border and no bottom edge, so the two read as one shape */
+body { padding-bottom: 64px; }
+footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+  height: 26px;
+  background: #e8e8e5;
+  border-top: 1px solid #d4d4d1;
+}
+#page-nav {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 6px 6px 4px;
+  background: #e8e8e5;
+  border-bottom: none; border-radius: 12px 12px 0 0;
+}
+#page-nav button {
+  font: inherit; font-size: 14px; cursor: pointer; min-width: 136px; padding: 7px 18px;
+  border: none; border-radius: 7px; background: none; color: var(--muted);
+}
+#page-nav button:hover { color: var(--text); background: #dcdcd9; }
+#page-nav button[aria-current="page"] {
+  background: var(--card); color: var(--text); font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+#page-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 500px) {
+  #page-nav { width: calc(100% - 32px); box-sizing: border-box; }
+  #page-nav button { flex: 1; min-width: 0; }
+}
