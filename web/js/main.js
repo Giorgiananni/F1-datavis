@@ -7,6 +7,7 @@ import { createResults } from "./views/results.js";
 import { createPositions } from "./views/positions.js";
 import { createWeather } from "./views/weather.js";
 import { createGaps } from "./views/gaps.js";
+import { createWeatherTyres } from "./views/weatherTyres.js";
 
 const $ = (id) => document.getElementById(id);
 const yearSelect = $("year-select");
@@ -19,6 +20,7 @@ const views = [
   { page: "overview", update: createResults($("results")) },
   { page: "overview", update: createPositions($("positions")) },
   { page: "overview", update: createWeather($("weather")) },
+  { page: "overview", update: createWeatherTyres($("weather-tyres")) },
   { page: "compare", update: createGaps($("gaps")) },
 ];
 

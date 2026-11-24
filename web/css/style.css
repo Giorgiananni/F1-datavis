@@ -17,6 +17,12 @@
   --status-sc: #f5c85a;
   --status-vsc: #fbe7ad;
   --status-red: #e57368;
+  /* weather & tyres chart: line colours (track / air checked as a colour-blind-safe pair) and the rain background */
+  --weather-track: #c2410c;
+  --weather-air: #2a78b8;
+  --weather-humidity: #4b5563;
+  --weather-wind: #6b4fa0;
+  --weather-rain: #d6e6f7;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -170,3 +176,31 @@ footer {
   #page-nav { width: calc(100% - 32px); box-sizing: border-box; }
   #page-nav button { flex: 1; min-width: 0; }
 }
+
+/* ---------- weather & tyres chart (overview, selected year) ---------- */
+/* panels stacked on one lap axis, spaced apart so each keeps its own axes */
+.wt-stack { position: relative; outline: none; isolation: isolate; } /* own stacking context: the sticky header stays on top */
+.wt-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.wt-panel { position: relative; z-index: 1; }
+.wt-panel + .wt-panel { margin-top: 26px; }
+.wt-panel svg { display: block; max-width: 100%; height: auto; overflow: visible; background: transparent; }
+/* panel title, same look as the "Speed (km/h)" legend title of the track map */
+.wt-title { font-size: 10px; font-weight: bold; margin-bottom: 2px; }
+.wt-note { font-weight: normal; color: var(--muted); }
+/* legend keys of the weather chart: one fixed-height row each, so all sections line up */
+.wt-key { display: flex; gap: 10px; font-size: 11px; align-items: center; height: 20px; }
+.wt-key span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* rain: one light column per wet stretch, behind every panel and through the gaps between them */
+.wt-rain { position: absolute; top: 14px; bottom: 30px; background: var(--weather-rain); z-index: 0; pointer-events: none; }
+.wt-rule { position: absolute; top: 0; bottom: 30px; width: 1px; background: var(--text); opacity: 0.55; pointer-events: none; z-index: 2; }
+.wt-tip { position: absolute; top: 20px; pointer-events: none; z-index: 3;
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; white-space: nowrap; }
+.wt-tip table { width: auto; font-size: 12px; margin: 3px 0; }
+.wt-tip td { border: none; padding: 1px 10px 1px 0; }
+.wt-tip td:last-child { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+.wt-tip-tyres { border-top: 1px solid var(--line); padding-top: 3px; line-height: 1.6; }
+.wt-tip-tyres > span { color: var(--muted); }
+.wt-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); vertical-align: -1px; }
+.wt-sw.line { height: 2px; width: 14px; box-shadow: none; vertical-align: 3px; }
