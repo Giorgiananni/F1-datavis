@@ -5,6 +5,18 @@
   --muted: #6b6b70;
   --line: #e2e2e0;
   --accent: #d1291f;
+  /* tyre compound colours: change them here and every chart and legend follows */
+  --tyre-soft: #da291c;
+  --tyre-medium: #ffd12e;
+  --tyre-hard: #f2f2f2;
+  --tyre-intermediate: #1b9e77;
+  --tyre-wet: #0067ad;
+  /* race status colours (bands in the positions chart, status lane in the gaps chart) */
+  --status-start: #c9b8e6;
+  --status-restart: #9f88d1;
+  --status-sc: #f5c85a;
+  --status-vsc: #fbe7ad;
+  --status-red: #e57368;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);

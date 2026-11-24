@@ -1,30 +1,12 @@
 // Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
-import { d3, Plot, NEUTRALISATION, latestOnly } from "../lib.js";
+import { d3, Plot, NEUTRALISATION, STATUS_ORDER, latestOnly, cssColor, tyreColors, statusColors } from "../lib.js";
 import { loadRace, loadDrivers, isRetired, validLap } from "../data.js";
 import { neutralisations } from "./positions.js";
 import { setState, MAX_DRIVERS } from "../state.js";
 
-const COMPOUND = {
-    SOFT: "#da291c",
-    MEDIUM: "#ffd12e",
-    HARD: "#f2f2f2",
-    INTERMEDIATE: "#1b9e77",
-    WET: "#0067ad",
-};
-
-const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
-
 const STATUS_CODE = {SC: "4", VSC: "6", RED: "5"};
 
 const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit stop"};
-
-// Race status lane: our Start/Restart plus Vlad's neutralisation colours and names.
-const STATUS_COLOR = {
-    Start: "#c9b8e6",
-    Restart: "#9f88d1",
-    ...Object.fromEntries(Object.values(NEUTRALISATION).map((n) => [n.name, n.color])),
-};
-const STATUS_ORDER = Object.keys(STATUS_COLOR);
 
 export function createGaps(el) {
     let mode = "cum"; // "cum" | "lap"
@@ -33,6 +15,10 @@ export function createGaps(el) {
     const update = latestOnly(async (state, isCurrent) => {
         const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
         if (!isCurrent()) return;
+        const COMPOUND = tyreColors(); // from the --tyre-* variables in css/style.css
+        const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
+        // race status lane: Start/Restart plus the neutralisations, from the --status-* variables
+        const STATUS_COLOR = statusColors();
         if (state.year !== rangeYear) {
             range = null;
             rangeYear = state.year;
@@ -99,7 +85,7 @@ export function createGaps(el) {
             marks: [
                 Plot.rect(d3.range(from, to + 1), {
                     x1: (lap) => lap, x2: (lap) => lap + 1, fy: () => "status",
-                    fill: "none", stroke: "#e2e2e0", strokeWidth: 0.75,
+                    fill: "none", stroke: cssColor("--line"), strokeWidth: 0.75,
                 }),
                 Plot.rect(laneCells, {
                     x1: "lap", x2: (c) => c.lap + 1, fy: () => "status",

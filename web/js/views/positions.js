@@ -1,6 +1,6 @@
 // Positions by lap (Plot) with SC / VSC / red flag bands. Hover = highlight a driver, click = select driver and lap.
 
-import { d3, Plot, NEUTRALISATION, latestOnly } from "../lib.js";
+import { d3, Plot, NEUTRALISATION, latestOnly, cssColor, statusColors } from "../lib.js";
 import { loadRace, loadDrivers, lapAtTime, isRetired } from "../data.js";
 import { setState } from "../state.js";
 
@@ -18,7 +18,8 @@ export function createPositions(el) {
 
     const leaderLaps = drivers[race.results[0].DriverId].laps;
     const bands = neutralisations(race.trackStatus, leaderLaps);
-    const colors = Object.fromEntries(Object.values(NEUTRALISATION).map((n) => [n.name, n.color]));
+    const colors = statusColors();
+    const ink = cssColor("--text"), muted = cssColor("--muted"), accent = cssColor("--accent");
     const kinds = ["VSC", "Safety car", "Red flag"]; // same legend every year
 
     const plot = Plot.plot({
@@ -31,13 +32,13 @@ export function createPositions(el) {
       marks: [
         Plot.rectX(bands, { x1: "from", x2: "to", fill: "name" }),
         Plot.line(rows, { x: "lap", y: "position", z: "id", stroke: "#b8b8b4", strokeWidth: 1 }),
-        Plot.line(selected, { x: "lap", y: "position", stroke: "#d1291f", strokeWidth: 2.5 }),
-        Plot.dot(ends.filter((r) => retired.has(r.id)), { x: "lap", y: "position", symbol: "times", r: 4, stroke: "#1d1d1f", strokeWidth: 2 }),
+        Plot.line(selected, { x: "lap", y: "position", stroke: accent, strokeWidth: 2.5 }),
+        Plot.dot(ends.filter((r) => retired.has(r.id)), { x: "lap", y: "position", symbol: "times", r: 4, stroke: ink, strokeWidth: 2 }),
         Plot.text(ends, { x: "lap", y: "labelY", text: (r) => (retired.has(r.id) ? `${r.abbr} DNF` : r.abbr),
-          dx: 8, textAnchor: "start", fontSize: 9, fill: (r) => (retired.has(r.id) ? "#1d1d1f" : "#6b6b70"),
+          dx: 8, textAnchor: "start", fontSize: 9, fill: (r) => (retired.has(r.id) ? ink : muted),
           fontWeight: (r) => (retired.has(r.id) ? 600 : 400) }),
-        state.lap ? Plot.ruleX([state.lap], { stroke: "#1d1d1f", strokeDasharray: "3,3" }) : null,
-        Plot.dot(rows, Plot.pointer({ x: "lap", y: "position", r: 4, fill: "#1d1d1f", tip: true,
+        state.lap ? Plot.ruleX([state.lap], { stroke: ink, strokeDasharray: "3,3" }) : null,
+        Plot.dot(rows, Plot.pointer({ x: "lap", y: "position", r: 4, fill: ink, tip: true,
           title: (r) => `${r.abbr} · lap ${r.lap} · P${r.position}` })),
       ],
     });
@@ -56,7 +57,7 @@ function highlightOnHover(plot, rows) {
   const x = plot.scale("x"), y = plot.scale("y");
   const line = d3.line().x((r) => x.apply(r.lap)).y((r) => y.apply(r.position));
   const path = svg.insert("path", 'g[aria-label="dot"]')
-    .attr("fill", "none").attr("stroke", "#1d1d1f").attr("stroke-width", 2).attr("pointer-events", "none");
+    .attr("fill", "none").attr("stroke", cssColor("--text")).attr("stroke-width", 2).attr("pointer-events", "none");
   let shown = null;
   plot.addEventListener("input", () => {
     const id = plot.value?.id ?? null;
