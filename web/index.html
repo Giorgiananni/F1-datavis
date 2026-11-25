@@ -6,12 +6,12 @@
   <title>Imola F1 Explorer</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="overview">
   <header>
     <h1>Imola F1 Explorer</h1>
     <label>Year <select id="year-select"></select></label>
-    <label>Driver <select id="driver-select"></select></label>
-    <div class="lap-control">
+    <label data-page="overview">Driver <select id="driver-select"></select></label>
+    <div class="lap-control" data-page="overview">
       <label for="lap-slider">Lap</label>
       <button id="lap-prev" type="button" aria-label="Previous lap">◀</button>
       <input id="lap-slider" type="range" min="1" max="1" step="1">
@@ -23,27 +23,44 @@
   </header>
 
   <main>
-    <section class="card" id="track-card">
+    <section class="card" id="track-card" data-page="overview">
       <h2>Track &amp; weather <small id="track-note"></small></h2>
       <div id="weather"></div>
       <div id="track"></div>
     </section>
 
-    <section class="card" id="results-card">
+    <section class="card" id="results-card" data-page="overview">
       <h2>Results <small>click: main driver · Ctrl/⌘+click: compare</small><span id="results-order" class="gap-picker"></span></h2>
       <div id="results"></div>
     </section>
 
-    <section class="card wide">
+    <section class="card wide" data-page="overview">
       <h2>Positions by lap <small>click a lap to select it</small></h2>
       <div id="positions"></div>
     </section>
 
-    <section class="card wide">
+    <section class="card wide" data-page="overview">
+      <h2>Weather &amp; tyres <small>hover a lap to read every value · click a lap to select it</small></h2>
+      <div id="weather-tyres"></div>
+    </section>
+
+    <section class="card wide" data-page="compare">
       <h2>Gaps &amp; tyres <small>drag on the chart to zoom · double-click to reset</small></h2>
       <div id="gaps"></div>
     </section>
+
+    <section class="card wide" data-page="compare">
+      <h2>Telemetry strip <small>fastest laps of the reference and one other driver · hover to read both</small></h2>
+      <div id="telemetry-strip"></div>
+    </section>
   </main>
+
+  <footer>
+    <nav id="page-nav" aria-label="Pages">
+      <button type="button" data-goto="overview">Overview</button>
+      <button type="button" data-goto="compare">Comparison</button>
+    </nav>
+  </footer>
 
   <script type="module" src="js/main.js"></script>
 </body>

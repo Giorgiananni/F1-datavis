@@ -5,6 +5,28 @@
   --muted: #6b6b70;
   --line: #e2e2e0;
   --accent: #d1291f;
+  /* tyre compound colours: change them here and every chart and legend follows */
+  --tyre-soft: #da291c;
+  --tyre-medium: #ffd12e;
+  --tyre-hard: #f2f2f2;
+  --tyre-intermediate: #1b9e77;
+  --tyre-wet: #0067ad;
+  /* race status colours (bands in the positions chart, status lane in the gaps chart) */
+  --status-start: #c9b8e6;
+  --status-restart: #9f88d1;
+  --status-sc: #f5c85a;
+  --status-vsc: #fbe7ad;
+  --status-red: #e57368;
+  /* weather & tyres chart: line colours (track / air checked as a colour-blind-safe pair) and the rain background */
+  --weather-track: #c2410c;
+  --weather-air: #2a78b8;
+  --weather-humidity: #4b5563;
+  --weather-wind: #6b4fa0;
+  --weather-rain: #d6e6f7;
+
+  /* telemetry strip: driver A (reference, solid) and B (dashed); blue/orange stays distinct with colour blindness */
+  --cmp-a: #2f6db5;
+  --cmp-b: #e07b39;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -125,3 +147,77 @@ tbody tr.retired td { color: var(--muted); }
   background: var(--text); color: var(--card); border-color: var(--text); border-left-color: #55555a;
 }
 .split .pin.isref { background: var(--card); color: var(--text); border-color: var(--text); }
+/* ---------- pages + page menu ---------- */
+/* each card / control is tagged data-page; only the open page is shown */
+body[data-page="overview"] [data-page="compare"],
+body[data-page="compare"] [data-page="overview"] { display: none; }
+#status { margin-left: auto; }
+
+/* footer: light grey strip with a raised tab in the middle that holds the buttons;
+   the tab has the strip's colour and border and no bottom edge, so the two read as one shape */
+body { padding-bottom: 64px; }
+footer {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+  height: 26px;
+  background: #e8e8e5;
+  border-top: 1px solid #d4d4d1;
+}
+#page-nav {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 6px 6px 4px;
+  background: #e8e8e5;
+  border-bottom: none; border-radius: 12px 12px 0 0;
+}
+#page-nav button {
+  font: inherit; font-size: 14px; cursor: pointer; min-width: 136px; padding: 7px 18px;
+  border: none; border-radius: 7px; background: none; color: var(--muted);
+}
+#page-nav button:hover { color: var(--text); background: #dcdcd9; }
+#page-nav button[aria-current="page"] {
+  background: var(--card); color: var(--text); font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+#page-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 500px) {
+  #page-nav { width: calc(100% - 32px); box-sizing: border-box; }
+  #page-nav button { flex: 1; min-width: 0; }
+}
+
+/* ---------- weather & tyres chart (overview, selected year) ---------- */
+/* panels stacked on one lap axis, spaced apart so each keeps its own axes */
+.wt-stack { position: relative; outline: none; isolation: isolate; } /* own stacking context: the sticky header stays on top */
+.wt-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.wt-panel { position: relative; z-index: 1; }
+.wt-panel + .wt-panel { margin-top: 26px; }
+.wt-panel svg { display: block; max-width: 100%; height: auto; overflow: visible; background: transparent; }
+/* panel title, same look as the "Speed (km/h)" legend title of the track map */
+.wt-title { font-size: 10px; font-weight: bold; margin-bottom: 2px; }
+.wt-note { font-weight: normal; color: var(--muted); }
+/* legend keys of the weather chart: one fixed-height row each, so all sections line up */
+.wt-key { display: flex; gap: 10px; font-size: 11px; align-items: center; height: 20px; }
+.wt-key span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+/* rain: one light column per wet stretch, behind every panel and through the gaps between them */
+.wt-rain { position: absolute; top: 14px; bottom: 30px; background: var(--weather-rain); z-index: 0; pointer-events: none; }
+.wt-rule { position: absolute; top: 0; bottom: 30px; width: 1px; background: var(--text); opacity: 0.55; pointer-events: none; z-index: 2; }
+.wt-tip { position: absolute; top: 20px; pointer-events: none; z-index: 3;
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; white-space: nowrap; }
+.wt-tip table { width: auto; font-size: 12px; margin: 3px 0; }
+.wt-tip td { border: none; padding: 1px 10px 1px 0; }
+.wt-tip td:last-child { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+.wt-tip-tyres { border-top: 1px solid var(--line); padding-top: 3px; line-height: 1.6; }
+.wt-tip-tyres > span { color: var(--muted); }
+.wt-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); vertical-align: -1px; }
+.wt-sw.line { height: 2px; width: 14px; box-shadow: none; vertical-align: 3px; }
+
+/* telemetry strip */
+#telemetry-strip svg { display: block; max-width: 100%; height: auto; }
+.tele-label { align-self: center; margin-right: 4px; font-size: 13px; color: var(--muted); }
+.tele-head { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; font-size: 13px; margin-bottom: 4px; }
+.tele-key { display: inline-flex; align-items: center; gap: 6px; }
+.tele-key i { width: 22px; border-top: 2px solid; }
+.tele-key i.dashed { border-top-style: dashed; }
+.tele-delta { color: var(--muted); }
+.tele-readout { min-height: 18px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.tele-note { color: var(--muted); font-size: 13px; }

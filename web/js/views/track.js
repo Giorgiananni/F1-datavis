@@ -1,6 +1,6 @@
 // Track map (D3): outline, corners, pit lane, start/finish, selected lap coloured by speed.
 
-import { d3, Plot, latestOnly } from "../lib.js";
+import { d3, Plot, latestOnly, cssColor } from "../lib.js";
 import { loadTrack, loadTelemetry } from "../data.js";
 
 // fixed scale: the same colour means the same speed on every lap, driver and year;
@@ -35,6 +35,7 @@ export function createTrack(el, note) {
     }
     if (!isCurrent()) return;
 
+    const ink = cssColor("--text"), muted = cssColor("--muted");
     const width = el.clientWidth || 500;
     const height = Math.round(width * 0.62);
     const pad = 30;
@@ -75,13 +76,13 @@ export function createTrack(el, note) {
       const pit = track.pitLane.x.map((x, i) => [px(x), py(track.pitLane.y[i])]);
       svg.append("path")
         .attr("d", d3.line()(pit))
-        .attr("fill", "none").attr("stroke", "#1d1d1f").attr("stroke-width", 2).attr("stroke-dasharray", "5,3");
+        .attr("fill", "none").attr("stroke", ink).attr("stroke-width", 2).attr("stroke-dasharray", "5,3");
       const [mx, my] = pit[Math.floor(pit.length / 2)];
       svg.append("text").attr("x", mx).attr("y", my - 8).attr("text-anchor", "middle")
-        .attr("font-size", 11).attr("fill", "#1d1d1f").text("Pit lane");
+        .attr("font-size", 11).attr("fill", ink).text("Pit lane");
     }
 
-    const label = svg.append("g").attr("font-size", 11).attr("fill", "#6b6b70").attr("text-anchor", "middle");
+    const label = svg.append("g").attr("font-size", 11).attr("fill", muted).attr("text-anchor", "middle");
     for (const c of track.corners) {
       const a = (c.Angle * Math.PI) / 180;
       label.append("text")
@@ -96,7 +97,7 @@ export function createTrack(el, note) {
       const dir = [Math.cos(a), -Math.sin(a)];
       const across = [-dir[1], dir[0]];
       const [cx, cy] = [px(sf.x), py(sf.y)];
-      const g = svg.append("g").attr("stroke", "#1d1d1f").attr("fill", "#1d1d1f");
+      const g = svg.append("g").attr("stroke", ink).attr("fill", ink);
       g.append("line")
         .attr("x1", cx - across[0] * 11).attr("y1", cy - across[1] * 11)
         .attr("x2", cx + across[0] * 11).attr("y2", cy + across[1] * 11)

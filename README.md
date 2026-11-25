@@ -196,6 +196,9 @@ web/
       positions.js    positions by lap (Plot), SC / VSC / red flag bands, click = select driver and lap
       weather.js      weather of the selected lap, above the track map
       gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap
+      telemetryStrip.js  telemetry strip (Plot, Comparison page): fastest laps of the reference (A) and one chosen driver (B)
+                      against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
+                      corner numbers on the x axis, one hover cursor through all rows
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
