@@ -15,7 +15,7 @@ const status = $("status");
 
 const views = [
   createTrack($("track"), $("track-note")),
-  createResults($("results")),
+  createResults($("results"), $("results-order")),
   createPositions($("positions")),
   createWeather($("weather")),
   createGaps($("gaps")),

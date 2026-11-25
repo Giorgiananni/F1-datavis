@@ -4,8 +4,9 @@ import { latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, fastestLapOf, isRetired, validLap } from "../data.js";
 import { setState, MAX_DRIVERS, withRef } from "../state.js";
 
-export function createResults(el) {
-  return latestOnly(async (state, isCurrent) => {
+export function createResults(el, orderEl) {
+  let order = "pos"; // "pos" | "team"
+  const update = latestOnly(async (state, isCurrent) => {
     const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
     if (!isCurrent()) return;
 
@@ -14,7 +15,10 @@ export function createResults(el) {
       <th class="num">Pos</th><th>Driver</th><th>Team</th><th class="num">Grid</th><th>Status</th><th class="num">Pts</th>
     </tr></thead>`;
     const body = table.createTBody();
-    for (const r of race.results) {
+    const rows = order === "team"
+      ? [...Map.groupBy(race.results, (r) => r.TeamName).values()].flat()
+      : race.results;
+    for (const r of rows) {
       const tr = body.insertRow();
       const dnf = isRetired(r);
       tr.classList.toggle("selected", r.DriverId === state.driver);
@@ -48,5 +52,15 @@ export function createResults(el) {
       });
     }
     el.replaceChildren(table);
+    orderEl.replaceChildren(...[["pos", "Position"], ["team", "Team"]].map(([value, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.classList.toggle("on", value === order);
+      b.setAttribute("aria-pressed", value === order);
+      b.addEventListener("click", () => { order = value; update(state); });
+      return b;
+    }));
   });
+  return update;
 }
