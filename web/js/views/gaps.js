@@ -58,7 +58,7 @@ export function createGaps(el) {
 
         const laneCells = lane.flatMap((b) => d3.range(b.from, b.to).map((lap) => ({...b, lap}))).filter((c) => inView(c.lap));
         
-        const used = new Set(rows.map((r) => r.compound));
+        const used = new Set(rows.filter((r) => r.reason !== "REF_OUT").map((r) => r.compound));
         const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
         const colors = domain.map((c) => COMPOUND[c]);
         const abbr = Object.fromEntries(race.results.map((r) => [r.DriverId,r.Abbreviation]));
@@ -116,9 +116,11 @@ export function createGaps(el) {
             color: {domain: statusNames, range: statusNames.map((n) => STATUS_COLOR[n])},
         });
 
-        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
+        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop`
+            : r.reason === "REF_OUT" ? `${abbr[ids[0]]} retired`
+            : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
 
-        const isBar = (r) => isLap ? r.comparable : r.reason !== "RED";
+        const isBar = (r) => isLap ? r.comparable : r.reason !== "RED" && r.reason !== "REF_OUT";
 
         const refAbbr = abbr[ids[0]];
         const fmtTime = (s) => s == null ? "–" : `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, "0")}`;
@@ -206,12 +208,30 @@ export function createGaps(el) {
 
 function gapRows(drivers, ids) {
   const refLaps = new Map(drivers[ids[0]].laps.map((l) => [l.lapNumber, l]));
+  const refLast = d3.max(drivers[ids[0]].laps, (l) => l.lapEnd == null ? null : l.lapNumber);
   const rows = [];
   for (const id of ids) {
     let prevGap = null;
     let prevReason = null;
     for (const l of drivers[id].laps) {
         const r = refLaps.get(l.lapNumber);
+        if (l.lapNumber > (refLast ?? 0) && l.lapEnd != null) {
+            rows.push({
+                id,
+                lap: l.lapNumber,
+                gap: null,
+                lapDelta: null,
+                compound: l.compound,
+                trackStatus: l.trackStatus,
+                reason: "REF_OUT",
+                comparable: false,
+                lapTime: l.lapTime,
+                refLapTime: null,
+                position: l.position,
+                tyreLife: l.tyreLife,
+            });
+            continue;
+        }
         if (r == null || r.lapEnd == null || l.lapEnd == null) {
             prevGap = null;
             prevReason = null;
