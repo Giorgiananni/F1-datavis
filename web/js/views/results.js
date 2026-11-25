@@ -2,7 +2,7 @@
 
 import { latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, fastestLapOf, isRetired, validLap } from "../data.js";
-import { setState, MAX_DRIVERS } from "../state.js";
+import { setState, MAX_DRIVERS, withRef } from "../state.js";
 
 export function createResults(el) {
   return latestOnly(async (state, isCurrent) => {
@@ -44,7 +44,7 @@ export function createResults(el) {
           setState({ drivers: next });
           return;
         }
-        setState({ driver: r.DriverId, lap: fastestLapOf(drivers[r.DriverId]) ?? state.lap });
+        setState({ driver: r.DriverId, lap: fastestLapOf(drivers[r.DriverId]) ?? state.lap, drivers: withRef(state.drivers, state.driver, r.DriverId) });
       });
     }
     el.replaceChildren(table);

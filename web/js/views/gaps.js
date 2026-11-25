@@ -4,6 +4,8 @@ import { loadRace, loadDrivers, isRetired, validLap } from "../data.js";
 import { neutralisations } from "./positions.js";
 import { setState, MAX_DRIVERS } from "../state.js";
 
+
+
 const COMPOUND = {
     SOFT: "#da291c",
     MEDIUM: "#ffd12e",

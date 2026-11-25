@@ -1,6 +1,6 @@
 // Entry point: selectors, lap control, redraw of all views.
 
-import { state, setState, onChange, readUrl, MAX_DRIVERS } from "./state.js";
+import { state, setState, onChange, readUrl, MAX_DRIVERS, withRef } from "./state.js";
 import { loadRaces, loadRace, loadDrivers, fastestLapOf, validLap  } from "./data.js";
 import { createTrack } from "./views/track.js";
 import { createResults } from "./views/results.js";
@@ -31,7 +31,7 @@ async function validSelection(wanted, races) {
   const ids = race.results.map((r) => r.DriverId);
   const kept = (wanted.drivers ?? []).filter((id) => ids.includes(id));
   const compare = kept.length >= 2 ? kept.slice(0, MAX_DRIVERS) : ids.slice(0, 4);
-  return { year, driver, lap, race, drivers: compare };
+  return { year, driver, lap, race, drivers: withRef(compare, null, driver) };
 }
 
 function fillDriverSelect(race, driver) {
@@ -109,7 +109,7 @@ async function start() {
   });
   driverSelect.addEventListener("change", async () => {
     const next = await validSelection({ year: state.year, driver: driverSelect.value }, races);
-    setState({ driver: next.driver, lap: next.lap });
+    setState({ driver: next.driver, lap: next.lap, drivers: withRef(state.drivers, state.driver, next.driver) });
   });
 
   onChange(() => {
