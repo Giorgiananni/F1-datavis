@@ -233,3 +233,10 @@ g[aria-label="tip"] text { font-size: 12px; }
 .unrolled-body { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .unrolled-body > figure { margin: 0; flex: 1 1 0; min-width: 420px; }
 .unrolled-rail { width: 220px; flex: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+
+.degr-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px 20px; margin: 6px 0 8px; }
+.degr-panel { min-width: 0; }
+.degr-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.degr-title i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); }
+.degr-labels { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.degr-labels b { color: var(--text); }

@@ -10,6 +10,7 @@ import { createGaps } from "./views/gaps.js";
 import { createWeatherTyres } from "./views/weatherTyres.js";
 import { createTelemetryStrip } from "./views/telemetryStrip.js";
 import { createUnrolled } from "./views/unrolled.js";
+import { createDegradation } from "./views/degradation.js";
 
 const $ = (id) => document.getElementById(id);
 const yearSelect = $("year-select");
@@ -25,6 +26,7 @@ const views = [
   { page: "overview", update: createWeatherTyres($("weather-tyres")) },
   { page: "compare", update: createGaps($("gaps")) },
   { page: "compare", update: createUnrolled($("unrolled")) },
+  { page: "compare", update: createDegradation($("degradation")) },
   { page: "compare", update: createTelemetryStrip($("telemetry-strip")) },
 ];
 
