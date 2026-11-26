@@ -30,7 +30,7 @@ export function createGaps(el) {
 
         const [from, to] = range ?? [1, race.totalLaps];
         const inView = (lap) => lap >= from && lap <= to;
-        const inX = (x) => x >= from && x <= to + 1;
+        const inX = (x) => x > from && x <= to + 1;
         const rows = gapRows(drivers, ids).filter((r) => inView(r.lap));
         const leaderLaps = drivers[race.results[0].DriverId].laps;
         const neutral = neutralisations(race.trackStatus, leaderLaps);
@@ -42,7 +42,7 @@ export function createGaps(el) {
 
         const laneCells = lane.flatMap((b) => d3.range(b.from, b.to).map((lap) => ({...b, lap}))).filter((c) => inView(c.lap));
         
-        const used = new Set(rows.map((r) => r.compound));
+        const used = new Set(rows.filter((r) => r.reason !== "REF_OUT").map((r) => r.compound));
         const domain = Object.keys(COMPOUND).filter((c) => used.has(c));
         const colors = domain.map((c) => COMPOUND[c]);
         const abbr = Object.fromEntries(race.results.map((r) => [r.DriverId,r.Abbreviation]));
@@ -70,7 +70,7 @@ export function createGaps(el) {
             marks: [
                 Plot.rect(rows.filter((r) => r.id === ids[0]), {x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75}),
                 Plot.ruleX(refStops, {
-                    fy: () => ids[0], stroke: "#000", strokeWidth: 2.5,
+                    fy: () => ids[0], stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3",
                     insetTop: -5, insetBottom: -5,
                 }),
             ]
@@ -100,9 +100,11 @@ export function createGaps(el) {
             color: {domain: statusNames, range: statusNames.map((n) => STATUS_COLOR[n])},
         });
 
-        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop` : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
+        const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop`
+            : r.reason === "REF_OUT" ? `${abbr[ids[0]]} retired`
+            : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
 
-        const isBar = (r) => isLap ? r.comparable : r.reason !== "RED";
+        const isBar = (r) => isLap ? r.comparable : r.reason !== "RED" && r.reason !== "REF_OUT";
 
         const refAbbr = abbr[ids[0]];
         const fmtTime = (s) => s == null ? "–" : `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, "0")}`;
@@ -139,7 +141,7 @@ export function createGaps(el) {
                 }),
                 Plot.ruleY([0]),
                 Plot.ruleX(ownStops, {x: "lap", fy: "id", stroke: "#000", strokeWidth: 2.5}),
-                Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 1.2, strokeDasharray: "4,3"}),
+                Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3"}),
                 Plot.tip(others, Plot.pointerX({
                     x: (r) => r.lap + 0.5,
                     y: (r) => isBar(r) ? (isLap ? r.lapDelta : r.gap) : 0,
@@ -183,19 +185,37 @@ export function createGaps(el) {
             legendRow("Race status", statusLegend),
             legendRow("Pit stop", pitKey(abbr[ids[0]])),
         );
-        el.replaceChildren(picker, toggle, legends, strip, laneP, plot);
+        el.replaceChildren(picker, toggle, legends, laneP, strip, plot);
     });
     return update;
 }
 
 function gapRows(drivers, ids) {
   const refLaps = new Map(drivers[ids[0]].laps.map((l) => [l.lapNumber, l]));
+  const refLast = d3.max(drivers[ids[0]].laps, (l) => l.lapEnd == null ? null : l.lapNumber);
   const rows = [];
   for (const id of ids) {
     let prevGap = null;
     let prevReason = null;
     for (const l of drivers[id].laps) {
         const r = refLaps.get(l.lapNumber);
+        if (l.lapNumber > (refLast ?? 0) && l.lapEnd != null) {
+            rows.push({
+                id,
+                lap: l.lapNumber,
+                gap: null,
+                lapDelta: null,
+                compound: l.compound,
+                trackStatus: l.trackStatus,
+                reason: "REF_OUT",
+                comparable: false,
+                lapTime: l.lapTime,
+                refLapTime: null,
+                position: l.position,
+                tyreLife: l.tyreLife,
+            });
+            continue;
+        }
         if (r == null || r.lapEnd == null || l.lapEnd == null) {
             prevGap = null;
             prevReason = null;
@@ -335,6 +355,6 @@ function pitKey(refAbbr) {
     box.className = "pit-key";
     const line = (width, dash) =>
         `<svg width="12" height="14"><line x1="6" x2="6" y1="0" y2="14" stroke="#000" stroke-width="${width}" stroke-dasharray="${dash}"/></svg>`;
-    box.innerHTML = `<span>${line(2.5, "none")} Own pit stop</span><span>${line(1.2, "4,3")} ${refAbbr} pit stop (reference)</span>`;
+    box.innerHTML = `<span>${line(2.5, "none")} Own pit stop</span><span>${line(2.5, "4,3")} ${refAbbr} pit stop (reference)</span>`;
     return box;
 }

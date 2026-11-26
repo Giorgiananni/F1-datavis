@@ -2,9 +2,17 @@
 // mirrored in the URL (?page=compare&year=2024&driver=hamilton&lap=12&drivers=hamilton,norris).
 
 const listeners = [];
-export const MAX_DRIVERS = 6;
+export const MAX_DRIVERS = 4;
 export const PAGES = ["overview", "compare"];
 export const state = { page: "overview", year: null, driver: null, lap: null, drivers: [] };
+
+// New reference for the comparison group: drivers always contains the reference, at most MAX_DRIVERS.
+export function withRef(drivers, oldRef, newRef) {
+  if (drivers.includes(newRef)) return drivers;
+  if (drivers.length < MAX_DRIVERS)  return [...drivers, newRef];
+  if (drivers.includes(oldRef)) return drivers.map((id) => id === oldRef ? newRef : id);
+  return [...drivers.slice(0,-1), newRef];
+}
 
 export function onChange(fn) {
   listeners.push(fn);
