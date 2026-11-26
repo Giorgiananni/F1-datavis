@@ -11,6 +11,7 @@ import { createWeatherTyres } from "./views/weatherTyres.js";
 import { createTelemetryStrip } from "./views/telemetryStrip.js";
 import { createUnrolled } from "./views/unrolled.js";
 import { createDegradation } from "./views/degradation.js";
+import { createPitStops } from "./views/pitStops.js";
 
 const $ = (id) => document.getElementById(id);
 const yearSelect = $("year-select");
@@ -24,6 +25,7 @@ const views = [
   { page: "overview", update: createPositions($("positions")) },
   { page: "overview", update: createWeather($("weather")) },
   { page: "overview", update: createWeatherTyres($("weather-tyres")) },
+  { page: "overview", update: createPitStops($("pit-stops")) },
   { page: "compare", update: createGaps($("gaps")) },
   { page: "compare", update: createUnrolled($("unrolled")) },
   { page: "compare", update: createDegradation($("degradation")) },
