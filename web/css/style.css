@@ -27,6 +27,10 @@
   /* telemetry strip: driver A (reference, solid) and B (dashed); blue/orange stays distinct with colour blindness */
   --cmp-a: #2f6db5;
   --cmp-b: #e07b39;
+  /* track sectors: one blue hue, equal CIELAB lightness steps (61, 43, 25), all >= 3:1 on white */
+  --sector-1: #3a9ad9;
+  --sector-2: #0b6aa8;
+  --sector-3: #033d6b;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);

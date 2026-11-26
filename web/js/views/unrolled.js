@@ -65,7 +65,7 @@ export function createUnrolled(el) {
       head.append(`Lap ${state.pick} · `, back);
     } else {
       const n = Object.entries(count).map(([who, c]) => `${who} ${c}`).join(", ");
-      head.append(`Average of the comparable laps between lap ${from} and ${to} · laps used: ${n} · click a lap in Gaps & tyres to see it alone`);
+      head.append(`Average of comparable laps ${from}–${to}`);
     }
     const why = single ? `no telemetry on lap ${state.pick}` : "no comparable laps with telemetry";
     if (!cells.length) return el.replaceChildren(head, note(`${missing.join(", ")}: ${why}.`));
@@ -84,13 +84,23 @@ export function createUnrolled(el) {
       if (last && c.d - last.d < 100) last.label += "/" + c.label;
       else ticks.push({ ...c });
     }
-    const avg = single ? "" : " (average)";
-
+    // sector ends in metres: where the reference's telemetry reaches its sector-1 and sector-1+2 times
+    // (median over its laps, so a pit or safety-car lap doesn't move the line)
+    const ends = (drivers[refId]?.laps ?? []).flatMap((l) => {
+      const a = toRows(tels[0]?.[l.lapNumber], l.lapTime);
+      if (!a || l.sector1 == null || l.sector2 == null) return [];
+      const distAt = d3.scaleLinear().domain(a.time).range(a.dist);
+      const k = L / a.dist.at(-1);
+      return [[distAt(l.sector1) * k, distAt(l.sector1 + l.sector2) * k]];
+    });
+    const sectors = ends.length ? [0, d3.median(ends, (e) => e[0]), d3.median(ends, (e) => e[1]), L] : null;
+    const SECTOR = [1, 2, 3].map((s) => cssColor(`--sector-${s}`));
+    const sectorOf = (d) => !sectors ? null : d < sectors[1] ? 1 : d < sectors[2] ? 2 : 3;
     const RAIL = 236; // rail width + gap
     const plot = Plot.plot({
       width: Math.max(420, (el.clientWidth || 900) - RAIL),
-      height: 50 + 34 * rows.length,
-      marginLeft: 48, marginRight: 90, marginBottom: 30,
+      height: 64 + 34 * rows.length,
+      marginLeft: 48, marginRight: 90, marginBottom: 30, marginTop: 34,
       style: { fontSize: "12px", color: "var(--text)" },
       x: { domain: [0, L], ticks: ticks.map((c) => c.d),
            tickFormat: (d) => ticks.find((c) => c.d === d)?.label, label: "Corner", labelAnchor: "left"},
@@ -98,10 +108,11 @@ export function createUnrolled(el) {
       color: { type: "threshold", domain: thresholds, range: [...d3.schemePiYG[7]].reverse(),
                legend: true, width: 300, ticks: thresholds,
                tickFormat: (d) => `${d > 0 ? "+" : "−"}${Math.round(Math.abs(d) * 1000)}`,
-               label: `Time gained (−) or lost (+) on ${abbr[refId]} in each 50 m, in ms${avg}` },
+               label: `Gained (−) or lost (+) on ${abbr[refId]} every 50 m in ms` },
       marks: [
         Plot.barX(cells, { x1: "from", x2: "to", y: "who", fill: "delta", inset: 0.5, tip: true,
-          title: (c) => `${c.who} · ${Math.round(c.from)}–${Math.round(c.to)} m${avg}\n` +
+          title: (c) => `${c.who} · ${Math.round(c.from)}–${Math.round(c.to)} m` +
+                        (sectors ? ` · S${sectorOf(c.from)}` : "") + "\n" +
                         `${c.delta >= 0 ? "+" : "−"}${Math.round(Math.abs(c.delta) * 1000)} ms in this 50 m\n` +
                         `${sec(c.total)} on ${abbr[refId]} so far` }),
         Plot.ruleX(corners, { x: "d", stroke: cssColor("--muted"), strokeOpacity: 0.35 }),
@@ -110,7 +121,8 @@ export function createUnrolled(el) {
       ],
     });
 
-    const map = miniMap(track, L);
+    const refColor = race.results.find((r) => r.DriverId === refId)?.TeamColor ?? cssColor("--text");
+    const map = miniMap(track, L, sectors, SECTOR, refColor);
     const rail = Object.assign(document.createElement("div"), { className: "unrolled-rail" });
     rail.append(map.node);
 
@@ -118,6 +130,17 @@ export function createUnrolled(el) {
     const chart = plot.tagName.toLowerCase() === "svg" ? plot : [...plot.querySelectorAll(":scope > svg")].at(-1);
     const sx = plot.scale("x");
     const [top, bottom] = plot.scale("y").range;
+    if (sectors) {
+      const band = d3.select(chart).insert("g", "[aria-label=tip]");
+      for (let s = 0; s < 3; s++) {
+        const x1 = sx.apply(sectors[s]), x2 = sx.apply(sectors[s + 1]);
+        band.append("rect").attr("x", x1).attr("width", x2 - x1).attr("y", top - 12).attr("height", 5).attr("fill", SECTOR[s]);
+        band.append("text").attr("x", (x1 + x2) / 2).attr("y", top - 17).attr("text-anchor", "middle")
+          .attr("font-size", 11).attr("font-weight", 600).attr("fill", cssColor("--text")).text(`Sector ${s + 1}`);
+        if (s > 0) band.append("line").attr("x1", x1).attr("x2", x1).attr("y1", top - 12).attr("y2", bottom)
+          .attr("stroke", cssColor("--text")).attr("stroke-width", 1.5).attr("stroke-opacity", 0.6);
+      }
+    }
     const cursor = d3.select(chart).insert("line", "[aria-label=tip]")
       .attr("y1", top).attr("y2", bottom)
       .attr("stroke", cssColor("--text")).attr("stroke-width", 1).attr("pointer-events", "none").style("display", "none");
@@ -160,7 +183,7 @@ function toRows(lap, lapTime) {
 
 // small track map with a dot at a distance along the lap; the outline starts on the line,
 // so a share of the lap distance is the same share of the outline length (as in track.js)
-function miniMap(track, L) {
+function miniMap(track, L, sectors, colors, carColor) {
   const w = 220, h = 150, pad = 12;
   const xs = track.outline.x, ys = track.outline.y;
   const [x0, x1] = d3.extent(xs), [y0, y1] = d3.extent(ys);
@@ -180,20 +203,69 @@ function miniMap(track, L) {
   const svg = d3.create("svg").attr("viewBox", [0, 0, w, h]).attr("width", w).attr("height", h);
   svg.append("path").attr("d", d3.line()(xs.map((x, i) => [px(x), py(ys[i])])) + "Z")
     .attr("fill", "none").attr("stroke", cssColor("--line")).attr("stroke-width", 5).attr("stroke-linejoin", "round");
+  if (sectors) {
+    for (let s = 0; s < 3; s++) {
+      const [a, b] = [sectors[s] / L, sectors[s + 1] / L];
+      const inside = share.flatMap((v, i) => v > a && v < b ? [[px(xs[i]), py(ys[i])]] : []);
+      svg.append("path").attr("d", d3.line()([at(sectors[s]), ...inside, at(sectors[s + 1])]))
+        .attr("fill", "none").attr("stroke", colors[s]).attr("stroke-width", 5)
+        .attr("stroke-linejoin", "round").attr("stroke-linecap", "butt");
+    }
+  }
   const labels = svg.append("g").attr("font-size", 9).attr("fill", cssColor("--muted")).attr("text-anchor", "middle");
-  for (const c of track.corners) {
+  const cornerPos = track.corners.map((c) => {
     const a = (c.Angle * Math.PI) / 180;
-    labels.append("text").attr("x", px(c.X + Math.cos(a) * 700)).attr("y", py(c.Y + Math.sin(a) * 700))
+    return [px(c.X + Math.cos(a) * 700), py(c.Y + Math.sin(a) * 700)];
+  });
+  track.corners.forEach((c, i) => {
+    labels.append("text").attr("x", cornerPos[i][0]).attr("y", cornerPos[i][1])
       .attr("dy", "0.35em").text(c.Number + c.Letter);
+  });
+  if (sectors) {
+    const busy = [...xs.map((x, i) => [px(x), py(ys[i])]), ...cornerPos];
+    const room = ([x, y]) => d3.min(busy, ([u, v]) => Math.hypot(x - u, y - v));
+    for (let s = 0; s < 3; s++) {
+      let best = null;
+      const lo = sectors[s] + 0.3 * (sectors[s + 1] - sectors[s]);
+      const hi = sectors[s] + 0.7 * (sectors[s + 1] - sectors[s]);
+      for (let d = Math.ceil(lo / 50) * 50; d <= hi; d += 50) {
+        const [x, y] = at(d), [x1, y1] = at(d - 40), [x2, y2] = at(d + 40);
+        const n = Math.hypot(x2 - x1, y2 - y1) || 1;
+        for (const side of [1, -1]) {
+          const p = [x - side * ((y2 - y1) / n) * 14, y + side * ((x2 - x1) / n) * 14];
+          if (p[0] < 10 || p[0] > w - 10 || p[1] < 8 || p[1] > h - 8) continue;
+          if (!best || room(p) > room(best) + 2) best = p;
+        }
+      }
+      if (best) svg.append("text").attr("x", best[0]).attr("y", best[1])
+        .attr("text-anchor", "middle").attr("dy", "0.35em")
+        .attr("font-size", 12).attr("font-weight", 700).attr("fill", colors[s])
+        .text(`S${s + 1}`);
+    }
   }
   const [sx0, sy0] = at(0);
   svg.append("rect").attr("x", sx0 - 2).attr("y", sy0 - 6).attr("width", 4).attr("height", 12).attr("fill", cssColor("--text")); // start/finish
-  const dot = svg.append("circle").attr("r", 6).attr("fill", cssColor("--text"))
-    .attr("stroke", cssColor("--card")).attr("stroke-width", 2).style("display", "none");
+  const marker = svg.append("g").style("display", "none");
+  marker.append("circle").attr("r", 13).attr("fill", cssColor("--card"))
+    .attr("stroke", cssColor("--text")).attr("stroke-width", 1);
+  const car = marker.append("g")
+    .attr("stroke", cssColor("--text")).attr("stroke-width", 0.6).attr("stroke-linejoin", "round");
+  const wheel = cssColor("--text");
+  for (const [x, y] of [[3.5, -4.2], [3.5, 2.4], [-6, -4.6], [-6, 2.6]]) {
+    car.append("rect").attr("x", x).attr("y", y).attr("width", 3).attr("height", 1.9).attr("rx", 0.5).attr("fill", wheel);
+  }
+  car.append("path").attr("fill", carColor).attr("d", "M9,0 L3.5,-1.3 L-2.5,-2.4 L-7,-2.4 L-7,2.4 L-2.5,2.4 L3.5,1.3 Z");
+  car.append("rect").attr("x", 7).attr("y", -4).attr("width", 1.8).attr("height", 8).attr("fill", carColor);
+  car.append("rect").attr("x", -9.5).attr("y", -3.4).attr("width", 2).attr("height", 6.8).attr("fill", carColor);
   return {
     node: svg.node(),
-    show: (d) => { const [x, y] = at(d); dot.attr("cx", x).attr("cy", y).style("display", null); },
-    hide: () => dot.style("display", "none"),
+    show: (d) => {
+      const [x, y] = at(d), [x1, y1] = at(d - 20), [x2, y2] = at(d + 20);
+      const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+      marker.attr("transform", `translate(${x},${y})`).style("display", null);
+      car.attr("transform", `rotate(${angle}) scale(1.2)`);
+    },
+    hide: () => marker.style("display", "none"),
   };
 }
 
