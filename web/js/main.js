@@ -9,6 +9,8 @@ import { createWeather } from "./views/weather.js";
 import { createGaps } from "./views/gaps.js";
 import { createWeatherTyres } from "./views/weatherTyres.js";
 import { createTelemetryStrip } from "./views/telemetryStrip.js";
+import { createUnrolled } from "./views/unrolled.js";
+import { createDegradation } from "./views/degradation.js";
 import { createPitStops } from "./views/pitStops.js";
 
 const $ = (id) => document.getElementById(id);
@@ -25,6 +27,8 @@ const views = [
   { page: "overview", update: createWeatherTyres($("weather-tyres")) },
   { page: "overview", update: createPitStops($("pit-stops")) },
   { page: "compare", update: createGaps($("gaps")) },
+  { page: "compare", update: createUnrolled($("unrolled")) },
+  { page: "compare", update: createDegradation($("degradation")) },
   { page: "compare", update: createTelemetryStrip($("telemetry-strip")) },
 ];
 
@@ -49,7 +53,11 @@ async function validSelection(wanted, races) {
   const ids = race.results.map((r) => r.DriverId);
   const kept = (wanted.drivers ?? []).filter((id) => ids.includes(id));
   const compare = kept.length >= 2 ? kept.slice(0, MAX_DRIVERS) : ids.slice(0, 4);
-  return { year, driver, lap, race, drivers: withRef(compare, null, driver) };
+  const n = race.totalLaps;
+  const r = wanted.range;
+  const range = r?.length === 2 && r[0] >= 1 && r[1] <= n && r[0] < r[1] ? r : null;
+  const pick = wanted.pick >= 1 && wanted.pick <= n ? wanted.pick : null;
+  return { year, driver, lap, race, drivers: withRef(compare, null, driver), range, pick };
 }
 
 function fillDriverSelect(race, driver) {
@@ -126,7 +134,7 @@ async function start() {
   yearSelect.addEventListener("change", async () => {
     const next = await validSelection({ year: Number(yearSelect.value), driver: state.driver }, races);
     fillDriverSelect(next.race, next.driver);
-    setState({ year: next.year, driver: next.driver, lap: next.lap, drivers: next.drivers });
+    setState({ year: next.year, driver: next.driver, lap: next.lap, drivers: next.drivers, range: next.range, pick: next.pick });
   });
   driverSelect.addEventListener("change", async () => {
     const next = await validSelection({ year: state.year, driver: driverSelect.value }, races);
@@ -137,7 +145,7 @@ async function start() {
     driverSelect.value = state.driver;
     redraw();
   });
-  setState({ page: wanted.page, year: first.year, driver: first.driver, lap: first.lap, drivers: first.drivers });
+  setState({ page: wanted.page, year: first.year, driver: first.driver, lap: first.lap, drivers: first.drivers, range: first.range, pick: first.pick });
 }
 
 let resizeTimer;

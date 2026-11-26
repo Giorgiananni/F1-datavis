@@ -10,8 +10,7 @@ const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit stop"};
 
 export function createGaps(el) {
     let mode = "cum"; // "cum" | "lap"
-    let range = null;
-    let rangeYear = null;
+    let clickTimer = null, pickBefore = null;
     const update = latestOnly(async (state, isCurrent) => {
         const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
         if (!isCurrent()) return;
@@ -19,15 +18,12 @@ export function createGaps(el) {
         const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
         // race status lane: Start/Restart plus the neutralisations, from the --status-* variables
         const STATUS_COLOR = statusColors();
-        if (state.year !== rangeYear) {
-            range = null;
-            rangeYear = state.year;
-        }
         const refId = state.driver;
         const chosen = race.results.map((r) => r.DriverId)
             .filter((id) => id === refId || state.drivers.includes(id));
         const ids = [refId, ...chosen.filter((id) => id !== refId)];
 
+        const range = state.range;
         const [from, to] = range ?? [1, race.totalLaps];
         const inView = (lap) => lap >= from && lap <= to;
         const inX = (x) => x > from && x <= to + 1;
@@ -109,7 +105,7 @@ export function createGaps(el) {
         const refAbbr = abbr[ids[0]];
         const fmtTime = (s) => s == null ? "–" : `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, "0")}`;
         const signed = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(3)} s`;
-        const tipText = (r) => [
+        const tipText = (r) => r.retired ? `${abbr[r.id]} · lap ${r.lap}\nRetired` : [
             `${abbr[r.id]} · lap ${r.lap}` + (r.position == null ? "" : ` · P${r.position}`),
             !isBar(r)
                 ? `Not compared: ${reasonText(r)}`
@@ -120,12 +116,16 @@ export function createGaps(el) {
             `Tyre  ${r.compound}` + (r.tyreLife == null ? "" : ` · ${r.tyreLife} laps old`),
         ].join("\n");
 
+        const retired = ids.slice(1).flatMap((id) => {
+            const last = d3.max(drivers[id].laps, (l) => l.lapNumber) ?? 0;
+            return d3.range(last + 1, race.totalLaps + 1).filter(inView).map((lap) => ({ id, lap, retired: true }));
+        });
         const H = (ids.length - 1) * 80 + 40;
         const plot = Plot.plot({
             width: W,
             height: H,
             ...MARGIN,
-            x: { ...X, label: "Lap", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
+            x: { ...X, label: "Lap", labelAnchor: "left", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
             y: { label: isLap ? "Lap time vs ref (s) · + slower, - faster" : "Gap to ref (s) · + behind, - ahead", grid: true, ticks: 4},
             fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
             color: COLOR,
@@ -142,9 +142,9 @@ export function createGaps(el) {
                 Plot.ruleY([0]),
                 Plot.ruleX(ownStops, {x: "lap", fy: "id", stroke: "#000", strokeWidth: 2.5}),
                 Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3"}),
-                Plot.tip(others, Plot.pointerX({
+                Plot.tip([...others, ...retired], Plot.pointerX({
                     x: (r) => r.lap + 0.5,
-                    y: (r) => isBar(r) ? (isLap ? r.lapDelta : r.gap) : 0,
+                    y: (r) => r.retired || !isBar(r) ? 0 : (isLap ? r.lapDelta : r.gap),
                     fy: "id",
                     title: tipText,
                     maxRadius: Infinity,
@@ -155,17 +155,46 @@ export function createGaps(el) {
         const sx = plot.scale("x");
         const brush = d3.brushX()
             .extent([[MARGIN.marginLeft, 0], [W - MARGIN.marginRight, H - 30]])
-            .on("end", ({selection}) => {
-                if (!selection) return;
+            .on("end", ({selection, sourceEvent}) => {
+                if (!selection) {
+                    if (!sourceEvent) return;
+                    if (sourceEvent.detail >= 2) {
+                        clearTimeout(clickTimer);
+                        clickTimer = null;
+                        drawOutline(pickBefore);
+                        setState({ range: null, pick: pickBefore });
+                        return;
+                    }
+                    pickBefore = state.pick;
+                    const lap = Math.floor(sx.invert(d3.pointer(sourceEvent, plot)[0]));
+                    const next = state.pick === lap ? null : lap;
+                    drawOutline(next);
+                    clearTimeout(clickTimer);
+                    clickTimer = setTimeout(() => {
+                        clickTimer = null;
+                        if (inView(lap)) setState({ pick: next });
+                    }, 250);
+                    return;
+                }
                 const a = Math.round(sx.invert(selection[0]));
                 const b = Math.round(sx.invert(selection[1])) - 1;
                 if (b - a < 1) { brushG.call(brush.move, null); return; }
-                range = [Math.max(1, a), Math.min(race.totalLaps, b)];
-                update(state);
+                const next = [Math.max(1, a), Math.min(race.totalLaps, b)];
+                const keep = state.pick >= next[0] && state.pick <= next[1];
+                setState({ range: next, pick: keep ? state.pick : null });
             });
         const brushG = d3.select(plot).append("g").attr("class", "brush").call(brush);
-        const reset = () => { range = null; update(state); };
-        d3.select(plot).on("dblclick", () => { if (range) reset(); });
+        const drawOutline = (lap) => {
+            d3.select(plot).selectAll(".pick-outline").remove();
+            if (lap == null || !inView(lap)) return;
+            d3.select(plot).insert("rect", "[aria-label=tip]").attr("class", "pick-outline")
+                .attr("x", sx.apply(lap)).attr("width", sx.apply(lap + 1) - sx.apply(lap))
+                .attr("y", 0).attr("height", H - 30)
+                .attr("fill", "none").attr("stroke", cssColor("--text")).attr("stroke-width", 1.5)
+                .attr("pointer-events", "none");
+        };
+        drawOutline(state.pick);
+        const reset = () => setState({ range: null });
         const pickRef = (id, extra = {}) => {
             setState({ driver: id, lap: validLap(drivers[id], state.lap), ...extra });
         };
@@ -190,7 +219,7 @@ export function createGaps(el) {
     return update;
 }
 
-function gapRows(drivers, ids) {
+export function gapRows(drivers, ids) {
   const refLaps = new Map(drivers[ids[0]].laps.map((l) => [l.lapNumber, l]));
   const refLast = d3.max(drivers[ids[0]].laps, (l) => l.lapEnd == null ? null : l.lapNumber);
   const rows = [];
