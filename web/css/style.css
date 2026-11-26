@@ -27,6 +27,9 @@
   /* telemetry strip: driver A (reference, solid) and B (dashed); blue/orange stays distinct with colour blindness */
   --cmp-a: #2f6db5;
   --cmp-b: #e07b39;
+
+  /* pit stops chart: colour of the highlighted drivers (selected = filled dot, teammate = ring); change it here */
+  --pit-highlight: #2f6db5;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -219,3 +222,53 @@ footer {
 .tele-delta { color: var(--muted); }
 .tele-readout { min-height: 18px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
 .tele-note { color: var(--muted); font-size: 13px; }
+
+/* ---------- pit stops chart (overview, selected year) ---------- */
+/* colours: field = --muted, highlighted drivers = --pit-highlight, columns = the --status-* race status colours */
+.pit-controls { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin-bottom: 6px; }
+.pit-controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
+.pit-controls input { margin: 0; accent-color: var(--pit-highlight); }
+.pit-controls input:focus-visible { outline: 2px solid var(--pit-highlight); outline-offset: 2px; }
+.pit-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.pit-key span { display: inline-flex; align-items: center; gap: 5px; }
+.pit-key svg { overflow: visible; }
+.pit-head { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+.pit-who { color: var(--pit-highlight); }
+.pit-box { position: relative; }
+.pit-chart { display: block; max-width: 100%; height: auto; overflow: visible; font-size: 11px; }
+.pit-chart text { font-variant-numeric: tabular-nums; }
+.pit-band-sc { fill: var(--status-sc); fill-opacity: 0.4; }
+.pit-band-rf { fill: var(--status-red); fill-opacity: 0.35; }
+.pit-band-vsc { fill: url(#pit-vsc-hatch); }
+.pit-hatch-bg { fill: var(--status-vsc); fill-opacity: 0.6; }
+.pit-hatch-line { stroke: var(--status-sc); stroke-width: 2.5; stroke-opacity: 0.7; }
+.pit-band-label { fill: var(--text); opacity: 0.7; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; }
+.pit-grid { stroke: var(--line); }
+.pit-rowsep { stroke: var(--muted); stroke-dasharray: 2 3; stroke-opacity: 0.7; }
+.pit-axis { stroke: var(--muted); }
+.pit-axis-label { fill: var(--muted); }
+.pit-median { stroke: var(--text); stroke-dasharray: 4 3; stroke-opacity: 0.6; }
+.pit-median-label { fill: var(--text); font-size: 10px; }
+.pit-f { fill: var(--muted); fill-opacity: 0.45; transition: fill-opacity 0.15s; }
+.pit-tm { fill: var(--card); stroke: var(--pit-highlight); stroke-width: 2; }
+.pit-sel { fill: var(--pit-highlight); stroke: var(--card); stroke-width: 1.5; }
+.pit-out.f { fill: var(--muted); }
+.pit-out.tm { fill: var(--card); stroke: var(--pit-highlight); stroke-width: 1.5; }
+.pit-out.sel { fill: var(--pit-highlight); }
+.pit-rf-arrow { fill: var(--card); stroke: var(--status-red); stroke-width: 1.5; }
+.pit-rf-arrow.tm { stroke: var(--pit-highlight); stroke-width: 2; }
+.pit-rf-arrow.sel { fill: var(--pit-highlight); stroke: var(--pit-highlight); }
+.pit-rf-label { fill: var(--text); font-weight: 600; }
+.pit-sel-label { fill: var(--text); font-weight: 600; }
+.pit-tm-label { fill: var(--pit-highlight); }
+/* card-coloured outline behind labels so grid and median lines never run through the text */
+.pit-halo { stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
+.pit-hit { fill: transparent; cursor: pointer; outline: none; }
+.pit-hit:focus-visible { stroke: var(--pit-highlight); stroke-width: 2; }
+/* hover: the rest of the field fades, the hovered driver's other stops turn dark */
+.pit-chart.previewing .pit-f { fill-opacity: 0.18; }
+.pit-chart .pit-f.pv { fill: var(--text); fill-opacity: 1; }
+.pit-tip { position: absolute; pointer-events: none; z-index: 3; max-width: 280px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) { .pit-f { transition: none; } }
