@@ -10,7 +10,7 @@ const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit stop"};
 
 export function createGaps(el) {
     let mode = "cum"; // "cum" | "lap"
-    let clickTimer = null;
+    let clickTimer = null, pickBefore = null;
     const update = latestOnly(async (state, isCurrent) => {
         const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
         if (!isCurrent()) return;
@@ -125,7 +125,7 @@ export function createGaps(el) {
             width: W,
             height: H,
             ...MARGIN,
-            x: { ...X, label: "Lap", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
+            x: { ...X, label: "Lap", labelAnchor: "left", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
             y: { label: isLap ? "Lap time vs ref (s) · + slower, - faster" : "Gap to ref (s) · + behind, - ahead", grid: true, ticks: 4},
             fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
             color: COLOR,
@@ -158,17 +158,18 @@ export function createGaps(el) {
             .on("end", ({selection, sourceEvent}) => {
                 if (!selection) {
                     if (!sourceEvent) return;
-                    if (clickTimer) {
+                    if (sourceEvent.detail >= 2) {
                         clearTimeout(clickTimer);
                         clickTimer = null;
-                        drawOutline(state.pick);
-                        if (range) reset();
+                        drawOutline(pickBefore);
+                        setState({ range: null, pick: pickBefore });
                         return;
                     }
-                    // a single click picks that lap for Unrolled lap; clicking it again goes back to the average
+                    pickBefore = state.pick;
                     const lap = Math.floor(sx.invert(d3.pointer(sourceEvent, plot)[0]));
                     const next = state.pick === lap ? null : lap;
                     drawOutline(next);
+                    clearTimeout(clickTimer);
                     clickTimer = setTimeout(() => {
                         clickTimer = null;
                         if (inView(lap)) setState({ pick: next });

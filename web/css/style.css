@@ -225,3 +225,7 @@ footer {
 /* Plot tooltips: same look as the cards (card fill, light border, soft shadow) */
 g[aria-label="tip"] path { fill: var(--card); stroke: var(--line); filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.15)); }
 g[aria-label="tip"] text { font-size: 12px; }
+
+.unrolled-body { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.unrolled-body > figure { margin: 0; flex: 1 1 0; min-width: 420px; }
+.unrolled-rail { width: 220px; flex: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
