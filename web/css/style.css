@@ -25,15 +25,15 @@
   --weather-rain: #d6e6f7;
 
   /* telemetry strip: driver A (reference, solid) and B (dashed); blue/orange stays distinct with colour blindness */
-  --cmp-a: #2f6db5;
-  --cmp-b: #e07b39;
+  --cmp-a: #0072B2;
+  --cmp-b: #E69F00;
   /* track sectors: one blue hue, equal CIELAB lightness steps (61, 43, 25), all >= 3:1 on white */
   --sector-1: #3a9ad9;
   --sector-2: #0b6aa8;
   --sector-3: #033d6b;
 
   /* pit stops chart: colour of the highlighted drivers (selected = filled dot, teammate = ring); change it here */
-  --pit-highlight: #2f6db5;
+  --pit-highlight: #0072B2;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -245,13 +245,10 @@ g[aria-label="tip"] text { font-size: 12px; }
 .degr-labels b { color: var(--text); }
 /* ---------- pit stops chart (overview, selected year) ---------- */
 /* colours: field = --muted, highlighted drivers = --pit-highlight, columns = the --status-* race status colours */
-.pit-controls { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin-bottom: 6px; }
-.pit-controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text); }
-.pit-controls input { margin: 0; accent-color: var(--pit-highlight); }
-.pit-controls input:focus-visible { outline: 2px solid var(--pit-highlight); outline-offset: 2px; }
-.pit-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
-.pit-key span { display: inline-flex; align-items: center; gap: 5px; }
-.pit-key svg { overflow: visible; }
+/* toggles use the shared .gap-picker buttons; legend is .pits-legend (.pit-key belongs to the gaps view) */
+.pits-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.pits-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.pits-legend svg { overflow: visible; }
 .pit-head { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
 .pit-who { color: var(--pit-highlight); }
 .pit-box { position: relative; }
