@@ -18,10 +18,11 @@
   --status-vsc: #fbe7ad;
   --status-red: #e57368;
   /* weather & tyres chart: line colours (track / air checked as a colour-blind-safe pair) and the rain background */
-  --weather-track: #c2410c;
-  --weather-air: #2a78b8;
-  --weather-humidity: #4b5563;
-  --weather-wind: #6b4fa0;
+  /*ibm color blind palette*/
+  --weather-track: #DC267F;
+  --weather-air: #648FFF;
+  --weather-humidity:#FE6100;
+  --weather-wind: #785EF0;
   --weather-rain: #d6e6f7;
 
   /* telemetry strip: driver A (reference, solid) and B (dashed); blue/orange stays distinct with colour blindness */
