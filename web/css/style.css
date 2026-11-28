@@ -229,6 +229,16 @@ footer {
 .tele-delta { color: var(--muted); }
 .tele-readout { min-height: 18px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
 .tele-note { color: var(--muted); font-size: 13px; }
+.tele-body.side { display: flex; gap: 24px; align-items: flex-start; }
+.tele-strip { min-width: 0; }
+.tele-side { margin-top: 22px; }
+.tele-body.side .tele-side { flex: none; width: 300px; border-left: 1px solid var(--line); padding-left: 16px; }
+.tele-side-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.tele-types { flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.tele-types button { font-size: 12px; padding: 2px 8px; }
+.tele-side svg { display: block; }
+.tele-side-info { min-height: 54px; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.tele-side-info b { color: var(--text); font-weight: 600; }
 
 /* Plot tooltips: same look as the cards (card fill, light border, soft shadow) */
 g[aria-label="tip"] path { fill: var(--card); stroke: var(--line); filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.15)); }

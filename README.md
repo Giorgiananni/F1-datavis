@@ -198,7 +198,7 @@ web/
       gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap
       telemetryStrip.js  telemetry strip (Plot, Comparison page): fastest laps of the reference (A) and one chosen driver (B)
                       against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
-                      corner numbers on the x axis, one hover cursor through all rows
+                      corner numbers on the x axis, one hover cursor through all rows; on the right, overtakes of A and B over the whole race (passed / passed by, field average, choice of kinds counted)
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
