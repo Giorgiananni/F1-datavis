@@ -1,13 +1,23 @@
 import { d3, Plot, latestOnly, cssColor } from "../lib.js";
-import { loadRace, loadDrivers, loadTrack } from "../data.js";
+import { loadRace, loadDrivers, loadTrack, loadOvertakes } from "../data.js";
 
 const MARGIN = { marginLeft: 64, marginRight: 16, style: { fontSize: "12px", color: "var(--text)" } };
+const SIDE_W = 300; 
+// [type in YEARovertakes.json, button, what it counts]
+const OT_TYPES = [
+  ["track", "Track", "overtakes on track under green flag"],
+  ["pit", "Pits", "position changes within 2 s of a pit stop of either driver"],
+  ["neutralized", "SC/VSC", "position changes under safety car, VSC or red flag"],
+  ["retirement", "DNF", "passing a car that had already stopped"],
+];
 
 export function createTelemetryStrip(el) {
   let pickedB = null; // kept while the year stays the same
+  const otTypes = new Set(["track"]);
 
   const update = latestOnly(async (state, isCurrent) => {
-    const [race, drivers, track] = await Promise.all([loadRace(state.year), loadDrivers(state.year), loadTrack()]);
+    const [race, drivers, track, ot] = await Promise.all([loadRace(state.year), loadDrivers(state.year), loadTrack(),
+      loadOvertakes(state.year).catch(() => null)]);
     if (!isCurrent()) return;
 
     const byId = Object.fromEntries(race.results.map((r) => [r.DriverId, r]));
@@ -37,7 +47,9 @@ export function createTelemetryStrip(el) {
     const corners = track.corners.map((c) => ({ d: c.Distance * lapLength / track.lapLengthMeasured, label: c.Number + c.Letter }))
       .filter((c) => c.d > 0 && c.d < lapLength);
 
-    const width = el.clientWidth || 900;
+    const full = el.clientWidth || 900;
+    const side = full >= 900;
+    const width = side ? full - SIDE_W - 41 : full; // panel + its padding, border and the gap
     const x = { domain: [0, lapLength], axis: null };
     const cornerRules = Plot.ruleX(corners, { x: "d", stroke: cssColor("--line") });
     const style = (who) => who === "A"
@@ -74,7 +86,15 @@ export function createTelemetryStrip(el) {
       `<span class="tele-key"><i class="dashed" style="border-color:${colorB}"></i><b>${b.abbr}</b> lap ${b.lap} · ${fmt(b.time)} · ${b.compound}</span>` +
       `<span class="tele-delta">${b.abbr} ${b.time >= a.time ? "+" : "−"}${Math.abs(b.time - a.time).toFixed(3)} s</span>`;
 
-    el.replaceChildren(picker, head, readout, ...plots);
+    const strip = Object.assign(document.createElement("div"), { className: "tele-strip" });
+    strip.append(readout, ...plots);
+    const panel = Object.assign(document.createElement("div"), { className: "tele-side" });
+    const who = [{ id: idA, label: a.abbr, color: colorA }, { id: pickedB, label: b.abbr, color: colorB }];
+    const drawPanel = () => panel.replaceChildren(...overtakesPanel(ot, race, who, otTypes, side ? SIDE_W : Math.min(full, 420), drawPanel));
+    drawPanel();
+    const body = Object.assign(document.createElement("div"), { className: side ? "tele-body side" : "tele-body" });
+    body.append(strip, panel);
+    el.replaceChildren(picker, head, body);
   });
   return update;
 }
@@ -139,6 +159,83 @@ function linkCursor(plots, readout, text) {
     p.addEventListener("pointerleave", hide);
   }
   hide();
+}
+
+function overtakesPanel(ot, race, who, types, width, redraw) {
+  const title = Object.assign(document.createElement("div"), { className: "tele-side-title", textContent: "Overtakes in the race" });
+  if (!ot) return [title, note("No overtakes data for this year.")];
+
+  const info = Object.assign(document.createElement("div"), { className: "tele-side-info" });
+  const show = (lines) => info.replaceChildren(...lines.map(([b, t]) => {
+    const p = document.createElement("div");
+    if (b) p.append(Object.assign(document.createElement("b"), { textContent: b }), " ");
+    p.append(t);
+    return p;
+  }));
+  const counted = () => show(OT_TYPES.filter(([k]) => types.has(k)).map(([, n, about]) => [n, about]));
+
+  const chips = Object.assign(document.createElement("div"), { className: "gap-picker tele-types" });
+  for (const [k, name, about] of OT_TYPES) {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+    b.addEventListener("pointerenter", () => show([[name, about], [null, types.has(k) ? "counted · click to leave out" : "not counted · click to add"]]));
+    b.addEventListener("pointerleave", counted);
+    b.classList.toggle("on", types.has(k));
+    b.setAttribute("aria-pressed", types.has(k));
+    b.addEventListener("click", () => {
+      if (types.has(k) && types.size === 1) return; // at least one kind stays counted
+      types.has(k) ? types.delete(k) : types.add(k);
+      redraw();
+    });
+    chips.append(b);
+  }
+
+  const list = ot.overtakes.filter((o) => types.has(o.type));
+  const kinds = (l) => OT_TYPES.map(([k, n]) => [n, l.filter((o) => o.type === k).length]).filter(([, c]) => c)
+    .map(([n, c]) => `${n} ${c}`).join(", ");
+  const count = (id) => {
+    const done = list.filter((o) => o.overtaking === id), lost = list.filter((o) => o.overtaken === id);
+    return { done: done.length, lost: lost.length, tip: [
+      ["Overtook", `${done.length}${done.length ? ` (${kinds(done)})` : ""}`],
+      ["Got overtaken", `${lost.length}${lost.length ? ` (${kinds(lost)})` : ""}`]] };
+  };
+  const ids = race.results.map((r) => r.DriverId);
+  const field = ids.map(count);
+  const rows = [
+    ...who.map((w) => ({ ...w, ...count(w.id) })),
+    { label: "Avg", color: cssColor("--muted"), done: d3.mean(field, (f) => f.done), lost: d3.mean(field, (f) => f.lost),
+      avg: true },
+  ];
+
+  const nameW = 44, rowH = 30, top = 22, half = (width - nameW) / 2;
+  const max = d3.max(rows, (r) => Math.max(r.done, r.lost)) || 1;
+  const len = d3.scaleLinear([0, max], [0, half - 28]);
+  const x0R = half + nameW;
+  const ink = cssColor("--text"), muted = cssColor("--muted");
+  const fmtN = (r, v) => (r.avg ? v.toFixed(1) : v);
+  const svg = d3.create("svg").attr("viewBox", [0, 0, width, top + rows.length * rowH + 4])
+    .attr("width", width).attr("height", top + rows.length * rowH + 4).attr("font-size", 12).attr("fill", ink);
+  svg.append("text").attr("x", half).attr("y", 12).attr("text-anchor", "end").attr("fill", muted).text("← got overtaken");
+  svg.append("text").attr("x", x0R).attr("y", 12).attr("fill", muted).text("overtook →");
+  const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", (_, i) => `translate(0,${top + i * rowH})`);
+  g.append("rect").attr("width", width).attr("height", rowH).attr("fill", "transparent");
+  g.on("pointerenter", (_, r) => show(r.avg
+    ? [["Avg", `average of all ${ids.length} drivers: ${r.done.toFixed(1)} each way (every pass has one winner and one loser)`]]
+    : [[r.label, ""], ...r.tip]))
+    .on("pointerleave", counted);
+  for (const side of ["lost", "done"]) {
+    g.append("rect").attr("y", 5).attr("height", rowH - 10).attr("width", (r) => len(r[side]))
+      .attr("x", (r) => (side === "lost" ? half - len(r[side]) : x0R))
+      .attr("fill", (r) => (r.avg ? "none" : r.color))
+      .attr("stroke", (r) => (r.avg ? muted : "none")).attr("stroke-dasharray", "3,2");
+    g.append("text").attr("y", rowH / 2).attr("dy", "0.35em").text((r) => fmtN(r, r[side]))
+      .attr("x", (r) => (side === "lost" ? half - len(r[side]) - 4 : x0R + len(r[side]) + 4))
+      .attr("text-anchor", side === "lost" ? "end" : "start");
+  }
+  g.append("text").attr("x", half + nameW / 2).attr("y", rowH / 2).attr("dy", "0.35em").attr("text-anchor", "middle")
+    .attr("font-weight", (r) => (r.avg ? 400 : 700)).attr("fill", (r) => (r.avg ? muted : ink)).text((r) => r.label);
+
+  counted();
+  return [title, chips, svg.node(), info];
 }
 
 function bPicker(ids, byId, current, onPick) {
