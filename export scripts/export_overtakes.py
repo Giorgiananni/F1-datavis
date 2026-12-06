@@ -142,6 +142,7 @@ def overtakes(year):
                 events.append({
                     "time": round(t, 1),
                     "lap": int(prog[win][k] // lap_length) + 1,
+                    "place": round(float(prog[win][k] % lap_length / lap_length), 4),
                     "overtaking": win,
                     "overtaken": lose,
                     "type": kind,

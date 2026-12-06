@@ -81,8 +81,8 @@ The first run downloads everything (a few minutes); FastF1 and OpenF1 answers ar
 **telemetry/DRIVERID.json**, keyed by lap number: `{Time, Speed, Throttle, Brake, nGear, RPM, DRS, Distance, X, Y}`.
 Time = seconds from the lap start, Distance = metres from the lap start, Brake = 0/1.
 
-**YEARovertakes.json**: `year, lapLength, overtakes [{time, lap, overtaking, overtaken, type, maxGap}]`.
-time = seconds from the race start, lap = lap of the overtaking driver, maxGap = largest distance in metres
+**YEARovertakes.json**: `year, lapLength, overtakes [{time, lap, place, overtaking, overtaken, type, maxGap}]`.
+time = seconds from the race start, lap = lap of the overtaking driver, place = where on the lap the order changed (share of the lap from the finish line, 0..1), maxGap = largest distance in metres
 between the two cars while the new order lasts.
 type: `track` (on track), `pit` (within 2 s of a pit stop of either driver), `neutralized` (SC, VSC or red flag),
 `retirement` (the overtaken car had already stopped).
@@ -198,7 +198,8 @@ web/
       gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap
       telemetryStrip.js  telemetry strip (Plot, Comparison page): fastest laps of the reference (A) and one chosen driver (B)
                       against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
-                      corner numbers on the x axis, one hover cursor through all rows; on the right, overtakes of A and B over the whole race (passed / passed by, field average, choice of kinds counted)
+                      corner numbers on the x axis, one hover cursor through all rows; a Passes row and, on the right, a track map of where A and B overtook (filled) or were overtaken (ring) over the whole race;
+                      hovering a dot moves the strip cursor there; choice of kinds shown, counts and field average below
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns

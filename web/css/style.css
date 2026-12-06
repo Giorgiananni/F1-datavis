@@ -237,6 +237,8 @@ footer {
 .tele-types { flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
 .tele-types button { font-size: 12px; padding: 2px 8px; }
 .tele-side svg { display: block; }
+.tele-side-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); }
+.tele-side-key span { display: inline-flex; align-items: center; gap: 4px; }
 .tele-side-info { min-height: 54px; margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--muted); }
 .tele-side-info b { color: var(--text); font-weight: 600; }
 
