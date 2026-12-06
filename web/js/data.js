@@ -22,6 +22,7 @@ export const loadRace = (year) => load(`${year}/${year}race.json`);
 export const loadDrivers = (year) => load(`${year}/${year}drivers.json`);
 export const loadTelemetry = (year, driver) => load(`${year}/telemetry/${driver}.json`);
 export const loadOvertakes = (year) => load(`${year}/${year}overtakes.json`);
+export const loadFranken = (year) => load(`${year}/${year}franken.json`);
 
 // Leader's lap at time t (s from race start); in a gap between laps (red flag) the next lap.
 export function lapAtTime(leaderLaps, t) {

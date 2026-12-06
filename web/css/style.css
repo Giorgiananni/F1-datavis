@@ -302,3 +302,26 @@ g[aria-label="tip"] text { font-size: 12px; }
   background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .pit-f { transition: none; } }
+
+/* ---------- Franken-lap (overview) ---------- */
+.fr-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 10px; }
+.fr-kpi { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; }
+.fr-kpi div, .fr-kpi span { font-size: 12px; color: var(--muted); }
+.fr-kpi b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.fr-controls { margin-bottom: 6px; }
+.fr-body.side { display: flex; gap: 24px; align-items: flex-start; }
+.fr-body.side .fr-side { flex: none; width: 320px; border-left: 1px solid var(--line); padding-left: 16px; }
+.fr-side { font-size: 12.5px; }
+.fr-side-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.fr-side table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.fr-side td { padding: 2px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.fr-side td:not(:first-child) { text-align: right; }
+.fr-side td.bar { width: 40%; }
+.fr-side td.bar span { display: block; height: 9px; border-radius: 2px; }
+.fr-side td.bar svg { display: block; width: 100%; height: 10px; }
+.fr-side tr.me td { font-weight: 700; background: color-mix(in srgb, var(--text) 5%, transparent); }
+.fr-side i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+.fr-side p { margin: 8px 0 0; line-height: 1.45; }
+.fr-muted { color: var(--muted); font-size: 12px; }
+.fr-status { min-height: 18px; }
+@media (max-width: 900px) { .fr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

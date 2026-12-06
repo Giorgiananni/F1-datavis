@@ -11,6 +11,12 @@ const OT_TYPES = [
   ["retirement", "DNF", "passing a car that had already stopped"],
 ];
 
+// Another view (the Franken-lap) can ask for B; used once, on the next draw.
+let preferred = null;
+export function preferB(id) {
+  preferred = id;
+}
+
 export function createTelemetryStrip(el) {
   let pickedB = null; // kept while the year stays the same
   const otTypes = new Set(["track"]);
@@ -25,6 +31,8 @@ export function createTelemetryStrip(el) {
     const byId = Object.fromEntries(race.results.map((r) => [r.DriverId, r]));
     const idA = state.driver;
     const others = race.results.map((r) => r.DriverId).filter((id) => id !== idA && state.drivers.includes(id));
+    if (preferred && others.includes(preferred)) pickedB = preferred;
+    preferred = null;
     if (!others.includes(pickedB)) pickedB = others[0] ?? null;
 
     const picker = bPicker(others, byId, pickedB, (id) => { pickedB = id; update(state); });
