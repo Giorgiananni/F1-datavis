@@ -30,6 +30,7 @@ Run the scripts from the project root, in this order (later ones read the files 
 | 3 | `export_drivers.py` (2020–2024), `export_drivers2025.py` | `YEARdrivers.json` |
 | 4 | `export_telemetry.py [years...]` | `YEAR/telemetry/DRIVERID.json` |
 | 5 | `export_overtakes.py [years...]` | `YEAR/YEARovertakes.json` |
+| 6 | `export_franken.py [years...]` | `YEAR/YEARfranken.json` |
 
     python "export scripts/export_race24.py"
 
@@ -56,6 +57,7 @@ The first run downloads everything (a few minutes); FastF1 and OpenF1 answers ar
 | `YEAR/YEARrace.json` | one race: results, weather, race control messages, track and session status |
 | `YEAR/YEARdrivers.json` | every driver of that race: laps, stints, pit stops, fastest lap with telemetry |
 | `YEAR/YEARovertakes.json` | every change of order between two cars, found in the telemetry |
+| `YEAR/YEARfranken.json` | Franken-lap: the lap cut into corner pieces, every driver's time per piece, owner of every piece |
 | `YEAR/telemetry/DRIVERID.json` | telemetry of every lap of one driver |
 
 **track.json**: `name, location, country, lapLengthMeasured, rotation`,
@@ -89,6 +91,17 @@ type: `track` (on track), `pit` (within 2 s of a pit stop of either driver), `ne
 Method: every car is projected on a reference line (lap 10 of the first driver with clean X/Y); a new order counts
 only if it lasts at least 1 s and the lead reaches one car length (5.5 m). From lap 2 on it finds 100% of the
 OpenF1 `/overtakes` of 2024 (118/118) and 2025 (208/208).
+
+**YEARfranken.json**: `year, length, top, boot, greenLaps, pieces [{name, from, to, owner}], curveStep,
+drivers {ID: {abbr, laps, best {lap, time}, piece [s], se [s], wins [share], curve [s]}}, ideal, idealRange [5 %, 95 %], bestLap {driver, lap, time}`.
+Pieces run from the fastest point of one straight to the next (one corner or complex each, boundaries from the
+winner's fastest lap). Green laps only (lap 2 on, track status 1, no pit in / out laps), drivers with at least 10.
+Position on the lap comes from GPS projected on the track outline, not from Distance: Distance is integrated
+speed and drifts by metres per lap, which made a first version 7 s too fast; GPS is noisier per lap but unbiased
+(at the official sector lines it matches the sector times to 0.003 s on average, 0.11 s spread per lap).
+piece = mean of the driver's `top` (5) fastest laps, se = its standard error, wins = share of `boot` (400)
+re-samples of those laps in which the driver is quickest in that piece; ideal = sum of the lowest piece times;
+curve = the driver's fastest lap as time against metres, one value every `curveStep` m (ghost race).
 
 Track status codes (FastF1): 1 AllClear, 2 Yellow, 4 SCDeployed, 5 Red, 6 VSCDeployed, 7 VSCEnding.
 
@@ -200,6 +213,9 @@ web/
                       against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
                       corner numbers on the x axis, one hover cursor through all rows; a Passes row and, on the right, a track map of where A and B overtook (filled) or were overtaken (ring) over the whole race;
                       hovering a dot moves the strip cursor there; choice of kinds shown, counts and field average below
+      franken.js      Franken-lap (D3, Overview page, last card): track map cut into corner pieces coloured by their owner,
+                      faded when the owner wins under half of the re-samples; team colours toned down, selected driver stronger,
+                      ghost race against their fastest lap; hover = ranking of the piece, click = its owner becomes B in the telemetry strip
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
