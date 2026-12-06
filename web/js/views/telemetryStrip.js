@@ -15,7 +15,9 @@ export function createTelemetryStrip(el) {
   let pickedB = null; // kept while the year stays the same
   const otTypes = new Set(["track"]);
 
+  let last = null;
   const update = latestOnly(async (state, isCurrent) => {
+    last = state;
     const [race, drivers, track, ot] = await Promise.all([loadRace(state.year), loadDrivers(state.year), loadTrack(),
       loadOvertakes(state.year).catch(() => null)]);
     if (!isCurrent()) return;
@@ -70,14 +72,29 @@ export function createTelemetryStrip(el) {
       y: { label: `Gap (s) · ↑ ${a.abbr} ahead`, grid: true, ticks: 3 },
       marks: [cornerRules, Plot.ruleY([0], { stroke: cssColor("--muted") }), Plot.line(gap, { x: "d", y: "gap", stroke: cssColor("--text"), strokeWidth: 1.6 })] });
 
+    // overtakes of A and B over the whole race, placed on this lap; one mark per driver involved
+    const who = [{ id: idA, abbr: a.abbr, color: colorA }, { id: pickedB, abbr: b.abbr, color: colorB }];
+    const events = (ot?.overtakes ?? []).filter((o) => otTypes.has(o.type) && o.place != null &&
+      (o.overtaking === idA || o.overtaken === idA || o.overtaking === pickedB || o.overtaken === pickedB))
+      .map((o) => ({ ...o, d: o.place * lapLength, corner: nearestCorner(corners, o.place * lapLength, lapLength) }));
+    const marks = events.flatMap((o) => who.filter((w) => w.id === o.overtaking || w.id === o.overtaken)
+      .map((w) => ({ d: o.d, who: w.abbr, color: w.color, won: w.id === o.overtaking, o })));
+    const otRow = Plot.plot({ width, height: 46, ...MARGIN, marginTop: 6, marginBottom: 6, x,
+      y: { label: "Passes", domain: [a.abbr, b.abbr] },
+      marks: [cornerRules,
+        Plot.dot(marks, { x: "d", y: "who", r: 4.5, strokeWidth: 1.8, stroke: "color",
+          fill: (m) => (m.won ? m.color : cssColor("--card")), title: (m) => describe(m.o, byId) })] });
+
     const readout = Object.assign(document.createElement("div"), { className: "tele-readout" });
-    const plots = [speed, throttle, brake, gapPlot];
-    linkCursor(plots, readout, (d) => {
+    const plots = [speed, throttle, brake, otRow, gapPlot];
+    const cursor = linkCursor(plots, readout, (d) => {
       const at = (rows, key) => interpolate(rows, d, key);
       const g = interpolate(gap, d, "gap");
+      const near = events.filter((o) => Math.abs(o.d - d) < 25).map((o) => describe(o, byId));
       return `${Math.round(d)} m · ${a.abbr} ${Math.round(at(rowsA, "v"))} km/h, throttle ${Math.round(at(rowsA, "throttle"))} %` +
         ` · ${b.abbr} ${Math.round(at(rowsB, "v"))} km/h, throttle ${Math.round(at(rowsB, "throttle"))} %` +
-        ` · ${g >= 0 ? `${a.abbr} ahead by` : `${b.abbr} ahead by`} ${Math.abs(g).toFixed(3)} s`;
+        ` · ${g >= 0 ? `${a.abbr} ahead by` : `${b.abbr} ahead by`} ${Math.abs(g).toFixed(3)} s` +
+        (near.length ? ` · here: ${near.join("; ")}` : "");
     });
 
     const head = Object.assign(document.createElement("div"), { className: "tele-head" });
@@ -89,9 +106,8 @@ export function createTelemetryStrip(el) {
     const strip = Object.assign(document.createElement("div"), { className: "tele-strip" });
     strip.append(readout, ...plots);
     const panel = Object.assign(document.createElement("div"), { className: "tele-side" });
-    const who = [{ id: idA, label: a.abbr, color: colorA }, { id: pickedB, label: b.abbr, color: colorB }];
-    const drawPanel = () => panel.replaceChildren(...overtakesPanel(ot, race, who, otTypes, side ? SIDE_W : Math.min(full, 420), drawPanel));
-    drawPanel();
+    panel.replaceChildren(...overtakesMap({ ot, race, track, who, events, types: otTypes, lapLength, cursor, byId,
+      width: side ? SIDE_W : Math.min(full, 420), redraw: () => update(last) }));
     const body = Object.assign(document.createElement("div"), { className: side ? "tele-body side" : "tele-body" });
     body.append(strip, panel);
     el.replaceChildren(picker, head, body);
@@ -159,83 +175,124 @@ function linkCursor(plots, readout, text) {
     p.addEventListener("pointerleave", hide);
   }
   hide();
+  return { show, hide };
 }
 
-function overtakesPanel(ot, race, who, types, width, redraw) {
-  const title = Object.assign(document.createElement("div"), { className: "tele-side-title", textContent: "Overtakes in the race" });
+// Where A and B overtook or were overtaken: dots on the track outline (filled = overtook, ring = got overtaken).
+// Hovering a dot moves the strip cursor to the same point of the lap.
+function overtakesMap({ ot, race, track, who, events, types, lapLength, cursor, byId, width, redraw }) {
+  const title = Object.assign(document.createElement("div"), { className: "tele-side-title", textContent: "Where they overtook" });
   if (!ot) return [title, note("No overtakes data for this year.")];
 
   const info = Object.assign(document.createElement("div"), { className: "tele-side-info" });
-  const show = (lines) => info.replaceChildren(...lines.map(([b, t]) => {
+  const show = (lines) => info.replaceChildren(...lines.map(([b, t, color]) => {
     const p = document.createElement("div");
     if (b) p.append(Object.assign(document.createElement("b"), { textContent: b }), " ");
+    if (color) p.querySelector("b").style.color = color;
     p.append(t);
     return p;
   }));
-  const counted = () => show(OT_TYPES.filter(([k]) => types.has(k)).map(([, n, about]) => [n, about]));
+  const all = ot.overtakes.filter((o) => types.has(o.type));
+  const ids = race.results.map((r) => r.DriverId);
+  const avg = all.length / ids.length; // every change of order has one winner and one loser
+  const summary = () => show([
+    ...who.map((w) => [w.abbr, `overtook ${all.filter((o) => o.overtaking === w.id).length} · got overtaken ${all.filter((o) => o.overtaken === w.id).length}`, w.color]),
+    [null, `field average ${avg.toFixed(1)} each way · counting: ${OT_TYPES.filter(([k]) => types.has(k)).map(([, n]) => n).join(", ")}`],
+  ]);
 
   const chips = Object.assign(document.createElement("div"), { className: "gap-picker tele-types" });
   for (const [k, name, about] of OT_TYPES) {
     const b = Object.assign(document.createElement("button"), { type: "button", textContent: name });
-    b.addEventListener("pointerenter", () => show([[name, about], [null, types.has(k) ? "counted · click to leave out" : "not counted · click to add"]]));
-    b.addEventListener("pointerleave", counted);
+    b.addEventListener("pointerenter", () => show([[name, about], [null, types.has(k) ? "shown · click to hide" : "hidden · click to show"]]));
+    b.addEventListener("pointerleave", summary);
     b.classList.toggle("on", types.has(k));
     b.setAttribute("aria-pressed", types.has(k));
     b.addEventListener("click", () => {
-      if (types.has(k) && types.size === 1) return; // at least one kind stays counted
+      if (types.has(k) && types.size === 1) return; // at least one kind stays shown
       types.has(k) ? types.delete(k) : types.add(k);
       redraw();
     });
     chips.append(b);
   }
 
-  const list = ot.overtakes.filter((o) => types.has(o.type));
-  const kinds = (l) => OT_TYPES.map(([k, n]) => [n, l.filter((o) => o.type === k).length]).filter(([, c]) => c)
-    .map(([n, c]) => `${n} ${c}`).join(", ");
-  const count = (id) => {
-    const done = list.filter((o) => o.overtaking === id), lost = list.filter((o) => o.overtaken === id);
-    return { done: done.length, lost: lost.length, tip: [
-      ["Overtook", `${done.length}${done.length ? ` (${kinds(done)})` : ""}`],
-      ["Got overtaken", `${lost.length}${lost.length ? ` (${kinds(lost)})` : ""}`]] };
+  // outline scaled like the track view (equal x / y scale, y up)
+  const xs = track.outline.x, ys = track.outline.y, pad = 14;
+  const [x0, x1] = d3.extent(xs), [y0, y1] = d3.extent(ys);
+  const height = Math.round(width * 0.66);
+  const k = Math.min((width - 2 * pad) / (x1 - x0), (height - 2 * pad) / (y1 - y0));
+  const ox = (width - k * (x1 - x0)) / 2, oy = (height - k * (y1 - y0)) / 2;
+  const pts = xs.map((x, i) => [ox + k * (x - x0), height - oy - k * (ys[i] - y0)]);
+  pts.push(pts[0]);
+  const along = [0];
+  for (let i = 1; i < pts.length; i++) along.push(along[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const total = along[along.length - 1];
+  // point and unit normal at a share of the lap
+  const at = (share) => {
+    const s = (((share % 1) + 1) % 1) * total;
+    const i = Math.min(pts.length - 2, Math.max(0, d3.bisectRight(along, s) - 1));
+    const f = (s - along[i]) / (along[i + 1] - along[i] || 1);
+    const [ax, ay] = pts[i], [bx, by] = pts[i + 1], len = Math.hypot(bx - ax, by - ay) || 1;
+    return { x: ax + (bx - ax) * f, y: ay + (by - ay) * f, nx: -(by - ay) / len, ny: (bx - ax) / len };
   };
-  const ids = race.results.map((r) => r.DriverId);
-  const field = ids.map(count);
-  const rows = [
-    ...who.map((w) => ({ ...w, ...count(w.id) })),
-    { label: "Avg", color: cssColor("--muted"), done: d3.mean(field, (f) => f.done), lost: d3.mean(field, (f) => f.lost),
-      avg: true },
-  ];
 
-  const nameW = 44, rowH = 30, top = 22, half = (width - nameW) / 2;
-  const max = d3.max(rows, (r) => Math.max(r.done, r.lost)) || 1;
-  const len = d3.scaleLinear([0, max], [0, half - 28]);
-  const x0R = half + nameW;
-  const ink = cssColor("--text"), muted = cssColor("--muted");
-  const fmtN = (r, v) => (r.avg ? v.toFixed(1) : v);
-  const svg = d3.create("svg").attr("viewBox", [0, 0, width, top + rows.length * rowH + 4])
-    .attr("width", width).attr("height", top + rows.length * rowH + 4).attr("font-size", 12).attr("fill", ink);
-  svg.append("text").attr("x", half).attr("y", 12).attr("text-anchor", "end").attr("fill", muted).text("← got overtaken");
-  svg.append("text").attr("x", x0R).attr("y", 12).attr("fill", muted).text("overtook →");
-  const g = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", (_, i) => `translate(0,${top + i * rowH})`);
-  g.append("rect").attr("width", width).attr("height", rowH).attr("fill", "transparent");
-  g.on("pointerenter", (_, r) => show(r.avg
-    ? [["Avg", `average of all ${ids.length} drivers: ${r.done.toFixed(1)} each way (every pass has one winner and one loser)`]]
-    : [[r.label, ""], ...r.tip]))
-    .on("pointerleave", counted);
-  for (const side of ["lost", "done"]) {
-    g.append("rect").attr("y", 5).attr("height", rowH - 10).attr("width", (r) => len(r[side]))
-      .attr("x", (r) => (side === "lost" ? half - len(r[side]) : x0R))
-      .attr("fill", (r) => (r.avg ? "none" : r.color))
-      .attr("stroke", (r) => (r.avg ? muted : "none")).attr("stroke-dasharray", "3,2");
-    g.append("text").attr("y", rowH / 2).attr("dy", "0.35em").text((r) => fmtN(r, r[side]))
-      .attr("x", (r) => (side === "lost" ? half - len(r[side]) - 4 : x0R + len(r[side]) + 4))
-      .attr("text-anchor", side === "lost" ? "end" : "start");
+  const ink = cssColor("--text"), muted = cssColor("--muted"), card = cssColor("--card");
+  const svg = d3.create("svg").attr("viewBox", [0, 0, width, height]).attr("width", width).attr("height", height).attr("font-size", 10);
+  svg.append("path").attr("d", d3.line()(pts)).attr("fill", "none").attr("stroke", "#d6d6d3").attr("stroke-width", 6).attr("stroke-linejoin", "round");
+  const sf = at(0);
+  svg.append("line").attr("x1", sf.x - sf.nx * 7).attr("y1", sf.y - sf.ny * 7).attr("x2", sf.x + sf.nx * 7).attr("y2", sf.y + sf.ny * 7)
+    .attr("stroke", ink).attr("stroke-width", 2);
+  for (const c of track.corners) {
+    const p = at(c.Distance / track.lapLengthMeasured);
+    svg.append("text").attr("x", p.x - p.nx * 11).attr("y", p.y - p.ny * 11).attr("dy", "0.35em").attr("text-anchor", "middle")
+      .attr("fill", muted).text(c.Number + c.Letter);
   }
-  g.append("text").attr("x", half + nameW / 2).attr("y", rowH / 2).attr("dy", "0.35em").attr("text-anchor", "middle")
-    .attr("font-weight", (r) => (r.avg ? 400 : 700)).attr("fill", (r) => (r.avg ? muted : ink)).text((r) => r.label);
 
-  counted();
-  return [title, chips, svg.node(), info];
+  // one dot per driver involved; dots in the same spot stack outwards
+  const dots = events.flatMap((o) => who.filter((w) => w.id === o.overtaking || w.id === o.overtaken)
+    .map((w) => ({ o, w, won: w.id === o.overtaking })));
+  const used = new Map();
+  for (const m of dots) {
+    const bin = Math.round(m.o.place * 120);
+    const n = used.get(bin) ?? 0;
+    used.set(bin, n + 1);
+    const p = at(m.o.place), off = 8 + n * 9;
+    Object.assign(m, { x: p.x + p.nx * off, y: p.y + p.ny * off });
+  }
+  svg.append("g").selectAll("circle").data(dots).join("circle")
+    .attr("cx", (m) => m.x).attr("cy", (m) => m.y).attr("r", 4.5).attr("stroke-width", 1.8)
+    .attr("stroke", (m) => m.w.color).attr("fill", (m) => (m.won ? m.w.color : card)).style("cursor", "pointer")
+    .on("pointerenter", function (_, m) {
+      d3.select(this).attr("r", 6.5);
+      cursor.show(m.o.d);
+      show([[`Lap ${m.o.lap}`, describe(m.o, byId)], [null, OT_TYPES.find(([k]) => k === m.o.type)?.[2] ?? m.o.type]]);
+    })
+    .on("pointerleave", function () { d3.select(this).attr("r", 4.5); cursor.hide(); summary(); });
+
+  const key = document.createElement("div");
+  key.className = "tele-side-key";
+  key.innerHTML = `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${muted}" stroke="${muted}" stroke-width="1.8"/></svg>overtook</span>` +
+    `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${card}" stroke="${muted}" stroke-width="1.8"/></svg>got overtaken</span>` +
+    `<span>${events.length ? "hover a dot" : "none of the chosen kinds"}</span>`;
+
+  summary();
+  return [title, chips, svg.node(), key, info];
+}
+
+function nearestCorner(corners, d, lapLength) {
+  let best = null, dist = Infinity;
+  for (const c of corners) {
+    const e = Math.min(Math.abs(c.d - d), lapLength - Math.abs(c.d - d));
+    if (e < dist) { dist = e; best = c; }
+  }
+  return best ? { label: best.label, before: d < best.d && dist < lapLength / 2, dist } : null;
+}
+
+// "NOR passed PIA · into turn 7" (near a corner) or "· 300 m before turn 2" (on a straight)
+function describe(o, byId) {
+  const n = (id) => byId[id]?.Abbreviation ?? id;
+  const c = o.corner;
+  const where = !c ? "" : c.dist < 60 ? ` · at turn ${c.label}` : ` · ${Math.round(c.dist / 10) * 10} m ${c.before ? "before" : "after"} turn ${c.label}`;
+  return `${n(o.overtaking)} passed ${n(o.overtaken)}${where}`;
 }
 
 function bPicker(ids, byId, current, onPick) {

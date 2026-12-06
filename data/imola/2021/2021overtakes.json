@@ -5,6 +5,7 @@
   {
    "time": 3.4,
    "lap": 1,
+   "place": 0.0403,
    "overtaking": "raikkonen",
    "overtaken": "alonso",
    "type": "track",
@@ -13,6 +14,7 @@
   {
    "time": 5.0,
    "lap": 1,
+   "place": 0.0613,
    "overtaking": "stroll",
    "overtaken": "bottas",
    "type": "track",
@@ -21,6 +23,7 @@
   {
    "time": 5.5,
    "lap": 1,
+   "place": 0.0624,
    "overtaking": "sainz",
    "overtaken": "ocon",
    "type": "track",
@@ -29,6 +32,7 @@
   {
    "time": 5.6,
    "lap": 1,
+   "place": 0.081,
    "overtaking": "max_verstappen",
    "overtaken": "hamilton",
    "type": "track",
@@ -37,6 +41,7 @@
   {
    "time": 5.9,
    "lap": 1,
+   "place": 0.0655,
    "overtaking": "russell",
    "overtaken": "ocon",
    "type": "track",
@@ -45,6 +50,7 @@
   {
    "time": 7.1,
    "lap": 1,
+   "place": 0.0763,
    "overtaking": "latifi",
    "overtaken": "ocon",
    "type": "track",
@@ -53,6 +59,7 @@
   {
    "time": 7.7,
    "lap": 1,
+   "place": 0.1039,
    "overtaking": "max_verstappen",
    "overtaken": "vettel",
    "type": "track",
@@ -61,6 +68,7 @@
   {
    "time": 7.7,
    "lap": 1,
+   "place": 0.0829,
    "overtaking": "raikkonen",
    "overtaken": "ocon",
    "type": "track",
@@ -69,6 +77,7 @@
   {
    "time": 7.8,
    "lap": 1,
+   "place": 0.104,
    "overtaking": "hamilton",
    "overtaken": "vettel",
    "type": "track",
@@ -77,6 +86,7 @@
   {
    "time": 7.8,
    "lap": 1,
+   "place": 0.1056,
    "overtaking": "perez",
    "overtaken": "vettel",
    "type": "track",
@@ -85,6 +95,7 @@
   {
    "time": 8.0,
    "lap": 1,
+   "place": 0.1038,
    "overtaking": "leclerc",
    "overtaken": "vettel",
    "type": "track",
@@ -93,6 +104,7 @@
   {
    "time": 8.3,
    "lap": 1,
+   "place": 0.1034,
    "overtaking": "gasly",
    "overtaken": "vettel",
    "type": "track",
@@ -101,6 +113,7 @@
   {
    "time": 8.5,
    "lap": 1,
+   "place": 0.1036,
    "overtaking": "ricciardo",
    "overtaken": "vettel",
    "type": "track",
@@ -109,6 +122,7 @@
   {
    "time": 8.6,
    "lap": 1,
+   "place": 0.1043,
    "overtaking": "norris",
    "overtaken": "vettel",
    "type": "track",
@@ -117,6 +131,7 @@
   {
    "time": 8.7,
    "lap": 1,
+   "place": 0.1035,
    "overtaking": "bottas",
    "overtaken": "vettel",
    "type": "track",
@@ -125,6 +140,7 @@
   {
    "time": 8.8,
    "lap": 1,
+   "place": 0.1006,
    "overtaking": "raikkonen",
    "overtaken": "latifi",
    "type": "track",
@@ -133,6 +149,7 @@
   {
    "time": 8.8,
    "lap": 1,
+   "place": 0.1042,
    "overtaking": "stroll",
    "overtaken": "vettel",
    "type": "track",
@@ -141,6 +158,7 @@
   {
    "time": 8.9,
    "lap": 1,
+   "place": 0.1037,
    "overtaking": "sainz",
    "overtaken": "vettel",
    "type": "track",
@@ -149,6 +167,7 @@
   {
    "time": 9.0,
    "lap": 1,
+   "place": 0.1038,
    "overtaking": "raikkonen",
    "overtaken": "vettel",
    "type": "track",
@@ -157,6 +176,7 @@
   {
    "time": 9.0,
    "lap": 1,
+   "place": 0.1043,
    "overtaking": "russell",
    "overtaken": "vettel",
    "type": "track",
@@ -165,6 +185,7 @@
   {
    "time": 9.1,
    "lap": 1,
+   "place": 0.104,
    "overtaking": "latifi",
    "overtaken": "vettel",
    "type": "track",
@@ -173,6 +194,7 @@
   {
    "time": 9.3,
    "lap": 1,
+   "place": 0.1039,
    "overtaking": "ocon",
    "overtaken": "vettel",
    "type": "track",
@@ -181,6 +203,7 @@
   {
    "time": 9.6,
    "lap": 1,
+   "place": 0.104,
    "overtaking": "alonso",
    "overtaken": "vettel",
    "type": "track",
@@ -189,6 +212,7 @@
   {
    "time": 9.9,
    "lap": 1,
+   "place": 0.1039,
    "overtaking": "giovinazzi",
    "overtaken": "vettel",
    "type": "track",
@@ -197,6 +221,7 @@
   {
    "time": 10.0,
    "lap": 1,
+   "place": 0.1052,
    "overtaking": "giovinazzi",
    "overtaken": "alonso",
    "type": "track",
@@ -205,6 +230,7 @@
   {
    "time": 10.4,
    "lap": 1,
+   "place": 0.1411,
    "overtaking": "max_verstappen",
    "overtaken": "perez",
    "type": "track",
@@ -213,6 +239,7 @@
   {
    "time": 10.4,
    "lap": 1,
+   "place": 0.1057,
    "overtaking": "mick_schumacher",
    "overtaken": "vettel",
    "type": "track",
@@ -221,6 +248,7 @@
   {
    "time": 10.6,
    "lap": 1,
+   "place": 0.105,
    "overtaking": "tsunoda",
    "overtaken": "vettel",
    "type": "track",
@@ -229,6 +257,7 @@
   {
    "time": 10.7,
    "lap": 1,
+   "place": 0.1485,
    "overtaking": "hamilton",
    "overtaken": "perez",
    "type": "track",
@@ -237,6 +266,7 @@
   {
    "time": 10.8,
    "lap": 1,
+   "place": 0.1037,
    "overtaking": "mazepin",
    "overtaken": "vettel",
    "type": "track",
@@ -245,6 +275,7 @@
   {
    "time": 11.2,
    "lap": 1,
+   "place": 0.1353,
    "overtaking": "latifi",
    "overtaken": "raikkonen",
    "type": "track",
@@ -253,6 +284,7 @@
   {
    "time": 12.1,
    "lap": 1,
+   "place": 0.1504,
    "overtaking": "sainz",
    "overtaken": "bottas",
    "type": "track",
@@ -261,6 +293,7 @@
   {
    "time": 12.4,
    "lap": 1,
+   "place": 0.1592,
    "overtaking": "ricciardo",
    "overtaken": "gasly",
    "type": "track",
@@ -269,6 +302,7 @@
   {
    "time": 12.8,
    "lap": 1,
+   "place": 0.1644,
    "overtaking": "norris",
    "overtaken": "gasly",
    "type": "track",
@@ -277,6 +311,7 @@
   {
    "time": 13.7,
    "lap": 1,
+   "place": 0.168,
    "overtaking": "russell",
    "overtaken": "bottas",
    "type": "track",
@@ -285,6 +320,7 @@
   {
    "time": 13.9,
    "lap": 1,
+   "place": 0.1609,
    "overtaking": "ocon",
    "overtaken": "raikkonen",
    "type": "track",
@@ -293,6 +329,7 @@
   {
    "time": 14.1,
    "lap": 1,
+   "place": 0.1594,
    "overtaking": "alonso",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -301,6 +338,7 @@
   {
    "time": 14.2,
    "lap": 1,
+   "place": 0.1729,
    "overtaking": "russell",
    "overtaken": "sainz",
    "type": "track",
@@ -309,6 +347,7 @@
   {
    "time": 15.0,
    "lap": 1,
+   "place": 0.1787,
    "overtaking": "latifi",
    "overtaken": "bottas",
    "type": "track",
@@ -317,6 +356,7 @@
   {
    "time": 15.7,
    "lap": 1,
+   "place": 0.1848,
    "overtaking": "latifi",
    "overtaken": "sainz",
    "type": "track",
@@ -325,6 +365,7 @@
   {
    "time": 16.9,
    "lap": 1,
+   "place": 0.1914,
    "overtaking": "bottas",
    "overtaken": "sainz",
    "type": "track",
@@ -333,6 +374,7 @@
   {
    "time": 16.9,
    "lap": 1,
+   "place": 0.175,
    "overtaking": "tsunoda",
    "overtaken": "mick_schumacher",
    "type": "track",
@@ -341,6 +383,7 @@
   {
    "time": 17.8,
    "lap": 1,
+   "place": 0.1973,
    "overtaking": "bottas",
    "overtaken": "russell",
    "type": "track",
@@ -349,6 +392,7 @@
   {
    "time": 17.8,
    "lap": 1,
+   "place": 0.1967,
    "overtaking": "sainz",
    "overtaken": "russell",
    "type": "track",
@@ -357,6 +401,7 @@
   {
    "time": 18.1,
    "lap": 1,
+   "place": 0.1985,
    "overtaking": "bottas",
    "overtaken": "latifi",
    "type": "track",
@@ -365,6 +410,7 @@
   {
    "time": 18.2,
    "lap": 1,
+   "place": 0.1982,
    "overtaking": "sainz",
    "overtaken": "latifi",
    "type": "track",
@@ -373,6 +419,7 @@
   {
    "time": 21.2,
    "lap": 1,
+   "place": 0.2029,
    "overtaking": "giovinazzi",
    "overtaken": "alonso",
    "type": "track",
@@ -381,6 +428,7 @@
   {
    "time": 21.6,
    "lap": 1,
+   "place": 0.2159,
    "overtaking": "sainz",
    "overtaken": "bottas",
    "type": "track",
@@ -389,6 +437,7 @@
   {
    "time": 23.1,
    "lap": 1,
+   "place": 0.2324,
    "overtaking": "gasly",
    "overtaken": "norris",
    "type": "track",
@@ -397,6 +446,7 @@
   {
    "time": 25.4,
    "lap": 1,
+   "place": 0.2453,
    "overtaking": "stroll",
    "overtaken": "norris",
    "type": "track",
@@ -405,6 +455,7 @@
   {
    "time": 28.8,
    "lap": 1,
+   "place": 0.2445,
    "overtaking": "tsunoda",
    "overtaken": "alonso",
    "type": "track",
@@ -413,6 +464,7 @@
   {
    "time": 35.3,
    "lap": 1,
+   "place": 0.336,
    "overtaking": "sainz",
    "overtaken": "norris",
    "type": "track",
@@ -421,6 +473,7 @@
   {
    "time": 46.2,
    "lap": 1,
+   "place": 0.3708,
    "overtaking": "mick_schumacher",
    "overtaken": "alonso",
    "type": "track",
@@ -429,6 +482,7 @@
   {
    "time": 50.4,
    "lap": 1,
+   "place": 0.437,
    "overtaking": "sainz",
    "overtaken": "stroll",
    "type": "track",
@@ -437,6 +491,7 @@
   {
    "time": 52.2,
    "lap": 1,
+   "place": 0.4206,
    "overtaking": "giovinazzi",
    "overtaken": "raikkonen",
    "type": "track",
@@ -445,6 +500,7 @@
   {
    "time": 54.9,
    "lap": 1,
+   "place": 0.4201,
    "overtaking": "vettel",
    "overtaken": "mazepin",
    "type": "track",
@@ -453,6 +509,7 @@
   {
    "time": 58.1,
    "lap": 1,
+   "place": 0.4793,
    "overtaking": "raikkonen",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -461,6 +518,7 @@
   {
    "time": 74.6,
    "lap": 1,
+   "place": 0.6374,
    "overtaking": "ocon",
    "overtaken": "latifi",
    "type": "track",
@@ -469,6 +527,7 @@
   {
    "time": 75.2,
    "lap": 1,
+   "place": 0.637,
    "overtaking": "raikkonen",
    "overtaken": "latifi",
    "type": "track",
@@ -477,6 +536,7 @@
   {
    "time": 75.9,
    "lap": 1,
+   "place": 0.6371,
    "overtaking": "giovinazzi",
    "overtaken": "latifi",
    "type": "track",
@@ -485,6 +545,7 @@
   {
    "time": 77.4,
    "lap": 1,
+   "place": 0.6372,
    "overtaking": "tsunoda",
    "overtaken": "latifi",
    "type": "track",
@@ -493,6 +554,7 @@
   {
    "time": 78.5,
    "lap": 1,
+   "place": 0.6388,
    "overtaking": "mick_schumacher",
    "overtaken": "latifi",
    "type": "track",
@@ -501,6 +563,7 @@
   {
    "time": 78.8,
    "lap": 1,
+   "place": 0.6389,
    "overtaking": "alonso",
    "overtaken": "latifi",
    "type": "track",
@@ -509,6 +572,7 @@
   {
    "time": 80.3,
    "lap": 1,
+   "place": 0.642,
    "overtaking": "vettel",
    "overtaken": "latifi",
    "type": "track",
@@ -517,6 +581,7 @@
   {
    "time": 83.1,
    "lap": 1,
+   "place": 0.7733,
    "overtaking": "leclerc",
    "overtaken": "perez",
    "type": "track",
@@ -525,6 +590,7 @@
   {
    "time": 84.1,
    "lap": 1,
+   "place": 0.66,
    "overtaking": "mazepin",
    "overtaken": "latifi",
    "type": "track",
@@ -533,6 +599,7 @@
   {
    "time": 91.7,
    "lap": 1,
+   "place": 0.8079,
    "overtaking": "stroll",
    "overtaken": "sainz",
    "type": "track",
@@ -541,6 +608,7 @@
   {
    "time": 104.4,
    "lap": 1,
+   "place": 0.8584,
    "overtaking": "alonso",
    "overtaken": "mick_schumacher",
    "type": "neutralized",
@@ -549,6 +617,7 @@
   {
    "time": 108.6,
    "lap": 1,
+   "place": 0.8792,
    "overtaking": "mick_schumacher",
    "overtaken": "alonso",
    "type": "neutralized",
@@ -557,6 +626,7 @@
   {
    "time": 122.2,
    "lap": 1,
+   "place": 0.9979,
    "overtaking": "raikkonen",
    "overtaken": "ocon",
    "type": "pit",
@@ -565,6 +635,7 @@
   {
    "time": 125.2,
    "lap": 2,
+   "place": 0.0102,
    "overtaking": "giovinazzi",
    "overtaken": "ocon",
    "type": "pit",
@@ -573,6 +644,7 @@
   {
    "time": 131.8,
    "lap": 2,
+   "place": 0.0382,
    "overtaking": "tsunoda",
    "overtaken": "ocon",
    "type": "pit",
@@ -581,6 +653,7 @@
   {
    "time": 132.3,
    "lap": 2,
+   "place": 0.0398,
    "overtaking": "mick_schumacher",
    "overtaken": "ocon",
    "type": "pit",
@@ -589,6 +662,7 @@
   {
    "time": 132.9,
    "lap": 2,
+   "place": 0.0406,
    "overtaking": "alonso",
    "overtaken": "ocon",
    "type": "pit",
@@ -597,6 +671,7 @@
   {
    "time": 134.1,
    "lap": 2,
+   "place": 0.0421,
    "overtaking": "vettel",
    "overtaken": "ocon",
    "type": "pit",
@@ -605,6 +680,7 @@
   {
    "time": 135.8,
    "lap": 2,
+   "place": 0.0412,
    "overtaking": "mazepin",
    "overtaken": "ocon",
    "type": "pit",
@@ -613,6 +689,7 @@
   {
    "time": 416.5,
    "lap": 4,
+   "place": 0.0003,
    "overtaking": "mazepin",
    "overtaken": "vettel",
    "type": "pit",
@@ -621,6 +698,7 @@
   {
    "time": 418.7,
    "lap": 4,
+   "place": 0.0101,
    "overtaking": "ocon",
    "overtaken": "vettel",
    "type": "pit",
@@ -629,6 +707,7 @@
   {
    "time": 423.1,
    "lap": 4,
+   "place": 0.1065,
    "overtaking": "alonso",
    "overtaken": "mick_schumacher",
    "type": "neutralized",
@@ -637,6 +716,7 @@
   {
    "time": 425.8,
    "lap": 4,
+   "place": 0.1063,
    "overtaking": "mazepin",
    "overtaken": "mick_schumacher",
    "type": "neutralized",
@@ -645,6 +725,7 @@
   {
    "time": 427.8,
    "lap": 4,
+   "place": 0.1062,
    "overtaking": "ocon",
    "overtaken": "mick_schumacher",
    "type": "neutralized",
@@ -653,6 +734,7 @@
   {
    "time": 495.1,
    "lap": 4,
+   "place": 0.4759,
    "overtaking": "vettel",
    "overtaken": "mick_schumacher",
    "type": "neutralized",
@@ -661,6 +743,7 @@
   {
    "time": 612.7,
    "lap": 5,
+   "place": 0.5624,
    "overtaking": "ricciardo",
    "overtaken": "perez",
    "type": "neutralized",
@@ -669,6 +752,7 @@
   {
    "time": 614.8,
    "lap": 5,
+   "place": 0.5698,
    "overtaking": "gasly",
    "overtaken": "perez",
    "type": "neutralized",
@@ -677,6 +761,7 @@
   {
    "time": 618.2,
    "lap": 5,
+   "place": 0.59,
    "overtaking": "perez",
    "overtaken": "gasly",
    "type": "neutralized",
@@ -685,6 +770,7 @@
   {
    "time": 619.3,
    "lap": 5,
+   "place": 0.6,
    "overtaking": "perez",
    "overtaken": "ricciardo",
    "type": "neutralized",
@@ -693,6 +779,7 @@
   {
    "time": 832.5,
    "lap": 7,
+   "place": 0.0813,
    "overtaking": "ocon",
    "overtaken": "mazepin",
    "type": "track",
@@ -701,6 +788,7 @@
   {
    "time": 846.5,
    "lap": 7,
+   "place": 0.3127,
    "overtaking": "sainz",
    "overtaken": "stroll",
    "type": "track",
@@ -709,6 +797,7 @@
   {
    "time": 851.3,
    "lap": 7,
+   "place": 0.2671,
    "overtaking": "vettel",
    "overtaken": "mazepin",
    "type": "track",
@@ -717,6 +806,7 @@
   {
    "time": 861.1,
    "lap": 7,
+   "place": 0.4206,
    "overtaking": "sainz",
    "overtaken": "gasly",
    "type": "track",
@@ -725,6 +815,7 @@
   {
    "time": 887.4,
    "lap": 7,
+   "place": 0.661,
    "overtaking": "gasly",
    "overtaken": "sainz",
    "type": "track",
@@ -733,6 +824,7 @@
   {
    "time": 893.7,
    "lap": 7,
+   "place": 0.7318,
    "overtaking": "sainz",
    "overtaken": "gasly",
    "type": "track",
@@ -741,6 +833,7 @@
   {
    "time": 920.5,
    "lap": 7,
+   "place": 0.946,
    "overtaking": "gasly",
    "overtaken": "sainz",
    "type": "track",
@@ -749,6 +842,7 @@
   {
    "time": 920.5,
    "lap": 7,
+   "place": 0.9414,
    "overtaking": "norris",
    "overtaken": "stroll",
    "type": "track",
@@ -757,6 +851,7 @@
   {
    "time": 929.8,
    "lap": 8,
+   "place": 0.0731,
    "overtaking": "norris",
    "overtaken": "gasly",
    "type": "track",
@@ -765,6 +860,7 @@
   {
    "time": 929.8,
    "lap": 8,
+   "place": 0.0731,
    "overtaking": "norris",
    "overtaken": "sainz",
    "type": "track",
@@ -773,6 +869,7 @@
   {
    "time": 937.2,
    "lap": 8,
+   "place": 0.1892,
    "overtaking": "gasly",
    "overtaken": "norris",
    "type": "track",
@@ -781,6 +878,7 @@
   {
    "time": 1026.3,
    "lap": 9,
+   "place": 0.0385,
    "overtaking": "norris",
    "overtaken": "gasly",
    "type": "track",
@@ -789,6 +887,7 @@
   {
    "time": 1073.1,
    "lap": 9,
+   "place": 0.53,
    "overtaking": "sainz",
    "overtaken": "gasly",
    "type": "track",
@@ -797,6 +896,7 @@
   {
    "time": 1161.9,
    "lap": 10,
+   "place": 0.3573,
    "overtaking": "ocon",
    "overtaken": "alonso",
    "type": "track",
@@ -805,6 +905,7 @@
   {
    "time": 1183.0,
    "lap": 10,
+   "place": 0.5457,
    "overtaking": "vettel",
    "overtaken": "alonso",
    "type": "track",
@@ -813,6 +914,7 @@
   {
    "time": 1232.6,
    "lap": 11,
+   "place": 0.1818,
    "overtaking": "stroll",
    "overtaken": "gasly",
    "type": "track",
@@ -821,6 +923,7 @@
   {
    "time": 1325.0,
    "lap": 12,
+   "place": 0.0751,
    "overtaking": "bottas",
    "overtaken": "gasly",
    "type": "track",
@@ -829,6 +932,7 @@
   {
    "time": 1421.2,
    "lap": 13,
+   "place": 0.0575,
    "overtaking": "russell",
    "overtaken": "gasly",
    "type": "track",
@@ -837,6 +941,7 @@
   {
    "time": 1436.8,
    "lap": 13,
+   "place": 0.2384,
    "overtaking": "raikkonen",
    "overtaken": "gasly",
    "type": "track",
@@ -845,6 +950,7 @@
   {
    "time": 1453.3,
    "lap": 13,
+   "place": 0.0308,
    "overtaking": "mick_schumacher",
    "overtaken": "mazepin",
    "type": "pit",
@@ -853,6 +959,7 @@
   {
    "time": 1457.8,
    "lap": 13,
+   "place": 0.421,
    "overtaking": "giovinazzi",
    "overtaken": "gasly",
    "type": "track",
@@ -861,6 +968,7 @@
   {
    "time": 1467.1,
    "lap": 13,
+   "place": 0.5257,
    "overtaking": "tsunoda",
    "overtaken": "gasly",
    "type": "track",
@@ -869,6 +977,7 @@
   {
    "time": 1488.2,
    "lap": 13,
+   "place": 0.7107,
    "overtaking": "vettel",
    "overtaken": "ocon",
    "type": "track",
@@ -877,6 +986,7 @@
   {
    "time": 1527.1,
    "lap": 14,
+   "place": 0.1459,
    "overtaking": "vettel",
    "overtaken": "gasly",
    "type": "track",
@@ -885,6 +995,7 @@
   {
    "time": 1612.5,
    "lap": 14,
+   "place": 0.9793,
    "overtaking": "ocon",
    "overtaken": "gasly",
    "type": "track",
@@ -893,6 +1004,7 @@
   {
    "time": 1613.6,
    "lap": 14,
+   "place": 0.9873,
    "overtaking": "alonso",
    "overtaken": "gasly",
    "type": "pit",
@@ -901,6 +1013,7 @@
   {
    "time": 1652.1,
    "lap": 15,
+   "place": 0.1667,
    "overtaking": "mick_schumacher",
    "overtaken": "gasly",
    "type": "track",
@@ -909,6 +1022,7 @@
   {
    "time": 1797.0,
    "lap": 17,
+   "place": 0.4723,
    "overtaking": "norris",
    "overtaken": "ricciardo",
    "type": "track",
@@ -917,6 +1031,7 @@
   {
    "time": 2110.1,
    "lap": 20,
+   "place": 0.1806,
    "overtaking": "gasly",
    "overtaken": "mick_schumacher",
    "type": "track",
@@ -925,6 +1040,7 @@
   {
    "time": 2146.5,
    "lap": 20,
+   "place": 0.925,
    "overtaking": "ocon",
    "overtaken": "vettel",
    "type": "track",
@@ -933,6 +1049,7 @@
   {
    "time": 2154.0,
    "lap": 20,
+   "place": 0.9863,
    "overtaking": "alonso",
    "overtaken": "vettel",
    "type": "pit",
@@ -941,6 +1058,7 @@
   {
    "time": 2220.1,
    "lap": 21,
+   "place": 0.395,
    "overtaking": "gasly",
    "overtaken": "vettel",
    "type": "track",
@@ -949,6 +1067,7 @@
   {
    "time": 2570.2,
    "lap": 26,
+   "place": 0.1668,
    "overtaking": "sainz",
    "overtaken": "ricciardo",
    "type": "track",
@@ -957,6 +1076,7 @@
   {
    "time": 2608.2,
    "lap": 26,
+   "place": 0.0115,
    "overtaking": "ocon",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -965,6 +1085,7 @@
   {
    "time": 2610.5,
    "lap": 26,
+   "place": 0.0206,
    "overtaking": "alonso",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -973,6 +1094,7 @@
   {
    "time": 2677.2,
    "lap": 26,
+   "place": 0.9803,
    "overtaking": "raikkonen",
    "overtaken": "russell",
    "type": "pit",
@@ -981,6 +1103,7 @@
   {
    "time": 2679.1,
    "lap": 26,
+   "place": 0.993,
    "overtaking": "russell",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -989,6 +1112,7 @@
   {
    "time": 2684.6,
    "lap": 27,
+   "place": 0.9951,
    "overtaking": "hamilton",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -997,6 +1121,7 @@
   {
    "time": 2689.5,
    "lap": 27,
+   "place": 0.0366,
    "overtaking": "giovinazzi",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -1005,6 +1130,7 @@
   {
    "time": 2690.1,
    "lap": 27,
+   "place": 0.0454,
    "overtaking": "giovinazzi",
    "overtaken": "russell",
    "type": "pit",
@@ -1013,6 +1139,7 @@
   {
    "time": 2700.7,
    "lap": 27,
+   "place": 0.0633,
    "overtaking": "ocon",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -1021,6 +1148,7 @@
   {
    "time": 2701.4,
    "lap": 27,
+   "place": 0.0735,
    "overtaking": "ocon",
    "overtaken": "russell",
    "type": "pit",
@@ -1029,6 +1157,7 @@
   {
    "time": 2702.7,
    "lap": 28,
+   "place": 0.0532,
    "overtaking": "leclerc",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -1037,6 +1166,7 @@
   {
    "time": 2703.4,
    "lap": 27,
+   "place": 0.076,
    "overtaking": "alonso",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -1045,6 +1175,7 @@
   {
    "time": 2704.0,
    "lap": 27,
+   "place": 0.0849,
    "overtaking": "alonso",
    "overtaken": "russell",
    "type": "pit",
@@ -1053,6 +1184,7 @@
   {
    "time": 2759.9,
    "lap": 27,
+   "place": 0.9891,
    "overtaking": "bottas",
    "overtaken": "stroll",
    "type": "pit",
@@ -1061,6 +1193,7 @@
   {
    "time": 2763.7,
    "lap": 28,
+   "place": 0.0465,
    "overtaking": "bottas",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -1069,6 +1202,7 @@
   {
    "time": 2767.2,
    "lap": 28,
+   "place": 0.1067,
    "overtaking": "bottas",
    "overtaken": "sainz",
    "type": "pit",
@@ -1077,6 +1211,7 @@
   {
    "time": 2790.6,
    "lap": 28,
+   "place": 0.0086,
    "overtaking": "alonso",
    "overtaken": "ocon",
    "type": "pit",
@@ -1085,6 +1220,7 @@
   {
    "time": 2793.6,
    "lap": 28,
+   "place": 0.0553,
    "overtaking": "alonso",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -1093,6 +1229,7 @@
   {
    "time": 2798.2,
    "lap": 28,
+   "place": 0.0394,
    "overtaking": "russell",
    "overtaken": "ocon",
    "type": "pit",
@@ -1101,6 +1238,7 @@
   {
    "time": 2799.5,
    "lap": 28,
+   "place": 0.0625,
    "overtaking": "russell",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -1109,6 +1247,7 @@
   {
    "time": 2801.1,
    "lap": 28,
+   "place": 0.0423,
    "overtaking": "raikkonen",
    "overtaken": "ocon",
    "type": "pit",
@@ -1117,6 +1256,7 @@
   {
    "time": 2801.8,
    "lap": 29,
+   "place": 0.0462,
    "overtaking": "max_verstappen",
    "overtaken": "leclerc",
    "type": "pit",
@@ -1125,6 +1265,7 @@
   {
    "time": 2803.6,
    "lap": 28,
+   "place": 0.0829,
    "overtaking": "raikkonen",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -1133,6 +1274,7 @@
   {
    "time": 2805.9,
    "lap": 29,
+   "place": 0.1137,
    "overtaking": "max_verstappen",
    "overtaken": "hamilton",
    "type": "pit",
@@ -1141,6 +1283,7 @@
   {
    "time": 2814.6,
    "lap": 28,
+   "place": 0.0916,
    "overtaking": "tsunoda",
    "overtaken": "ocon",
    "type": "pit",
@@ -1149,6 +1292,7 @@
   {
    "time": 2823.7,
    "lap": 29,
+   "place": 0.0268,
    "overtaking": "norris",
    "overtaken": "perez",
    "type": "pit",
@@ -1157,6 +1301,7 @@
   {
    "time": 2856.0,
    "lap": 29,
+   "place": 0.0146,
    "overtaking": "sainz",
    "overtaken": "bottas",
    "type": "pit",
@@ -1165,6 +1310,7 @@
   {
    "time": 2868.8,
    "lap": 29,
+   "place": 0.0486,
    "overtaking": "ricciardo",
    "overtaken": "bottas",
    "type": "pit",
@@ -1173,6 +1319,7 @@
   {
    "time": 2880.9,
    "lap": 28,
+   "place": 0.9811,
    "overtaking": "russell",
    "overtaken": "alonso",
    "type": "track",
@@ -1181,6 +1328,7 @@
   {
    "time": 2885.6,
    "lap": 29,
+   "place": 0.0038,
    "overtaking": "raikkonen",
    "overtaken": "alonso",
    "type": "pit",
@@ -1189,6 +1337,7 @@
   {
    "time": 2900.3,
    "lap": 29,
+   "place": 0.0438,
    "overtaking": "giovinazzi",
    "overtaken": "alonso",
    "type": "pit",
@@ -1197,6 +1346,7 @@
   {
    "time": 2900.6,
    "lap": 29,
+   "place": 0.0447,
    "overtaking": "tsunoda",
    "overtaken": "alonso",
    "type": "pit",
@@ -1205,6 +1355,7 @@
   {
    "time": 2905.5,
    "lap": 29,
+   "place": 0.1307,
    "overtaking": "tsunoda",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -1213,6 +1364,7 @@
   {
    "time": 2909.0,
    "lap": 29,
+   "place": 0.0827,
    "overtaking": "ocon",
    "overtaken": "alonso",
    "type": "pit",
@@ -1221,6 +1373,7 @@
   {
    "time": 2974.8,
    "lap": 30,
+   "place": 0.0821,
    "overtaking": "stroll",
    "overtaken": "bottas",
    "type": "track",
@@ -1229,6 +1382,7 @@
   {
    "time": 3023.3,
    "lap": 31,
+   "place": 0.4133,
    "overtaking": "leclerc",
    "overtaken": "hamilton",
    "type": "track",
@@ -1237,6 +1391,7 @@
   {
    "time": 3049.7,
    "lap": 31,
+   "place": 0.4137,
    "overtaking": "norris",
    "overtaken": "hamilton",
    "type": "track",
@@ -1245,6 +1400,7 @@
   {
    "time": 3050.4,
    "lap": 31,
+   "place": 0.4139,
    "overtaking": "perez",
    "overtaken": "hamilton",
    "type": "track",
@@ -1253,6 +1409,7 @@
   {
    "time": 3056.8,
    "lap": 31,
+   "place": 0.4177,
    "overtaking": "sainz",
    "overtaken": "hamilton",
    "type": "track",
@@ -1261,6 +1418,7 @@
   {
    "time": 3068.5,
    "lap": 31,
+   "place": 0.4193,
    "overtaking": "ricciardo",
    "overtaken": "hamilton",
    "type": "track",
@@ -1269,6 +1427,7 @@
   {
    "time": 3069.6,
    "lap": 31,
+   "place": 0.1757,
    "overtaking": "raikkonen",
    "overtaken": "bottas",
    "type": "track",
@@ -1277,6 +1436,7 @@
   {
    "time": 3069.6,
    "lap": 31,
+   "place": 0.1757,
    "overtaking": "raikkonen",
    "overtaken": "russell",
    "type": "track",
@@ -1285,6 +1445,7 @@
   {
    "time": 3069.7,
    "lap": 31,
+   "place": 0.1754,
    "overtaking": "russell",
    "overtaken": "bottas",
    "type": "track",
@@ -1293,6 +1454,7 @@
   {
    "time": 3071.0,
    "lap": 31,
+   "place": 0.1889,
    "overtaking": "russell",
    "overtaken": "raikkonen",
    "type": "track",
@@ -1301,6 +1463,7 @@
   {
    "time": 3072.2,
    "lap": 31,
+   "place": 0.1955,
    "overtaking": "raikkonen",
    "overtaken": "russell",
    "type": "track",
@@ -1309,6 +1472,7 @@
   {
    "time": 3078.7,
    "lap": 31,
+   "place": 0.1942,
    "overtaking": "tsunoda",
    "overtaken": "bottas",
    "type": "track",
@@ -1317,6 +1481,7 @@
   {
    "time": 3079.2,
    "lap": 31,
+   "place": 0.1965,
    "overtaking": "tsunoda",
    "overtaken": "russell",
    "type": "track",
@@ -1325,6 +1490,7 @@
   {
    "time": 3080.8,
    "lap": 31,
+   "place": 0.1944,
    "overtaking": "giovinazzi",
    "overtaken": "bottas",
    "type": "track",
@@ -1333,6 +1499,7 @@
   {
    "time": 3081.5,
    "lap": 31,
+   "place": 0.1966,
    "overtaking": "giovinazzi",
    "overtaken": "russell",
    "type": "track",
@@ -1341,6 +1508,7 @@
   {
    "time": 3091.0,
    "lap": 31,
+   "place": 0.1942,
    "overtaking": "ocon",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1349,6 +1517,7 @@
   {
    "time": 3091.4,
    "lap": 31,
+   "place": 0.1963,
    "overtaking": "ocon",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1357,6 +1526,7 @@
   {
    "time": 3114.5,
    "lap": 31,
+   "place": 0.1943,
    "overtaking": "alonso",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1365,6 +1535,7 @@
   {
    "time": 3115.3,
    "lap": 31,
+   "place": 0.1964,
    "overtaking": "alonso",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1373,6 +1544,7 @@
   {
    "time": 3144.1,
    "lap": 31,
+   "place": 0.1943,
    "overtaking": "gasly",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1381,6 +1553,7 @@
   {
    "time": 3144.7,
    "lap": 31,
+   "place": 0.1964,
    "overtaking": "gasly",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1389,6 +1562,7 @@
   {
    "time": 3146.7,
    "lap": 31,
+   "place": 0.1945,
    "overtaking": "vettel",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1397,6 +1571,7 @@
   {
    "time": 3147.2,
    "lap": 31,
+   "place": 0.1965,
    "overtaking": "vettel",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1405,6 +1580,7 @@
   {
    "time": 3170.5,
    "lap": 32,
+   "place": 0.0912,
    "overtaking": "stroll",
    "overtaken": "hamilton",
    "type": "neutralized",
@@ -1413,6 +1589,7 @@
   {
    "time": 3178.6,
    "lap": 32,
+   "place": 0.138,
    "overtaking": "raikkonen",
    "overtaken": "hamilton",
    "type": "neutralized",
@@ -1421,6 +1598,7 @@
   {
    "time": 3195.5,
    "lap": 31,
+   "place": 0.1943,
    "overtaking": "mick_schumacher",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1429,6 +1607,7 @@
   {
    "time": 3197.6,
    "lap": 31,
+   "place": 0.1964,
    "overtaking": "mick_schumacher",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1437,6 +1616,7 @@
   {
    "time": 3201.6,
    "lap": 31,
+   "place": 0.5401,
    "overtaking": "bottas",
    "overtaken": "mick_schumacher",
    "type": "neutralized",
@@ -1445,6 +1625,7 @@
   {
    "time": 3201.7,
    "lap": 31,
+   "place": 0.9567,
    "overtaking": "bottas",
    "overtaken": "gasly",
    "type": "neutralized",
@@ -1453,6 +1634,7 @@
   {
    "time": 3201.7,
    "lap": 31,
+   "place": 0.9567,
    "overtaking": "bottas",
    "overtaken": "vettel",
    "type": "neutralized",
@@ -1461,6 +1643,7 @@
   {
    "time": 3201.8,
    "lap": 32,
+   "place": 0.1942,
    "overtaking": "bottas",
    "overtaken": "alonso",
    "type": "neutralized",
@@ -1469,6 +1652,7 @@
   {
    "time": 3201.8,
    "lap": 32,
+   "place": 0.1942,
    "overtaking": "bottas",
    "overtaken": "giovinazzi",
    "type": "neutralized",
@@ -1477,6 +1661,7 @@
   {
    "time": 3201.8,
    "lap": 32,
+   "place": 0.1942,
    "overtaking": "bottas",
    "overtaken": "ocon",
    "type": "neutralized",
@@ -1485,6 +1670,7 @@
   {
    "time": 3202.3,
    "lap": 31,
+   "place": 0.6213,
    "overtaking": "russell",
    "overtaken": "gasly",
    "type": "neutralized",
@@ -1493,6 +1679,7 @@
   {
    "time": 3202.3,
    "lap": 31,
+   "place": 0.6213,
    "overtaking": "russell",
    "overtaken": "mick_schumacher",
    "type": "neutralized",
@@ -1501,6 +1688,7 @@
   {
    "time": 3202.3,
    "lap": 31,
+   "place": 0.6213,
    "overtaking": "russell",
    "overtaken": "vettel",
    "type": "neutralized",
@@ -1509,6 +1697,7 @@
   {
    "time": 3202.4,
    "lap": 32,
+   "place": 0.0379,
    "overtaking": "russell",
    "overtaken": "alonso",
    "type": "neutralized",
@@ -1517,6 +1706,7 @@
   {
    "time": 3202.5,
    "lap": 32,
+   "place": 0.1963,
    "overtaking": "russell",
    "overtaken": "giovinazzi",
    "type": "neutralized",
@@ -1525,6 +1715,7 @@
   {
    "time": 3202.5,
    "lap": 32,
+   "place": 0.1963,
    "overtaking": "russell",
    "overtaken": "ocon",
    "type": "neutralized",
@@ -1533,6 +1724,7 @@
   {
    "time": 3205.9,
    "lap": 32,
+   "place": 0.1944,
    "overtaking": "giovinazzi",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1541,6 +1733,7 @@
   {
    "time": 3206.8,
    "lap": 32,
+   "place": 0.1964,
    "overtaking": "giovinazzi",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1549,6 +1742,7 @@
   {
    "time": 3208.4,
    "lap": 32,
+   "place": 0.0572,
    "overtaking": "alonso",
    "overtaken": "ocon",
    "type": "neutralized",
@@ -1557,6 +1751,7 @@
   {
    "time": 3223.5,
    "lap": 32,
+   "place": 0.1943,
    "overtaking": "alonso",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1565,6 +1760,7 @@
   {
    "time": 3224.1,
    "lap": 32,
+   "place": 0.1965,
    "overtaking": "alonso",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1573,6 +1769,7 @@
   {
    "time": 3229.6,
    "lap": 32,
+   "place": 0.1945,
    "overtaking": "ocon",
    "overtaken": "bottas",
    "type": "neutralized",
@@ -1581,6 +1778,7 @@
   {
    "time": 3229.9,
    "lap": 32,
+   "place": 0.1964,
    "overtaking": "ocon",
    "overtaken": "russell",
    "type": "neutralized",
@@ -1589,6 +1787,7 @@
   {
    "time": 3271.3,
    "lap": 32,
+   "place": 0.1944,
    "overtaking": "gasly",
    "overtaken": "bottas",
    "type": "retirement",
@@ -1597,6 +1796,7 @@
   {
    "time": 3271.8,
    "lap": 32,
+   "place": 0.1964,
    "overtaking": "gasly",
    "overtaken": "russell",
    "type": "retirement",
@@ -1605,6 +1805,7 @@
   {
    "time": 3274.0,
    "lap": 32,
+   "place": 0.1944,
    "overtaking": "vettel",
    "overtaken": "bottas",
    "type": "retirement",
@@ -1613,6 +1814,7 @@
   {
    "time": 3274.5,
    "lap": 32,
+   "place": 0.1963,
    "overtaking": "vettel",
    "overtaken": "russell",
    "type": "retirement",
@@ -1621,6 +1823,7 @@
   {
    "time": 4198.3,
    "lap": 33,
+   "place": 0.3072,
    "overtaking": "tsunoda",
    "overtaken": "hamilton",
    "type": "neutralized",
@@ -1629,6 +1832,7 @@
   {
    "time": 4198.3,
    "lap": 33,
+   "place": 0.3072,
    "overtaking": "tsunoda",
    "overtaken": "raikkonen",
    "type": "neutralized",
@@ -1637,6 +1841,7 @@
   {
    "time": 4198.3,
    "lap": 33,
+   "place": 0.3072,
    "overtaking": "tsunoda",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -1645,6 +1850,7 @@
   {
    "time": 4198.5,
    "lap": 34,
+   "place": 0.0572,
    "overtaking": "tsunoda",
    "overtaken": "leclerc",
    "type": "pit",
@@ -1653,6 +1859,7 @@
   {
    "time": 4198.5,
    "lap": 34,
+   "place": 0.0572,
    "overtaking": "tsunoda",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -1661,6 +1868,7 @@
   {
    "time": 4198.5,
    "lap": 34,
+   "place": 0.0572,
    "overtaking": "tsunoda",
    "overtaken": "norris",
    "type": "pit",
@@ -1669,6 +1877,7 @@
   {
    "time": 4198.5,
    "lap": 34,
+   "place": 0.0572,
    "overtaking": "tsunoda",
    "overtaken": "perez",
    "type": "pit",
@@ -1677,6 +1886,7 @@
   {
    "time": 4198.5,
    "lap": 34,
+   "place": 0.0572,
    "overtaking": "tsunoda",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -1685,6 +1895,7 @@
   {
    "time": 4198.5,
    "lap": 34,
+   "place": 0.0572,
    "overtaking": "tsunoda",
    "overtaken": "sainz",
    "type": "pit",
@@ -1693,6 +1904,7 @@
   {
    "time": 4199.5,
    "lap": 33,
+   "place": 0.3055,
    "overtaking": "giovinazzi",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -1701,6 +1913,7 @@
   {
    "time": 4199.5,
    "lap": 33,
+   "place": 0.3117,
    "overtaking": "hamilton",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -1709,6 +1922,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0555,
    "overtaking": "giovinazzi",
    "overtaken": "leclerc",
    "type": "pit",
@@ -1717,6 +1931,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0555,
    "overtaking": "giovinazzi",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -1725,6 +1940,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0555,
    "overtaking": "giovinazzi",
    "overtaken": "norris",
    "type": "pit",
@@ -1733,6 +1949,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0555,
    "overtaking": "giovinazzi",
    "overtaken": "perez",
    "type": "pit",
@@ -1741,6 +1958,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0555,
    "overtaking": "giovinazzi",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -1749,6 +1967,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0555,
    "overtaking": "giovinazzi",
    "overtaken": "sainz",
    "type": "pit",
@@ -1757,6 +1976,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0617,
    "overtaking": "hamilton",
    "overtaken": "leclerc",
    "type": "pit",
@@ -1765,6 +1985,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0617,
    "overtaking": "hamilton",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -1773,6 +1994,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0617,
    "overtaking": "hamilton",
    "overtaken": "norris",
    "type": "pit",
@@ -1781,6 +2003,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0617,
    "overtaking": "hamilton",
    "overtaken": "perez",
    "type": "pit",
@@ -1789,6 +2012,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0617,
    "overtaking": "hamilton",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -1797,6 +2021,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0617,
    "overtaking": "hamilton",
    "overtaken": "sainz",
    "type": "pit",
@@ -1805,6 +2030,7 @@
   {
    "time": 4199.7,
    "lap": 34,
+   "place": 0.0617,
    "overtaking": "hamilton",
    "overtaken": "tsunoda",
    "type": "neutralized",
@@ -1813,6 +2039,7 @@
   {
    "time": 4199.8,
    "lap": 33,
+   "place": 0.5642,
    "overtaking": "raikkonen",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -1821,6 +2048,7 @@
   {
    "time": 4200.0,
    "lap": 33,
+   "place": 0.3831,
    "overtaking": "alonso",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -1829,6 +2057,7 @@
   {
    "time": 4200.0,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "raikkonen",
    "overtaken": "leclerc",
    "type": "pit",
@@ -1837,6 +2066,7 @@
   {
    "time": 4200.0,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "raikkonen",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -1845,6 +2075,7 @@
   {
    "time": 4200.0,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "raikkonen",
    "overtaken": "norris",
    "type": "pit",
@@ -1853,6 +2084,7 @@
   {
    "time": 4200.0,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "raikkonen",
    "overtaken": "perez",
    "type": "pit",
@@ -1861,6 +2093,7 @@
   {
    "time": 4200.0,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "raikkonen",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -1869,6 +2102,7 @@
   {
    "time": 4200.0,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "raikkonen",
    "overtaken": "sainz",
    "type": "pit",
@@ -1877,6 +2111,7 @@
   {
    "time": 4200.0,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "raikkonen",
    "overtaken": "tsunoda",
    "type": "neutralized",
@@ -1885,6 +2120,7 @@
   {
    "time": 4200.2,
    "lap": 34,
+   "place": 0.0498,
    "overtaking": "alonso",
    "overtaken": "leclerc",
    "type": "pit",
@@ -1893,6 +2129,7 @@
   {
    "time": 4200.2,
    "lap": 34,
+   "place": 0.0498,
    "overtaking": "alonso",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -1901,6 +2138,7 @@
   {
    "time": 4200.2,
    "lap": 34,
+   "place": 0.0498,
    "overtaking": "alonso",
    "overtaken": "norris",
    "type": "pit",
@@ -1909,6 +2147,7 @@
   {
    "time": 4200.2,
    "lap": 34,
+   "place": 0.0498,
    "overtaking": "alonso",
    "overtaken": "perez",
    "type": "pit",
@@ -1917,6 +2156,7 @@
   {
    "time": 4200.2,
    "lap": 34,
+   "place": 0.0498,
    "overtaking": "alonso",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -1925,6 +2165,7 @@
   {
    "time": 4200.2,
    "lap": 34,
+   "place": 0.0498,
    "overtaking": "alonso",
    "overtaken": "sainz",
    "type": "pit",
@@ -1933,6 +2174,7 @@
   {
    "time": 4201.2,
    "lap": 33,
+   "place": 0.3704,
    "overtaking": "gasly",
    "overtaken": "ocon",
    "type": "neutralized",
@@ -1941,6 +2183,7 @@
   {
    "time": 4201.2,
    "lap": 33,
+   "place": 0.3704,
    "overtaking": "gasly",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -1949,6 +2192,7 @@
   {
    "time": 4201.4,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "gasly",
    "overtaken": "leclerc",
    "type": "pit",
@@ -1957,6 +2201,7 @@
   {
    "time": 4201.4,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "gasly",
    "overtaken": "norris",
    "type": "pit",
@@ -1965,6 +2210,7 @@
   {
    "time": 4201.4,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "gasly",
    "overtaken": "perez",
    "type": "pit",
@@ -1973,6 +2219,7 @@
   {
    "time": 4201.4,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "gasly",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -1981,6 +2228,7 @@
   {
    "time": 4201.4,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "gasly",
    "overtaken": "sainz",
    "type": "pit",
@@ -1989,6 +2237,7 @@
   {
    "time": 4203.1,
    "lap": 33,
+   "place": 0.464,
    "overtaking": "ocon",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -1997,6 +2246,7 @@
   {
    "time": 4203.1,
    "lap": 33,
+   "place": 0.4516,
    "overtaking": "vettel",
    "overtaken": "stroll",
    "type": "neutralized",
@@ -2005,6 +2255,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "ocon",
    "overtaken": "gasly",
    "type": "neutralized",
@@ -2013,6 +2264,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "ocon",
    "overtaken": "leclerc",
    "type": "pit",
@@ -2021,6 +2273,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "ocon",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2029,6 +2282,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "ocon",
    "overtaken": "norris",
    "type": "pit",
@@ -2037,6 +2291,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "ocon",
    "overtaken": "perez",
    "type": "pit",
@@ -2045,6 +2300,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "ocon",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -2053,6 +2309,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "ocon",
    "overtaken": "sainz",
    "type": "pit",
@@ -2061,6 +2318,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "vettel",
    "overtaken": "leclerc",
    "type": "pit",
@@ -2069,6 +2327,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "vettel",
    "overtaken": "norris",
    "type": "pit",
@@ -2077,6 +2336,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "vettel",
    "overtaken": "perez",
    "type": "pit",
@@ -2085,6 +2345,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "vettel",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -2093,6 +2354,7 @@
   {
    "time": 4203.3,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "vettel",
    "overtaken": "sainz",
    "type": "pit",
@@ -2101,6 +2363,7 @@
   {
    "time": 4218.3,
    "lap": 32,
+   "place": 0.3099,
    "overtaking": "mick_schumacher",
    "overtaken": "bottas",
    "type": "retirement",
@@ -2109,6 +2372,7 @@
   {
    "time": 4218.3,
    "lap": 32,
+   "place": 0.3099,
    "overtaking": "mick_schumacher",
    "overtaken": "russell",
    "type": "retirement",
@@ -2117,6 +2381,7 @@
   {
    "time": 4223.4,
    "lap": 32,
+   "place": 0.5459,
    "overtaking": "mazepin",
    "overtaken": "bottas",
    "type": "retirement",
@@ -2125,6 +2390,7 @@
   {
    "time": 4223.4,
    "lap": 32,
+   "place": 0.5459,
    "overtaking": "mazepin",
    "overtaken": "russell",
    "type": "retirement",
@@ -2133,6 +2399,7 @@
   {
    "time": 4278.7,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "leclerc",
    "overtaken": "vettel",
    "type": "pit",
@@ -2141,6 +2408,7 @@
   {
    "time": 4320.9,
    "lap": 34,
+   "place": 0.0473,
    "overtaking": "max_verstappen",
    "overtaken": "ocon",
    "type": "pit",
@@ -2149,6 +2417,7 @@
   {
    "time": 4351.5,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "leclerc",
    "overtaken": "gasly",
    "type": "pit",
@@ -2157,6 +2426,7 @@
   {
    "time": 4384.0,
    "lap": 34,
+   "place": 0.0498,
    "overtaking": "max_verstappen",
    "overtaken": "alonso",
    "type": "pit",
@@ -2165,6 +2435,7 @@
   {
    "time": 4416.2,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "stroll",
    "overtaken": "norris",
    "type": "pit",
@@ -2173,6 +2444,7 @@
   {
    "time": 4416.2,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "stroll",
    "overtaken": "perez",
    "type": "pit",
@@ -2181,6 +2453,7 @@
   {
    "time": 4416.2,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "stroll",
    "overtaken": "ricciardo",
    "type": "pit",
@@ -2189,6 +2462,7 @@
   {
    "time": 4416.2,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "stroll",
    "overtaken": "sainz",
    "type": "pit",
@@ -2197,6 +2471,7 @@
   {
    "time": 4416.2,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "stroll",
    "overtaken": "vettel",
    "type": "neutralized",
@@ -2205,6 +2480,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "alonso",
    "type": "neutralized",
@@ -2213,6 +2489,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "gasly",
    "type": "neutralized",
@@ -2221,6 +2498,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "giovinazzi",
    "type": "neutralized",
@@ -2229,6 +2507,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "hamilton",
    "type": "neutralized",
@@ -2237,6 +2516,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "leclerc",
    "type": "pit",
@@ -2245,6 +2525,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2253,6 +2534,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "ocon",
    "type": "neutralized",
@@ -2261,6 +2543,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "raikkonen",
    "type": "neutralized",
@@ -2269,6 +2552,7 @@
   {
    "time": 4416.3,
    "lap": 34,
+   "place": 0.2037,
    "overtaking": "stroll",
    "overtaken": "tsunoda",
    "type": "neutralized",
@@ -2277,6 +2561,7 @@
   {
    "time": 4514.9,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "norris",
    "overtaken": "vettel",
    "type": "pit",
@@ -2285,6 +2570,7 @@
   {
    "time": 4531.2,
    "lap": 34,
+   "place": 0.0556,
    "overtaking": "max_verstappen",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -2293,6 +2579,7 @@
   {
    "time": 4567.1,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "perez",
    "overtaken": "vettel",
    "type": "pit",
@@ -2301,6 +2588,7 @@
   {
    "time": 4573.3,
    "lap": 34,
+   "place": 0.0572,
    "overtaking": "max_verstappen",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -2309,6 +2597,7 @@
   {
    "time": 4601.5,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "norris",
    "overtaken": "gasly",
    "type": "pit",
@@ -2317,6 +2606,7 @@
   {
    "time": 4646.1,
    "lap": 34,
+   "place": 0.035,
    "overtaking": "sainz",
    "overtaken": "vettel",
    "type": "pit",
@@ -2325,6 +2615,7 @@
   {
    "time": 4651.7,
    "lap": 34,
+   "place": 0.0507,
    "overtaking": "ocon",
    "overtaken": "alonso",
    "type": "track",
@@ -2333,6 +2624,7 @@
   {
    "time": 4655.9,
    "lap": 34,
+   "place": 0.037,
    "overtaking": "perez",
    "overtaken": "gasly",
    "type": "pit",
@@ -2341,6 +2633,7 @@
   {
    "time": 4688.8,
    "lap": 34,
+   "place": 0.055,
    "overtaking": "alonso",
    "overtaken": "ocon",
    "type": "track",
@@ -2349,6 +2642,7 @@
   {
    "time": 4704.2,
    "lap": 34,
+   "place": 0.0611,
    "overtaking": "giovinazzi",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2357,6 +2651,7 @@
   {
    "time": 4704.3,
    "lap": 34,
+   "place": 0.0625,
    "overtaking": "giovinazzi",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2365,6 +2660,7 @@
   {
    "time": 4705.0,
    "lap": 34,
+   "place": 0.0397,
    "overtaking": "vettel",
    "overtaken": "gasly",
    "type": "track",
@@ -2373,6 +2669,7 @@
   {
    "time": 4705.0,
    "lap": 34,
+   "place": 0.0397,
    "overtaking": "vettel",
    "overtaken": "norris",
    "type": "pit",
@@ -2381,6 +2678,7 @@
   {
    "time": 4705.0,
    "lap": 34,
+   "place": 0.0397,
    "overtaking": "vettel",
    "overtaken": "perez",
    "type": "pit",
@@ -2389,6 +2687,7 @@
   {
    "time": 4705.0,
    "lap": 34,
+   "place": 0.0397,
    "overtaking": "vettel",
    "overtaken": "sainz",
    "type": "pit",
@@ -2397,6 +2696,7 @@
   {
    "time": 4705.2,
    "lap": 34,
+   "place": 0.0497,
    "overtaking": "vettel",
    "overtaken": "leclerc",
    "type": "pit",
@@ -2405,6 +2705,7 @@
   {
    "time": 4707.6,
    "lap": 34,
+   "place": 0.0605,
    "overtaking": "alonso",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2413,6 +2714,7 @@
   {
    "time": 4716.0,
    "lap": 34,
+   "place": 0.0635,
    "overtaking": "alonso",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2421,6 +2723,7 @@
   {
    "time": 4720.3,
    "lap": 34,
+   "place": 0.0449,
    "overtaking": "gasly",
    "overtaken": "norris",
    "type": "pit",
@@ -2429,6 +2732,7 @@
   {
    "time": 4720.3,
    "lap": 34,
+   "place": 0.0449,
    "overtaking": "gasly",
    "overtaken": "perez",
    "type": "pit",
@@ -2437,6 +2741,7 @@
   {
    "time": 4720.4,
    "lap": 34,
+   "place": 0.0583,
    "overtaking": "gasly",
    "overtaken": "leclerc",
    "type": "pit",
@@ -2445,6 +2750,7 @@
   {
    "time": 4720.5,
    "lap": 34,
+   "place": 0.0691,
    "overtaking": "gasly",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2453,6 +2759,7 @@
   {
    "time": 4720.5,
    "lap": 34,
+   "place": 0.0691,
    "overtaking": "gasly",
    "overtaken": "ocon",
    "type": "track",
@@ -2461,6 +2768,7 @@
   {
    "time": 4720.5,
    "lap": 34,
+   "place": 0.0691,
    "overtaking": "gasly",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2469,6 +2777,7 @@
   {
    "time": 4720.5,
    "lap": 34,
+   "place": 0.0691,
    "overtaking": "gasly",
    "overtaken": "vettel",
    "type": "track",
@@ -2477,6 +2786,7 @@
   {
    "time": 4724.9,
    "lap": 34,
+   "place": 0.0719,
    "overtaking": "tsunoda",
    "overtaken": "alonso",
    "type": "track",
@@ -2485,6 +2795,7 @@
   {
    "time": 4724.9,
    "lap": 34,
+   "place": 0.0719,
    "overtaking": "tsunoda",
    "overtaken": "gasly",
    "type": "track",
@@ -2493,6 +2804,7 @@
   {
    "time": 4724.9,
    "lap": 34,
+   "place": 0.0719,
    "overtaking": "tsunoda",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -2501,6 +2813,7 @@
   {
    "time": 4724.9,
    "lap": 34,
+   "place": 0.0719,
    "overtaking": "tsunoda",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2509,6 +2822,7 @@
   {
    "time": 4725.1,
    "lap": 34,
+   "place": 0.0885,
    "overtaking": "tsunoda",
    "overtaken": "stroll",
    "type": "track",
@@ -2517,6 +2831,7 @@
   {
    "time": 4730.5,
    "lap": 34,
+   "place": 0.0642,
    "overtaking": "ocon",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2525,6 +2840,7 @@
   {
    "time": 4730.7,
    "lap": 34,
+   "place": 0.0695,
    "overtaking": "ocon",
    "overtaken": "gasly",
    "type": "track",
@@ -2533,6 +2849,7 @@
   {
    "time": 4737.3,
    "lap": 34,
+   "place": 0.0658,
    "overtaking": "vettel",
    "overtaken": "max_verstappen",
    "type": "pit",
@@ -2541,6 +2858,7 @@
   {
    "time": 4737.4,
    "lap": 34,
+   "place": 0.0697,
    "overtaking": "vettel",
    "overtaken": "gasly",
    "type": "track",
@@ -2549,6 +2867,7 @@
   {
    "time": 4769.3,
    "lap": 34,
+   "place": 0.0709,
    "overtaking": "ocon",
    "overtaken": "alonso",
    "type": "track",
@@ -2557,6 +2876,7 @@
   {
    "time": 4789.1,
    "lap": 34,
+   "place": 0.0886,
    "overtaking": "stroll",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2565,6 +2885,7 @@
   {
    "time": 4809.9,
    "lap": 34,
+   "place": 0.0986,
    "overtaking": "alonso",
    "overtaken": "ocon",
    "type": "track",
@@ -2573,6 +2894,7 @@
   {
    "time": 4810.8,
    "lap": 34,
+   "place": 0.0714,
    "overtaking": "gasly",
    "overtaken": "vettel",
    "type": "track",
@@ -2581,6 +2903,7 @@
   {
    "time": 4818.8,
    "lap": 34,
+   "place": 0.2021,
    "overtaking": "giovinazzi",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2589,6 +2912,7 @@
   {
    "time": 4821.0,
    "lap": 34,
+   "place": 0.2245,
    "overtaking": "tsunoda",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -2597,6 +2921,7 @@
   {
    "time": 4829.1,
    "lap": 34,
+   "place": 0.2484,
    "overtaking": "alonso",
    "overtaken": "stroll",
    "type": "track",
@@ -2605,6 +2930,7 @@
   {
    "time": 4829.1,
    "lap": 34,
+   "place": 0.3111,
    "overtaking": "giovinazzi",
    "overtaken": "stroll",
    "type": "track",
@@ -2613,6 +2939,7 @@
   {
    "time": 4829.1,
    "lap": 34,
+   "place": 0.3628,
    "overtaking": "hamilton",
    "overtaken": "stroll",
    "type": "track",
@@ -2621,6 +2948,7 @@
   {
    "time": 4829.1,
    "lap": 34,
+   "place": 0.2336,
    "overtaking": "ocon",
    "overtaken": "stroll",
    "type": "track",
@@ -2629,6 +2957,7 @@
   {
    "time": 4829.1,
    "lap": 34,
+   "place": 0.4166,
    "overtaking": "raikkonen",
    "overtaken": "stroll",
    "type": "track",
@@ -2637,6 +2966,7 @@
   {
    "time": 4829.1,
    "lap": 34,
+   "place": 0.3397,
    "overtaking": "tsunoda",
    "overtaken": "stroll",
    "type": "track",
@@ -2645,6 +2975,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.2142,
    "overtaking": "gasly",
    "overtaken": "stroll",
    "type": "track",
@@ -2653,6 +2984,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.0505,
    "overtaking": "leclerc",
    "overtaken": "stroll",
    "type": "pit",
@@ -2661,6 +2993,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.0672,
    "overtaking": "max_verstappen",
    "overtaken": "stroll",
    "type": "pit",
@@ -2669,6 +3002,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.0424,
    "overtaking": "norris",
    "overtaken": "stroll",
    "type": "pit",
@@ -2677,6 +3011,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.041,
    "overtaking": "perez",
    "overtaken": "stroll",
    "type": "pit",
@@ -2685,6 +3020,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.032,
    "overtaking": "ricciardo",
    "overtaken": "stroll",
    "type": "pit",
@@ -2693,6 +3029,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.0391,
    "overtaking": "sainz",
    "overtaken": "stroll",
    "type": "pit",
@@ -2701,6 +3038,7 @@
   {
    "time": 4829.2,
    "lap": 34,
+   "place": 0.1701,
    "overtaking": "vettel",
    "overtaken": "stroll",
    "type": "track",
@@ -2709,6 +3047,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.3039,
    "overtaking": "alonso",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2717,6 +3056,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.2522,
    "overtaking": "gasly",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2725,6 +3065,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.3487,
    "overtaking": "giovinazzi",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2733,6 +3074,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.4036,
    "overtaking": "hamilton",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2741,6 +3083,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.0674,
    "overtaking": "max_verstappen",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -2749,6 +3092,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.2734,
    "overtaking": "ocon",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2757,6 +3101,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.375,
    "overtaking": "tsunoda",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2765,6 +3110,7 @@
   {
    "time": 4833.7,
    "lap": 34,
+   "place": 0.2079,
    "overtaking": "vettel",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2773,6 +3119,7 @@
   {
    "time": 4833.8,
    "lap": 34,
+   "place": 0.0507,
    "overtaking": "leclerc",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -2781,6 +3128,7 @@
   {
    "time": 4833.8,
    "lap": 34,
+   "place": 0.0426,
    "overtaking": "norris",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -2789,6 +3137,7 @@
   {
    "time": 4833.8,
    "lap": 34,
+   "place": 0.0412,
    "overtaking": "perez",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -2797,6 +3146,7 @@
   {
    "time": 4833.8,
    "lap": 34,
+   "place": 0.0321,
    "overtaking": "ricciardo",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -2805,6 +3155,7 @@
   {
    "time": 4833.8,
    "lap": 34,
+   "place": 0.0392,
    "overtaking": "sainz",
    "overtaken": "raikkonen",
    "type": "pit",
@@ -2813,6 +3164,7 @@
   {
    "time": 4833.9,
    "lap": 33,
+   "place": 0.5282,
    "overtaking": "stroll",
    "overtaken": "raikkonen",
    "type": "track",
@@ -2821,6 +3173,7 @@
   {
    "time": 4840.7,
    "lap": 33,
+   "place": 0.2019,
    "overtaking": "mazepin",
    "overtaken": "mick_schumacher",
    "type": "track",
@@ -2829,6 +3182,7 @@
   {
    "time": 4841.0,
    "lap": 34,
+   "place": 0.3615,
    "overtaking": "alonso",
    "overtaken": "hamilton",
    "type": "track",
@@ -2837,6 +3191,7 @@
   {
    "time": 4841.0,
    "lap": 34,
+   "place": 0.3355,
    "overtaking": "gasly",
    "overtaken": "hamilton",
    "type": "track",
@@ -2845,6 +3200,7 @@
   {
    "time": 4841.0,
    "lap": 34,
+   "place": 0.4102,
    "overtaking": "giovinazzi",
    "overtaken": "hamilton",
    "type": "track",
@@ -2853,6 +3209,7 @@
   {
    "time": 4841.0,
    "lap": 34,
+   "place": 0.3477,
    "overtaking": "ocon",
    "overtaken": "hamilton",
    "type": "track",
@@ -2861,6 +3218,7 @@
   {
    "time": 4841.0,
    "lap": 34,
+   "place": 0.4286,
    "overtaking": "tsunoda",
    "overtaken": "hamilton",
    "type": "track",
@@ -2869,6 +3227,7 @@
   {
    "time": 4841.0,
    "lap": 34,
+   "place": 0.2904,
    "overtaking": "vettel",
    "overtaken": "hamilton",
    "type": "track",
@@ -2877,6 +3236,7 @@
   {
    "time": 4841.1,
    "lap": 34,
+   "place": 0.0509,
    "overtaking": "leclerc",
    "overtaken": "hamilton",
    "type": "pit",
@@ -2885,6 +3245,7 @@
   {
    "time": 4841.1,
    "lap": 34,
+   "place": 0.0677,
    "overtaking": "max_verstappen",
    "overtaken": "hamilton",
    "type": "pit",
@@ -2893,6 +3254,7 @@
   {
    "time": 4841.1,
    "lap": 34,
+   "place": 0.0427,
    "overtaking": "norris",
    "overtaken": "hamilton",
    "type": "pit",
@@ -2901,6 +3263,7 @@
   {
    "time": 4841.1,
    "lap": 34,
+   "place": 0.0413,
    "overtaking": "perez",
    "overtaken": "hamilton",
    "type": "pit",
@@ -2909,6 +3272,7 @@
   {
    "time": 4841.1,
    "lap": 34,
+   "place": 0.0322,
    "overtaking": "ricciardo",
    "overtaken": "hamilton",
    "type": "pit",
@@ -2917,6 +3281,7 @@
   {
    "time": 4841.1,
    "lap": 34,
+   "place": 0.0393,
    "overtaking": "sainz",
    "overtaken": "hamilton",
    "type": "pit",
@@ -2925,6 +3290,7 @@
   {
    "time": 4841.2,
    "lap": 33,
+   "place": 0.5493,
    "overtaking": "raikkonen",
    "overtaken": "hamilton",
    "type": "track",
@@ -2933,6 +3299,7 @@
   {
    "time": 4841.2,
    "lap": 33,
+   "place": 0.6156,
    "overtaking": "stroll",
    "overtaken": "hamilton",
    "type": "track",
@@ -2941,6 +3308,7 @@
   {
    "time": 4842.7,
    "lap": 33,
+   "place": 0.215,
    "overtaking": "mick_schumacher",
    "overtaken": "mazepin",
    "type": "track",
@@ -2949,6 +3317,7 @@
   {
    "time": 4844.1,
    "lap": 34,
+   "place": 0.3914,
    "overtaking": "alonso",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2957,6 +3326,7 @@
   {
    "time": 4844.1,
    "lap": 34,
+   "place": 0.3565,
    "overtaking": "gasly",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2965,6 +3335,7 @@
   {
    "time": 4844.1,
    "lap": 34,
+   "place": 0.4248,
    "overtaking": "giovinazzi",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2973,6 +3344,7 @@
   {
    "time": 4844.1,
    "lap": 34,
+   "place": 0.3721,
    "overtaking": "ocon",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2981,6 +3353,7 @@
   {
    "time": 4844.1,
    "lap": 34,
+   "place": 0.3299,
    "overtaking": "vettel",
    "overtaken": "tsunoda",
    "type": "track",
@@ -2989,6 +3362,7 @@
   {
    "time": 4844.2,
    "lap": 34,
+   "place": 0.051,
    "overtaking": "leclerc",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -2997,6 +3371,7 @@
   {
    "time": 4844.2,
    "lap": 34,
+   "place": 0.0678,
    "overtaking": "max_verstappen",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -3005,6 +3380,7 @@
   {
    "time": 4844.2,
    "lap": 34,
+   "place": 0.0428,
    "overtaking": "norris",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -3013,6 +3389,7 @@
   {
    "time": 4844.2,
    "lap": 34,
+   "place": 0.0414,
    "overtaking": "perez",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -3021,6 +3398,7 @@
   {
    "time": 4844.2,
    "lap": 34,
+   "place": 0.0323,
    "overtaking": "ricciardo",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -3029,6 +3407,7 @@
   {
    "time": 4844.2,
    "lap": 34,
+   "place": 0.0394,
    "overtaking": "sainz",
    "overtaken": "tsunoda",
    "type": "pit",
@@ -3037,6 +3416,7 @@
   {
    "time": 4844.3,
    "lap": 33,
+   "place": 0.5103,
    "overtaking": "hamilton",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3045,6 +3425,7 @@
   {
    "time": 4844.3,
    "lap": 33,
+   "place": 0.5862,
    "overtaking": "raikkonen",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3053,6 +3434,7 @@
   {
    "time": 4844.3,
    "lap": 33,
+   "place": 0.6425,
    "overtaking": "stroll",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3061,6 +3443,7 @@
   {
    "time": 4847.9,
    "lap": 34,
+   "place": 0.4129,
    "overtaking": "alonso",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3069,6 +3452,7 @@
   {
    "time": 4847.9,
    "lap": 34,
+   "place": 0.3922,
    "overtaking": "gasly",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3077,6 +3461,7 @@
   {
    "time": 4847.9,
    "lap": 34,
+   "place": 0.4032,
    "overtaking": "ocon",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3085,6 +3470,7 @@
   {
    "time": 4847.9,
    "lap": 34,
+   "place": 0.3631,
    "overtaking": "vettel",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3093,6 +3479,7 @@
   {
    "time": 4848.0,
    "lap": 34,
+   "place": 0.0511,
    "overtaking": "leclerc",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3101,6 +3488,7 @@
   {
    "time": 4848.0,
    "lap": 34,
+   "place": 0.0679,
    "overtaking": "max_verstappen",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3109,6 +3497,7 @@
   {
    "time": 4848.0,
    "lap": 34,
+   "place": 0.0429,
    "overtaking": "norris",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3117,6 +3506,7 @@
   {
    "time": 4848.0,
    "lap": 34,
+   "place": 0.0415,
    "overtaking": "perez",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3125,6 +3515,7 @@
   {
    "time": 4848.0,
    "lap": 34,
+   "place": 0.0323,
    "overtaking": "ricciardo",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3133,6 +3524,7 @@
   {
    "time": 4848.0,
    "lap": 34,
+   "place": 0.0395,
    "overtaking": "sainz",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3141,6 +3533,7 @@
   {
    "time": 4848.1,
    "lap": 33,
+   "place": 0.5499,
    "overtaking": "hamilton",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3149,6 +3542,7 @@
   {
    "time": 4848.1,
    "lap": 33,
+   "place": 0.6332,
    "overtaking": "raikkonen",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3157,6 +3551,7 @@
   {
    "time": 4848.1,
    "lap": 33,
+   "place": 0.6798,
    "overtaking": "stroll",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3165,6 +3560,7 @@
   {
    "time": 4848.1,
    "lap": 33,
+   "place": 0.5194,
    "overtaking": "tsunoda",
    "overtaken": "giovinazzi",
    "type": "track",
@@ -3173,6 +3569,7 @@
   {
    "time": 4853.2,
    "lap": 34,
+   "place": 0.4217,
    "overtaking": "gasly",
    "overtaken": "alonso",
    "type": "track",
@@ -3181,6 +3578,7 @@
   {
    "time": 4853.2,
    "lap": 34,
+   "place": 0.4402,
    "overtaking": "ocon",
    "overtaken": "alonso",
    "type": "track",
@@ -3189,6 +3587,7 @@
   {
    "time": 4853.2,
    "lap": 34,
+   "place": 0.4096,
    "overtaking": "vettel",
    "overtaken": "alonso",
    "type": "track",
@@ -3197,6 +3596,7 @@
   {
    "time": 4853.3,
    "lap": 34,
+   "place": 0.0512,
    "overtaking": "leclerc",
    "overtaken": "alonso",
    "type": "pit",
@@ -3205,6 +3605,7 @@
   {
    "time": 4853.3,
    "lap": 34,
+   "place": 0.0682,
    "overtaking": "max_verstappen",
    "overtaken": "alonso",
    "type": "pit",
@@ -3213,6 +3614,7 @@
   {
    "time": 4853.3,
    "lap": 34,
+   "place": 0.043,
    "overtaking": "norris",
    "overtaken": "alonso",
    "type": "pit",
@@ -3221,6 +3623,7 @@
   {
    "time": 4853.3,
    "lap": 34,
+   "place": 0.0416,
    "overtaking": "perez",
    "overtaken": "alonso",
    "type": "pit",
@@ -3229,6 +3632,7 @@
   {
    "time": 4853.3,
    "lap": 34,
+   "place": 0.0324,
    "overtaking": "ricciardo",
    "overtaken": "alonso",
    "type": "pit",
@@ -3237,6 +3641,7 @@
   {
    "time": 4853.3,
    "lap": 34,
+   "place": 0.0396,
    "overtaking": "sainz",
    "overtaken": "alonso",
    "type": "pit",
@@ -3245,6 +3650,7 @@
   {
    "time": 4853.3,
    "lap": 33,
+   "place": 0.7381,
    "overtaking": "stroll",
    "overtaken": "alonso",
    "type": "track",
@@ -3253,6 +3659,7 @@
   {
    "time": 4853.4,
    "lap": 33,
+   "place": 0.5311,
    "overtaking": "giovinazzi",
    "overtaken": "alonso",
    "type": "track",
@@ -3261,6 +3668,7 @@
   {
    "time": 4853.4,
    "lap": 33,
+   "place": 0.6182,
    "overtaking": "hamilton",
    "overtaken": "alonso",
    "type": "track",
@@ -3269,6 +3677,7 @@
   {
    "time": 4853.4,
    "lap": 33,
+   "place": 0.6808,
    "overtaking": "raikkonen",
    "overtaken": "alonso",
    "type": "track",
@@ -3277,6 +3686,7 @@
   {
    "time": 4853.4,
    "lap": 33,
+   "place": 0.5733,
    "overtaking": "tsunoda",
    "overtaken": "alonso",
    "type": "track",
@@ -3285,6 +3695,7 @@
   {
    "time": 4854.6,
    "lap": 34,
+   "place": 0.4332,
    "overtaking": "gasly",
    "overtaken": "ocon",
    "type": "track",
@@ -3293,6 +3704,7 @@
   {
    "time": 4854.6,
    "lap": 34,
+   "place": 0.4176,
    "overtaking": "vettel",
    "overtaken": "ocon",
    "type": "track",
@@ -3301,6 +3713,7 @@
   {
    "time": 4854.7,
    "lap": 34,
+   "place": 0.0513,
    "overtaking": "leclerc",
    "overtaken": "ocon",
    "type": "pit",
@@ -3309,6 +3722,7 @@
   {
    "time": 4854.7,
    "lap": 34,
+   "place": 0.0682,
    "overtaking": "max_verstappen",
    "overtaken": "ocon",
    "type": "pit",
@@ -3317,6 +3731,7 @@
   {
    "time": 4854.7,
    "lap": 34,
+   "place": 0.0431,
    "overtaking": "norris",
    "overtaken": "ocon",
    "type": "pit",
@@ -3325,6 +3740,7 @@
   {
    "time": 4854.7,
    "lap": 34,
+   "place": 0.0416,
    "overtaking": "perez",
    "overtaken": "ocon",
    "type": "pit",
@@ -3333,6 +3749,7 @@
   {
    "time": 4854.7,
    "lap": 34,
+   "place": 0.0325,
    "overtaking": "ricciardo",
    "overtaken": "ocon",
    "type": "pit",
@@ -3341,6 +3758,7 @@
   {
    "time": 4854.7,
    "lap": 34,
+   "place": 0.0396,
    "overtaking": "sainz",
    "overtaken": "ocon",
    "type": "pit",
@@ -3349,6 +3767,7 @@
   {
    "time": 4854.8,
    "lap": 33,
+   "place": 0.481,
    "overtaking": "alonso",
    "overtaken": "ocon",
    "type": "track",
@@ -3357,6 +3776,7 @@
   {
    "time": 4854.8,
    "lap": 33,
+   "place": 0.5423,
    "overtaking": "giovinazzi",
    "overtaken": "ocon",
    "type": "track",
@@ -3365,6 +3785,7 @@
   {
    "time": 4854.8,
    "lap": 33,
+   "place": 0.6318,
    "overtaking": "hamilton",
    "overtaken": "ocon",
    "type": "track",
@@ -3373,6 +3794,7 @@
   {
    "time": 4854.8,
    "lap": 33,
+   "place": 0.6964,
    "overtaking": "raikkonen",
    "overtaken": "ocon",
    "type": "track",
@@ -3381,6 +3803,7 @@
   {
    "time": 4854.8,
    "lap": 33,
+   "place": 0.7464,
    "overtaking": "stroll",
    "overtaken": "ocon",
    "type": "track",
@@ -3389,6 +3812,7 @@
   {
    "time": 4854.8,
    "lap": 33,
+   "place": 0.5917,
    "overtaking": "tsunoda",
    "overtaken": "ocon",
    "type": "track",
@@ -3397,6 +3821,7 @@
   {
    "time": 4856.8,
    "lap": 34,
+   "place": 0.4241,
    "overtaking": "vettel",
    "overtaken": "gasly",
    "type": "track",
@@ -3405,6 +3830,7 @@
   {
    "time": 4856.9,
    "lap": 34,
+   "place": 0.0513,
    "overtaking": "leclerc",
    "overtaken": "gasly",
    "type": "pit",
@@ -3413,6 +3839,7 @@
   {
    "time": 4856.9,
    "lap": 34,
+   "place": 0.0683,
    "overtaking": "max_verstappen",
    "overtaken": "gasly",
    "type": "pit",
@@ -3421,6 +3848,7 @@
   {
    "time": 4856.9,
    "lap": 34,
+   "place": 0.0431,
    "overtaking": "norris",
    "overtaken": "gasly",
    "type": "pit",
@@ -3429,6 +3857,7 @@
   {
    "time": 4856.9,
    "lap": 34,
+   "place": 0.0417,
    "overtaking": "perez",
    "overtaken": "gasly",
    "type": "pit",
@@ -3437,6 +3866,7 @@
   {
    "time": 4856.9,
    "lap": 34,
+   "place": 0.0325,
    "overtaking": "ricciardo",
    "overtaken": "gasly",
    "type": "pit",
@@ -3445,6 +3875,7 @@
   {
    "time": 4856.9,
    "lap": 34,
+   "place": 0.0397,
    "overtaking": "sainz",
    "overtaken": "gasly",
    "type": "pit",
@@ -3453,6 +3884,7 @@
   {
    "time": 4857.0,
    "lap": 33,
+   "place": 0.5129,
    "overtaking": "alonso",
    "overtaken": "gasly",
    "type": "track",
@@ -3461,6 +3893,7 @@
   {
    "time": 4857.0,
    "lap": 33,
+   "place": 0.5668,
    "overtaking": "giovinazzi",
    "overtaken": "gasly",
    "type": "track",
@@ -3469,6 +3902,7 @@
   {
    "time": 4857.0,
    "lap": 33,
+   "place": 0.647,
    "overtaking": "hamilton",
    "overtaken": "gasly",
    "type": "track",
@@ -3477,6 +3911,7 @@
   {
    "time": 4857.0,
    "lap": 33,
+   "place": 0.4913,
    "overtaking": "ocon",
    "overtaken": "gasly",
    "type": "track",
@@ -3485,6 +3920,7 @@
   {
    "time": 4857.0,
    "lap": 33,
+   "place": 0.7264,
    "overtaking": "raikkonen",
    "overtaken": "gasly",
    "type": "track",
@@ -3493,6 +3929,7 @@
   {
    "time": 4857.0,
    "lap": 33,
+   "place": 0.7592,
    "overtaking": "stroll",
    "overtaken": "gasly",
    "type": "track",
@@ -3501,6 +3938,7 @@
   {
    "time": 4857.0,
    "lap": 33,
+   "place": 0.6176,
    "overtaking": "tsunoda",
    "overtaken": "gasly",
    "type": "track",
@@ -3509,6 +3947,7 @@
   {
    "time": 4863.4,
    "lap": 34,
+   "place": 0.0515,
    "overtaking": "leclerc",
    "overtaken": "vettel",
    "type": "pit",
@@ -3517,6 +3956,7 @@
   {
    "time": 4863.4,
    "lap": 34,
+   "place": 0.0685,
    "overtaking": "max_verstappen",
    "overtaken": "vettel",
    "type": "pit",
@@ -3525,6 +3965,7 @@
   {
    "time": 4863.4,
    "lap": 34,
+   "place": 0.0433,
    "overtaking": "norris",
    "overtaken": "vettel",
    "type": "pit",
@@ -3533,6 +3974,7 @@
   {
    "time": 4863.4,
    "lap": 34,
+   "place": 0.0418,
    "overtaking": "perez",
    "overtaken": "vettel",
    "type": "pit",
@@ -3541,6 +3983,7 @@
   {
    "time": 4863.4,
    "lap": 34,
+   "place": 0.0326,
    "overtaking": "ricciardo",
    "overtaken": "vettel",
    "type": "pit",
@@ -3549,6 +3992,7 @@
   {
    "time": 4863.4,
    "lap": 34,
+   "place": 0.0398,
    "overtaking": "sainz",
    "overtaken": "vettel",
    "type": "pit",
@@ -3557,6 +4001,7 @@
   {
    "time": 4863.4,
    "lap": 33,
+   "place": 0.842,
    "overtaking": "stroll",
    "overtaken": "vettel",
    "type": "track",
@@ -3565,6 +4010,7 @@
   {
    "time": 4863.5,
    "lap": 33,
+   "place": 0.5769,
    "overtaking": "alonso",
    "overtaken": "vettel",
    "type": "track",
@@ -3573,6 +4019,7 @@
   {
    "time": 4863.5,
    "lap": 33,
+   "place": 0.5363,
    "overtaking": "gasly",
    "overtaken": "vettel",
    "type": "track",
@@ -3581,6 +4028,7 @@
   {
    "time": 4863.5,
    "lap": 33,
+   "place": 0.6383,
    "overtaking": "giovinazzi",
    "overtaken": "vettel",
    "type": "track",
@@ -3589,6 +4037,7 @@
   {
    "time": 4863.5,
    "lap": 33,
+   "place": 0.7248,
    "overtaking": "hamilton",
    "overtaken": "vettel",
    "type": "track",
@@ -3597,6 +4046,7 @@
   {
    "time": 4863.5,
    "lap": 33,
+   "place": 0.5594,
    "overtaking": "ocon",
    "overtaken": "vettel",
    "type": "track",
@@ -3605,6 +4055,7 @@
   {
    "time": 4863.5,
    "lap": 33,
+   "place": 0.7748,
    "overtaking": "raikkonen",
    "overtaken": "vettel",
    "type": "track",
@@ -3613,6 +4064,7 @@
   {
    "time": 4863.5,
    "lap": 33,
+   "place": 0.6744,
    "overtaking": "tsunoda",
    "overtaken": "vettel",
    "type": "track",
@@ -3621,6 +4073,7 @@
   {
    "time": 4865.5,
    "lap": 33,
+   "place": 0.4126,
    "overtaking": "mazepin",
    "overtaken": "mick_schumacher",
    "type": "track",
@@ -3629,6 +4082,7 @@
   {
    "time": 4870.2,
    "lap": 32,
+   "place": 0.5203,
    "overtaking": "mick_schumacher",
    "overtaken": "mazepin",
    "type": "track",
@@ -3637,6 +4091,7 @@
   {
    "time": 4971.5,
    "lap": 34,
+   "place": 0.2175,
    "overtaking": "hamilton",
    "overtaken": "raikkonen",
    "type": "track",
@@ -3645,6 +4100,7 @@
   {
    "time": 4973.8,
    "lap": 34,
+   "place": 0.219,
    "overtaking": "tsunoda",
    "overtaken": "raikkonen",
    "type": "track",
@@ -3653,6 +4109,7 @@
   {
    "time": 5079.6,
    "lap": 35,
+   "place": 0.0803,
    "overtaking": "norris",
    "overtaken": "leclerc",
    "type": "track",
@@ -3661,6 +4118,7 @@
   {
    "time": 5082.5,
    "lap": 35,
+   "place": 0.0643,
    "overtaking": "gasly",
    "overtaken": "ocon",
    "type": "track",
@@ -3669,6 +4127,7 @@
   {
    "time": 5084.9,
    "lap": 35,
+   "place": 0.1049,
    "overtaking": "vettel",
    "overtaken": "ocon",
    "type": "track",
@@ -3677,6 +4136,7 @@
   {
    "time": 5087.3,
    "lap": 35,
+   "place": 0.1798,
    "overtaking": "tsunoda",
    "overtaken": "hamilton",
    "type": "track",
@@ -3685,6 +4145,7 @@
   {
    "time": 5087.4,
    "lap": 35,
+   "place": 0.1489,
    "overtaking": "ocon",
    "overtaken": "vettel",
    "type": "track",
@@ -3693,6 +4154,7 @@
   {
    "time": 5087.5,
    "lap": 35,
+   "place": 0.1521,
    "overtaking": "ocon",
    "overtaken": "gasly",
    "type": "track",
@@ -3701,6 +4163,7 @@
   {
    "time": 5089.8,
    "lap": 35,
+   "place": 0.1847,
    "overtaking": "gasly",
    "overtaken": "ocon",
    "type": "track",
@@ -3709,6 +4172,7 @@
   {
    "time": 5092.4,
    "lap": 35,
+   "place": 0.2121,
    "overtaking": "hamilton",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3717,6 +4181,7 @@
   {
    "time": 5092.9,
    "lap": 35,
+   "place": 0.2125,
    "overtaking": "raikkonen",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3725,6 +4190,7 @@
   {
    "time": 5093.3,
    "lap": 35,
+   "place": 0.2127,
    "overtaking": "giovinazzi",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3733,6 +4199,7 @@
   {
    "time": 5093.9,
    "lap": 35,
+   "place": 0.2131,
    "overtaking": "alonso",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3741,6 +4208,7 @@
   {
    "time": 5094.0,
    "lap": 35,
+   "place": 0.2129,
    "overtaking": "gasly",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3749,6 +4217,7 @@
   {
    "time": 5094.1,
    "lap": 35,
+   "place": 0.2123,
    "overtaking": "ocon",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3757,6 +4226,7 @@
   {
    "time": 5094.3,
    "lap": 35,
+   "place": 0.2127,
    "overtaking": "vettel",
    "overtaken": "tsunoda",
    "type": "track",
@@ -3765,6 +4235,7 @@
   {
    "time": 5348.9,
    "lap": 38,
+   "place": 0.3551,
    "overtaking": "sainz",
    "overtaken": "perez",
    "type": "track",
@@ -3773,6 +4244,7 @@
   {
    "time": 5351.1,
    "lap": 38,
+   "place": 0.3561,
    "overtaking": "ricciardo",
    "overtaken": "perez",
    "type": "track",
@@ -3781,6 +4253,7 @@
   {
    "time": 5354.2,
    "lap": 38,
+   "place": 0.3574,
    "overtaking": "stroll",
    "overtaken": "perez",
    "type": "track",
@@ -3789,6 +4262,7 @@
   {
    "time": 5354.7,
    "lap": 38,
+   "place": 0.3578,
    "overtaking": "hamilton",
    "overtaken": "perez",
    "type": "track",
@@ -3797,6 +4271,7 @@
   {
    "time": 5357.3,
    "lap": 38,
+   "place": 0.3595,
    "overtaking": "raikkonen",
    "overtaken": "perez",
    "type": "track",
@@ -3805,6 +4280,7 @@
   {
    "time": 5358.4,
    "lap": 38,
+   "place": 0.36,
    "overtaking": "giovinazzi",
    "overtaken": "perez",
    "type": "track",
@@ -3813,6 +4289,7 @@
   {
    "time": 5359.8,
    "lap": 38,
+   "place": 0.3602,
    "overtaking": "alonso",
    "overtaken": "perez",
    "type": "track",
@@ -3821,6 +4298,7 @@
   {
    "time": 5360.3,
    "lap": 38,
+   "place": 0.3613,
    "overtaking": "gasly",
    "overtaken": "perez",
    "type": "track",
@@ -3829,6 +4307,7 @@
   {
    "time": 5361.5,
    "lap": 38,
+   "place": 0.3613,
    "overtaking": "ocon",
    "overtaken": "perez",
    "type": "track",
@@ -3837,6 +4316,7 @@
   {
    "time": 5362.4,
    "lap": 38,
+   "place": 0.3626,
    "overtaking": "vettel",
    "overtaken": "perez",
    "type": "track",
@@ -3845,6 +4325,7 @@
   {
    "time": 5419.4,
    "lap": 39,
+   "place": 0.1619,
    "overtaking": "hamilton",
    "overtaken": "stroll",
    "type": "track",
@@ -3853,6 +4334,7 @@
   {
    "time": 5505.9,
    "lap": 40,
+   "place": 0.1514,
    "overtaking": "gasly",
    "overtaken": "alonso",
    "type": "track",
@@ -3861,6 +4343,7 @@
   {
    "time": 5578.4,
    "lap": 40,
+   "place": 0.9951,
    "overtaking": "gasly",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3869,6 +4352,7 @@
   {
    "time": 5580.5,
    "lap": 41,
+   "place": 0.002,
    "overtaking": "alonso",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3877,6 +4361,7 @@
   {
    "time": 5581.4,
    "lap": 41,
+   "place": 0.0081,
    "overtaking": "ocon",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3885,6 +4370,7 @@
   {
    "time": 5582.1,
    "lap": 41,
+   "place": 0.0102,
    "overtaking": "vettel",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3893,6 +4379,7 @@
   {
    "time": 5588.9,
    "lap": 41,
+   "place": 0.144,
    "overtaking": "ocon",
    "overtaken": "alonso",
    "type": "track",
@@ -3901,6 +4388,7 @@
   {
    "time": 5588.9,
    "lap": 41,
+   "place": 0.0404,
    "overtaking": "perez",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3909,6 +4397,7 @@
   {
    "time": 5596.1,
    "lap": 41,
+   "place": 0.0562,
    "overtaking": "tsunoda",
    "overtaken": "giovinazzi",
    "type": "pit",
@@ -3917,6 +4406,7 @@
   {
    "time": 5657.9,
    "lap": 42,
+   "place": 0.1754,
    "overtaking": "hamilton",
    "overtaken": "ricciardo",
    "type": "track",
@@ -3925,6 +4415,7 @@
   {
    "time": 5987.3,
    "lap": 46,
+   "place": 0.159,
    "overtaking": "gasly",
    "overtaken": "raikkonen",
    "type": "track",
@@ -3933,6 +4424,7 @@
   {
    "time": 6077.2,
    "lap": 47,
+   "place": 0.175,
    "overtaking": "perez",
    "overtaken": "vettel",
    "type": "track",
@@ -3941,6 +4433,7 @@
   {
    "time": 6083.3,
    "lap": 47,
+   "place": 0.2277,
    "overtaking": "vettel",
    "overtaken": "perez",
    "type": "track",
@@ -3949,6 +4442,7 @@
   {
    "time": 6159.1,
    "lap": 48,
+   "place": 0.171,
    "overtaking": "perez",
    "overtaken": "vettel",
    "type": "track",
@@ -3957,6 +4451,7 @@
   {
    "time": 6285.8,
    "lap": 50,
+   "place": 0.1495,
    "overtaking": "hamilton",
    "overtaken": "sainz",
    "type": "track",
@@ -3965,6 +4460,7 @@
   {
    "time": 6481.4,
    "lap": 52,
+   "place": 0.1483,
    "overtaking": "tsunoda",
    "overtaken": "vettel",
    "type": "track",
@@ -3973,6 +4469,7 @@
   {
    "time": 6677.6,
    "lap": 55,
+   "place": 0.1208,
    "overtaking": "hamilton",
    "overtaken": "leclerc",
    "type": "track",
@@ -3981,6 +4478,7 @@
   {
    "time": 7072.2,
    "lap": 60,
+   "place": 0.1569,
    "overtaking": "hamilton",
    "overtaken": "norris",
    "type": "track",
@@ -3989,6 +4487,7 @@
   {
    "time": 7287.2,
    "lap": 62,
+   "place": 0.0075,
    "overtaking": "giovinazzi",
    "overtaken": "vettel",
    "type": "retirement",
