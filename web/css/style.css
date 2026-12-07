@@ -6,11 +6,12 @@
   --line: #e2e2e0;
   --accent: #d1291f;
   /* tyre compound colours: change them here and every chart and legend follows */
-  --tyre-soft: #da291c;
-  --tyre-medium: #ffd12e;
+  /* tyres: Wong colour-blind safe palette (Nature Methods 2011), not the official Pirelli colours */
+  --tyre-soft: #D55E00;
+  --tyre-medium: #F0E442;
   --tyre-hard: #f2f2f2;
-  --tyre-intermediate: #1b9e77;
-  --tyre-wet: #0067ad;
+  --tyre-intermediate: #009E73;
+  --tyre-wet: #0072B2;
   /* race status colours (bands in the positions chart, status lane in the gaps chart) */
   --status-start: #c9b8e6;
   --status-restart: #9f88d1;
