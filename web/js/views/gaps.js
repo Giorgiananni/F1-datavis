@@ -133,68 +133,91 @@ export function createGaps(el, pickerEl) {
         // linear scale starting at 0; behind / slower grows up from the zero line, ahead / faster hangs below it,
         // smaller scales nearest to zero. Variant of fig. 3c: a lap is drawn in every band it fits in, and a dashed
         // line marks the bands it overflows.
-        // Band k of a sign spans y in [k, k + 1] (sign +) or [-k - 1, -k] (sign -).
+        // Layout as in the paper: every scale is its own row (all rows equally tall) and a driver gets only the
+        // rows it needs: its positive scales above the zero line (largest on top), its negative ones below.
+        // Each row is a facet with y in [0, 1]: above zero the bars grow up from 0, below zero they hang from 1.
         const bars = others.filter(isBar);
         const stacks = {};
         for (const id of ids.slice(1)) {
             const vs = bars.filter((r) => r.id === id).map(val);
             stacks[id] = { 1: stackScales(vs.filter((v) => v >= 0)), [-1]: stackScales(vs.filter((v) => v < 0).map((v) => -v)) };
+            if (!stacks[id][1].length && !stacks[id][-1].length) stacks[id][1] = [1]; // no bar at all: one empty row
         }
-        // bands above and below zero: as many as the driver needing the most, at least one each
-        const NB = { [1]: Math.max(1, ...Object.values(stacks).map((st) => st[1].length)),
-                     [-1]: Math.max(1, ...Object.values(stacks).map((st) => st[-1].length)) };
-        const pieces = [], overflow = [], tipY = new Map();
+        const rowsOf = {}, keys = [];
+        ids.slice(1).forEach((id, i) => {
+            if (i) keys.push(`gap|${i}`); // empty row between two drivers
+            const pos = stacks[id][1].map((max, k) => ({ key: `${id}|1|${k}`, id, sign: 1, k, max })).reverse();
+            const neg = stacks[id][-1].map((max, k) => ({ key: `${id}|-1|${k}`, id, sign: -1, k, max }));
+            rowsOf[id] = [...pos, ...neg];
+            keys.push(...rowsOf[id].map((b) => b.key));
+        });
+        const bands = Object.values(rowsOf).flat();
+        // the row next to the zero line carries the driver's name and the zero line itself
+        const zeroRow = Object.fromEntries(ids.slice(1).map((id) => {
+            const inner = rowsOf[id].find((b) => b.sign === 1 && b.k === 0) ?? rowsOf[id].find((b) => b.sign === -1 && b.k === 0);
+            return [id, inner];
+        }));
+        const pieces = [], overflow = [];
         for (const r of bars) {
-            const v = val(r), sign = v < 0 ? -1 : 1, scales = stacks[r.id][sign];
-            scales.forEach((max, k) => {
-                if (Math.abs(v) > max) { overflow.push({ ...r, y1: sign * k, y2: sign * (k + 1) }); return; }
-                const y2 = sign * (k + Math.abs(v) / max);
-                pieces.push({ ...r, y1: sign * k, y2 });
-                if (!tipY.has(r)) tipY.set(r, y2);
+            const v = val(r), sign = v < 0 ? -1 : 1;
+            stacks[r.id][sign].forEach((max, k) => {
+                const key = `${r.id}|${sign}|${k}`;
+                if (Math.abs(v) > max) { overflow.push({ ...r, key }); return; }
+                const h = Math.abs(v) / max;
+                pieces.push({ ...r, key, sign, y1: sign > 0 ? 0 : 1, y2: sign > 0 ? h : 1 - h });
             });
         }
-        const bandLabels = ids.slice(1).flatMap((id) => [1, -1].flatMap((sign) => stacks[id][sign].map((max, k) => ({
-            id, y: sign * (k + 0.5),
-            text: sign > 0 ? `0–${fmtSec(max)} s` : `−${fmtSec(max)}–0 s`,
-        }))));
-        const BAND = NB[1] + NB[-1] > 4 ? 22 : 26;
-        const H = (ids.length - 1) * ((NB[1] + NB[-1]) * BAND + 30) + 40;
+        const perRow = (list) => list.flatMap((r) => rowsOf[r.id].map((b) => ({ ...r, key: b.key })));
+        const allRows = bands.map((b) => ({ ...b }));
+        const BAND = 24;
+        const H = keys.length * BAND + 50;
         const plot = Plot.plot({
             width: W,
             height: H,
             ...MARGIN,
+            marginTop: 20,
             x: { ...X, label: "Lap", labelAnchor: "left", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
-            y: { domain: [-NB[-1], NB[1]], axis: null },
-            fy: { domain: ids.slice(1), label: null, axis: "right", tickFormat: (id) => abbr[id], padding: 0.25 },
+            y: { domain: [0, 1], axis: null },
+            fy: { domain: keys, label: null, axis: "right", padding: 0,
+                  tickFormat: (key) => { const b = bands.find((x) => x.key === key); return b && zeroRow[b.id] === b ? abbr[b.id] : ""; } },
             color: COLOR,
             marks: [
-                Plot.frame({ fill: "#fafaf8", stroke: cssColor("--line") }), // one box per driver
+                Plot.rect(allRows, { x1: from, x2: to + 1, y1: 0, y2: 1, fy: "key", fill: "#fafaf8" }),
+                // invisible mark in the spacer rows, so Plot does not treat them as empty and repeat the x axis
+                Plot.ruleY(keys.filter((k) => k.startsWith("gap|")), { y: 0, fy: (k) => k, strokeOpacity: 0 }),
                 // laps left out: red flag / restart with their race status pattern, after the ref retired plain grey
                 ...[["RED", statusFill("Red flag")], ["RESTART", statusFill("Restart")], [null, "#f1f1ef"]].map(([why, fill]) =>
-                    Plot.rect(others.filter((r) => !isBar(r) && (why ? r.reason === why : r.reason !== "RED" && r.reason !== "RESTART")), {
-                        x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill,
+                    Plot.rect(perRow(others.filter((r) => !isBar(r) && (why ? r.reason === why : r.reason !== "RED" && r.reason !== "RESTART"))), {
+                        x1: "lap", x2: (r) => r.lap + 1, y1: 0, y2: 1, fy: "key", fill,
                     })),
-                Plot.ruleY(d3.range(-NB[-1], NB[1]).map((k) => k + 0.5), { stroke: cssColor("--line"), strokeWidth: 0.5 }),
-                Plot.ruleY(d3.range(-NB[-1], NB[1] + 1).filter((k) => k !== 0), { stroke: "#999", strokeWidth: 1 }),
+                // as in the paper (fig. 2): thin grid lines inside each row, every row delimited by bold lines
+                Plot.ruleY(allRows.flatMap((b) => [0.25, 0.5, 0.75].map((y) => ({ ...b, y }))),
+                    { y: "y", fy: "key", stroke: cssColor("--line"), strokeWidth: 0.5 }),
                 Plot.ruleX(overflow, {
-                    x: (r) => r.lap + 0.5, y1: "y1", y2: "y2", fy: "id",
-                    stroke: "#888", strokeWidth: 0.75, strokeDasharray: "2,2",
+                    x: (r) => r.lap + 0.5, y1: 0, y2: 1, fy: "key",
+                    stroke: "#555", strokeWidth: 1.2, strokeDasharray: "3,2",
                 }),
+                // behind / slower = solid tyre colour, ahead / faster = the same colour lighter
                 Plot.rect(pieces, {
                     x1: "lap", x2: (r) => r.lap + 1, y1: "y1", y2: "y2",
-                    fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75,
+                    fy: "key", fill: "compound", fillOpacity: (r) => (r.sign < 0 ? 0.4 : 1),
+                    stroke: "#333", strokeWidth: 0.75, strokeOpacity: (r) => (r.sign < 0 ? 0.5 : 1),
                 }),
-                Plot.ruleY([0], { stroke: "#000", strokeWidth: 1.25 }),
-                Plot.text(bandLabels, {
-                    y: "y", fy: "id", text: "text", frameAnchor: "left", textAnchor: "end", dx: -6,
-                    fontSize: 9.5, fill: cssColor("--muted"),
+                Plot.ruleY(allRows.flatMap((r) => [0, 1].map((y) => ({ ...r, y }))),
+                    { y: "y", fy: "key", stroke: "#555", strokeWidth: 1.5 }),
+                // zero line: bottom of the smallest positive row, or top of the smallest negative one
+                Plot.ruleY(Object.values(zeroRow), { y: (b) => (b.sign > 0 ? 0 : 1), fy: "key", stroke: "#000", strokeWidth: 2 }),
+                Plot.text(Object.values(zeroRow), { y: (b) => (b.sign > 0 ? 0 : 1), fy: "key", text: () => "0",
+                    frameAnchor: "left", textAnchor: "end", dx: -6, fontSize: 10, fontWeight: 700 }),
+                Plot.text(allRows, {
+                    y: 0.5, fy: "key", text: (b) => (b.sign > 0 ? `0–${fmtSec(b.max)} s` : `−${fmtSec(b.max)}–0 s`),
+                    frameAnchor: "left", textAnchor: "end", dx: -6, fontSize: 9.5, fill: cssColor("--muted"),
                 }),
-                Plot.ruleX(ownStops, {x: "lap", fy: "id", stroke: "#000", strokeWidth: 2.5}),
-                Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3"}),
-                Plot.tip([...others, ...retired], Plot.pointerX({
-                    x: (r) => r.lap + 0.5,
-                    y: (r) => tipY.get(r) ?? 0,
-                    fy: "id",
+                Plot.ruleX(perRow(ownStops), { x: "lap", fy: "key", stroke: "#000", strokeWidth: 2.5 }),
+                Plot.ruleX(allRows.flatMap((b) => refStops.map((lap) => ({ lap, key: b.key }))),
+                    { x: "lap", fy: "key", stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3" }),
+                Plot.tip(perRow([...others, ...retired]), Plot.pointerX({
+                    x: (r) => r.lap + 0.5, y: 0.5, fy: "key",
                     title: tipText,
                     maxRadius: Infinity,
                 })),
@@ -202,7 +225,8 @@ export function createGaps(el, pickerEl) {
         });
         const caption = document.createElement("div");
         caption.className = "stack-caption";
-        caption.textContent = isLap ? "Lap time vs ref · above the line slower, below faster" : "Gap to ref · above the line behind, below ahead";
+        caption.textContent = isLap ? "Lap time vs ref · solid above 0 = slower, light below 0 = faster"
+            : "Gap to ref · solid above 0 = behind, light below 0 = ahead";
         // Brush on the chart: drag over some laps to zoom in.
         const sx = plot.scale("x");
         const brush = d3.brushX()
