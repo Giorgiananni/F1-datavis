@@ -12,12 +12,16 @@ export function createFranken(el) {
     const [track, race, fr] = await Promise.all([loadTrack(), loadRace(state.year), loadFranken(state.year).catch(() => null)]);
     if (!isCurrent()) return;
     if (raf) cancelAnimationFrame(raf), (raf = null);
-    if (!fr) return el.replaceChildren(note(`No Franken-lap for ${state.year}.`));
+    if (!fr) return el.replaceChildren(note(`No combined best lap for ${state.year}.`));
 
     const byId = Object.fromEntries(race.results.map((r) => [r.DriverId, r]));
     const bg = cssColor("--bg");
     const soft = (c, mix) => { const h = d3.hsl(c); h.s *= 0.65; return d3.interpolateRgb(h.formatHex(), bg)(mix); };
     const team = (id) => byId[id]?.TeamColor ?? cssColor("--muted");
+    // near-white team colours (AlphaTauri 2020) stay white but get a light grey outline, otherwise they vanish on the card
+    const edge = "#b8b8b4";
+    const light = (id) => d3.hsl(team(id)).l > 0.9;
+    const swatch = (id, extra = "") => `style="${extra}background:${color(id)}${light(id) ? `;box-shadow:inset 0 0 0 1px ${edge}` : ""}"`;
     const color = (id) => soft(team(id), id === state.driver ? 0.05 : 0.35);
     const labelColor = (id) => { const h = d3.hsl(team(id)); h.s *= 0.7; h.l = Math.min(h.l, 0.42); return h.formatHex(); };
     const abbr = (id) => fr.drivers[id]?.abbr ?? byId[id]?.Abbreviation ?? id;
@@ -25,21 +29,17 @@ export function createFranken(el) {
     const P = fr.pieces;
     const ownerTime = P.map((p) => fr.drivers[p.owner].piece[P.indexOf(p)]);
     const sure = (j) => fr.drivers[P[j].owner].wins[j];
-    const own = Object.entries(fr.drivers).map(([id, d]) => ({ id, sum: d3.sum(d.piece) })).sort((a, b) => a.sum - b.sum);
-    const bestDriver = own[0];
 
     // ---------- headline ----------
     const head = document.createElement("div");
     head.className = "fr-kpis";
-    const kpi = (label, value, sub) => `<div class="fr-kpi"><div>${label}</div><b>${value}</b><span>${sub}</span></div>`;
+    const kpi = (label, value, sub, delta) => `<div class="fr-kpi"><div>${label}</div>` +
+      `<b>${value}${delta == null ? "" : ` <small title="to the combined best lap">${sgn(delta)} s</small>`}</b><span>${sub}</span></div>`;
+    const best = (id) => fr.drivers[id].best;
     head.innerHTML =
-      kpi("Franken-lap", fmt(fr.ideal), `90 % range ${fmt(fr.idealRange[0])} – ${fmt(fr.idealRange[1])}`) +
-      kpi("Gain from mixing drivers", `${sgn(fr.ideal - bestDriver.sum)} s`,
-        `against the best single driver (${abbr(bestDriver.id)}, mean of ${fr.top} fastest laps)`) +
-      kpi("Fastest real lap", fmt(fr.bestLap.time), `${abbr(fr.bestLap.driver)}, lap ${fr.bestLap.lap} · a single lap, not a mean`) +
-      (me ? kpi(`${abbr(me)}'s fastest lap`, fmt(fr.drivers[me].best.time),
-        me === fr.bestLap.driver ? `lap ${fr.drivers[me].best.lap} · the fastest of the race`
-          : `lap ${fr.drivers[me].best.lap} · ${sgn(fr.drivers[me].best.time - fr.bestLap.time)} s to the fastest`)
+      kpi("Combined best lap", fmt(fr.ideal), "") +
+      kpi("Fastest real lap", fmt(fr.bestLap.time), `${abbr(fr.bestLap.driver)}, lap ${fr.bestLap.lap}`, fr.bestLap.time - fr.ideal) +
+      (me ? kpi(`${abbr(me)}'s fastest lap`, fmt(best(me).time), `${abbr(me)}, lap ${best(me).lap}`, best(me).time - fr.ideal)
         : kpi("Selected driver", "–", `${abbr(state.driver)}: fewer than 10 green laps`));
 
     // ---------- controls ----------
@@ -82,6 +82,9 @@ export function createFranken(el) {
     const svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).attr("height", H);
     svg.append("path").attr("d", d3.line()(pts)).attr("fill", "none").attr("stroke", "#e4e4e1").attr("stroke-width", 20).attr("stroke-linejoin", "round");
     const hl = svg.append("path").attr("fill", "none").attr("stroke", ink).attr("stroke-opacity", 0.12).attr("stroke-width", 22).style("display", "none");
+    svg.append("g").selectAll("path").data(P.filter((p) => light(p.owner))).join("path") // grey outline under white pieces
+      .attr("d", piecePath).attr("fill", "none").attr("stroke-width", 13).attr("stroke", edge)
+      .attr("stroke-opacity", (p) => (sure(P.indexOf(p)) < SURE ? 0.35 : 1));
     const pieces = svg.append("g").selectAll("path").data(P).join("path")
       .attr("d", piecePath).attr("fill", "none").attr("stroke-width", 11)
       .attr("stroke", (p) => color(p.owner))
@@ -120,8 +123,8 @@ export function createFranken(el) {
     const owned = d3.rollups(P, (v) => v.length, (p) => p.owner).sort((a, b) => b[1] - a[1]);
     const overview = () => {
       hl.style("display", "none");
-      const rows = owned.map(([id, n]) => `<tr${id === me ? ' class="me"' : ""}><td><i style="background:${color(id)}"></i>${abbr(id)}</td><td>${n}</td>` +
-        `<td class="bar"><span style="width:${(n / owned[0][1]) * 100}%;background:${color(id)}"></span></td></tr>`).join("");
+      const rows = owned.map(([id, n]) => `<tr${id === me ? ' class="me"' : ""}><td><i ${swatch(id)}></i>${abbr(id)}</td><td>${n}</td>` +
+        `<td class="bar"><span ${swatch(id, `width:${(n / owned[0][1]) * 100}%;`)}></span></td></tr>`).join("");
       side.innerHTML = `<div class="fr-side-title">Pieces owned</div><table>${rows}</table>`;
     };
     const focus = (p, j) => {
@@ -131,7 +134,7 @@ export function createFranken(el) {
       if (me && !shown.some((r) => r.id === me)) shown.push(ranked.find((r) => r.id === me));
       const t0 = ranked[0].t;
       side.innerHTML = `<div class="fr-side-title">${p.name} <span class="fr-muted">${Math.round(p.from)}–${Math.round(p.to)} m</span></div>` +
-        `<table>${shown.map((r) => `<tr${r.id === me ? ' class="me"' : ""}><td><i style="background:${color(r.id)}"></i>${abbr(r.id)}</td>` +
+        `<table>${shown.map((r) => `<tr${r.id === me ? ' class="me"' : ""}><td><i ${swatch(r.id)}></i>${abbr(r.id)}</td>` +
           `<td>${r.t.toFixed(3)}</td><td>${r.t === t0 ? "" : "+" + (r.t - t0).toFixed(3)}</td></tr>`).join("")}</table>`;
     };
     pieces.on("pointerenter", (_, p) => focus(p, P.indexOf(p))).on("pointerleave", overview)
@@ -161,7 +164,7 @@ export function createFranken(el) {
       };
       const end = Math.max(c[c.length - 1], start[start.length - 1]);
       ghosts.selectAll("*").remove();
-      const dMe = ghosts.append("circle").attr("r", 8).attr("fill", color(me)).attr("stroke", card).attr("stroke-width", 2);
+      const dMe = ghosts.append("circle").attr("r", 8).attr("fill", color(me)).attr("stroke", light(me) ? edge : card).attr("stroke-width", 2);
       const dF = ghosts.append("circle").attr("r", 8).attr("fill", card).attr("stroke", ink).attr("stroke-width", 3);
       play.textContent = "■ Stop";
       const SPEED = 4, t0 = performance.now();
@@ -170,12 +173,12 @@ export function createFranken(el) {
         const a = at(dOf(Math.min(t, c[c.length - 1]))), b = at(fPos(Math.min(t, start[start.length - 1])));
         dMe.attr("cx", a.x).attr("cy", a.y);
         dF.attr("cx", b.x).attr("cy", b.y);
-        status.textContent = `${t.toFixed(1)} s · white = Franken car, coloured = ${abbr(me)} · ×${SPEED}`;
+        status.textContent = `${t.toFixed(1)} s · white = combined car, coloured = ${abbr(me)} · ×${SPEED}`;
         if (t < end) raf = requestAnimationFrame(step);
         else {
           raf = null;
           play.textContent = `▶ Race ${abbr(me)}'s fastest lap`;
-          status.textContent = `Finish: Franken car ${fmt(fr.ideal)} · ${abbr(me)} ${fmt(c[c.length - 1])} (lap ${fr.drivers[me].best.lap})`;
+          status.textContent = `Finish: combined car ${fmt(fr.ideal)} · ${abbr(me)} ${fmt(c[c.length - 1])} (lap ${fr.drivers[me].best.lap})`;
         }
       };
       raf = requestAnimationFrame(step);
@@ -185,9 +188,12 @@ export function createFranken(el) {
     const body = document.createElement("div");
     body.className = sideW ? "fr-body side" : "fr-body";
     const mapBox = document.createElement("div");
-    mapBox.append(svg.node(), status);
-    body.append(mapBox, side);
-    el.replaceChildren(head, ctl, body);
+    mapBox.append(ctl, svg.node(), status);
+    const right = document.createElement("div"); // lap times on top, pieces owned / piece ranking below
+    right.className = "fr-right";
+    right.append(head, side);
+    body.append(mapBox, right);
+    el.replaceChildren(body);
   });
   return update;
 }

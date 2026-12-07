@@ -65,8 +65,7 @@ export function createTrack(el, note) {
         color: { type: "linear", scheme: "viridis", domain: SPEED_DOMAIN, label: "Speed (km/h)" },
         width: 300, ticks: SPEED_TICKS,
       });
-      const [lo, hi] = d3.extent(lap.Speed);
-      note.textContent = `lap ${state.lap} · this lap ${Math.round(lo)}–${Math.round(hi)} km/h`;
+      note.textContent = "";
     } else {
       note.textContent = state.driver ? "no telemetry for this lap" : "";
     }

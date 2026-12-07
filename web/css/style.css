@@ -323,13 +323,15 @@ g[aria-label="tip"] text { font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .pit-f { transition: none; } }
 
 /* ---------- Franken-lap (overview) ---------- */
-.fr-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 10px; }
-.fr-kpi { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; }
+.fr-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 10px; }
+.fr-kpi { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .fr-kpi div, .fr-kpi span { font-size: 12px; color: var(--muted); }
 .fr-kpi b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.fr-kpi b small { font-size: 13px; font-weight: 500; color: var(--muted); }
 .fr-controls { margin-bottom: 6px; }
 .fr-body.side { display: flex; gap: 24px; align-items: flex-start; }
-.fr-body.side .fr-side { flex: none; width: 320px; border-left: 1px solid var(--line); padding-left: 16px; }
+.fr-body.side .fr-right { flex: none; width: 320px; border-left: 1px solid var(--line); padding-left: 16px; }
+.fr-body.side .fr-kpis { grid-template-columns: 1fr; margin-top: 0; margin-bottom: 22px; }
 .fr-side { font-size: 12.5px; }
 .fr-side-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 .fr-side table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
