@@ -3,8 +3,6 @@ import { loadTrack, loadRace, loadFranken } from "../data.js";
 import { setState, MAX_DRIVERS } from "../state.js";
 import { preferB } from "./telemetryStrip.js";
 
-const SURE = 0.5; 
-
 export function createFranken(el) {
   let raf = null;
 
@@ -19,16 +17,16 @@ export function createFranken(el) {
     const soft = (c, mix) => { const h = d3.hsl(c); h.s *= 0.65; return d3.interpolateRgb(h.formatHex(), bg)(mix); };
     const team = (id) => byId[id]?.TeamColor ?? cssColor("--muted");
     // near-white team colours (AlphaTauri 2020) stay white but get a light grey outline, otherwise they vanish on the card
-    const edge = "#b8b8b4";
+    const edgeOf = (id) => (id === state.driver ? "#b8b8b4" : "#dcdcd8"); // fainter outline when the white team is not selected
     const light = (id) => d3.hsl(team(id)).l > 0.9;
-    const swatch = (id, extra = "") => `style="${extra}background:${color(id)}${light(id) ? `;box-shadow:inset 0 0 0 1px ${edge}` : ""}"`;
-    const color = (id) => soft(team(id), id === state.driver ? 0.05 : 0.35);
+    const swatch = (id, extra = "") => `style="${extra}background:${color(id)}${light(id) ? `;box-shadow:inset 0 0 0 1px ${edgeOf(id)}` : ""}"`;
+    // selected driver at full colour (plus a halo on the map), everyone else faded towards the background
+    const color = (id) => (id === state.driver ? team(id) : soft(team(id), 0.5)); // selected = exact Results colour
     const labelColor = (id) => { const h = d3.hsl(team(id)); h.s *= 0.7; h.l = Math.min(h.l, 0.42); return h.formatHex(); };
     const abbr = (id) => fr.drivers[id]?.abbr ?? byId[id]?.Abbreviation ?? id;
     const me = fr.drivers[state.driver] ? state.driver : null;
     const P = fr.pieces;
     const ownerTime = P.map((p) => fr.drivers[p.owner].piece[P.indexOf(p)]);
-    const sure = (j) => fr.drivers[P[j].owner].wins[j];
 
     // ---------- headline ----------
     const head = document.createElement("div");
@@ -59,7 +57,7 @@ export function createFranken(el) {
     const full = el.clientWidth || 900;
     const sideW = full < 900 ? 0 : full >= 1400 ? 360 : 320;
     // the map takes all the width left by the side column; height is capped so big screens don't get a huge map
-    const W = full - sideW - (sideW ? 24 : 0), H = Math.min(560, Math.round(W * 0.6)), pad = 26;
+    const W = full - sideW - (sideW ? 24 : 0), H = Math.min(440, Math.round(W * 0.5)), pad = 26;
     const xs = track.outline.x, ys = track.outline.y;
     const [x0, x1] = d3.extent(xs), [y0, y1] = d3.extent(ys);
     const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
@@ -83,13 +81,14 @@ export function createFranken(el) {
     const svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).attr("height", H);
     svg.append("path").attr("d", d3.line()(pts)).attr("fill", "none").attr("stroke", "#e4e4e1").attr("stroke-width", 20).attr("stroke-linejoin", "round");
     const hl = svg.append("path").attr("fill", "none").attr("stroke", ink).attr("stroke-opacity", 0.12).attr("stroke-width", 22).style("display", "none");
+    const isMe = (p) => p.owner === state.driver;
+    svg.append("g").selectAll("path").data(P.filter(isMe)).join("path") // soft halo under the selected driver's pieces
+      .attr("d", piecePath).attr("fill", "none").attr("stroke-width", 19).attr("stroke", ink).attr("stroke-opacity", 0.18);
     svg.append("g").selectAll("path").data(P.filter((p) => light(p.owner))).join("path") // grey outline under white pieces
-      .attr("d", piecePath).attr("fill", "none").attr("stroke-width", 13).attr("stroke", edge)
-      .attr("stroke-opacity", (p) => (sure(P.indexOf(p)) < SURE ? 0.35 : 1));
+      .attr("d", piecePath).attr("fill", "none").attr("stroke-width", (p) => (isMe(p) ? 15 : 12)).attr("stroke", (p) => edgeOf(p.owner));
     const pieces = svg.append("g").selectAll("path").data(P).join("path")
-      .attr("d", piecePath).attr("fill", "none").attr("stroke-width", 11)
+      .attr("d", piecePath).attr("fill", "none").attr("stroke-width", (p) => (isMe(p) ? 13 : 11))
       .attr("stroke", (p) => color(p.owner))
-      .attr("stroke-opacity", (p, j) => (sure(j) < SURE ? 0.35 : 1))
       .style("cursor", "pointer");
     svg.append("g").selectAll("line").data(P).join("line").each(function (p) {
       const q = at(p.from);
@@ -165,7 +164,7 @@ export function createFranken(el) {
       };
       const end = Math.max(c[c.length - 1], start[start.length - 1]);
       ghosts.selectAll("*").remove();
-      const dMe = ghosts.append("circle").attr("r", 8).attr("fill", color(me)).attr("stroke", light(me) ? edge : card).attr("stroke-width", 2);
+      const dMe = ghosts.append("circle").attr("r", 8).attr("fill", color(me)).attr("stroke", light(me) ? edgeOf(me) : card).attr("stroke-width", 2);
       const dF = ghosts.append("circle").attr("r", 8).attr("fill", card).attr("stroke", ink).attr("stroke-width", 3);
       play.textContent = "■ Stop";
       const SPEED = 4, t0 = performance.now();
