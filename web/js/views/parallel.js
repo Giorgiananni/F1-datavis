@@ -7,6 +7,8 @@ import { d3, latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, loadOvertakes, validLap } from "../data.js";
 import { setState } from "../state.js";
 
+const TICK = 7; // length of the little horizontal tick lines on every axis (px)
+
 // axes, left to right; "down" = position axes where P1 is at the top,
 // "int" = whole numbers only (no 1.5 pit stops), "breaks" = broken axis (see axisBreaks below): most cars
 // spend about the same time in the pit lane and a few slow stops would squeeze them into one point
@@ -127,7 +129,7 @@ function chart({ width, rows, selected, tip, box, select }) {
       g.append("text").attr("class", "pc-axis-title").attr("y", m.top - 18).attr("text-anchor", "middle").text(a.label);
       continue;
     }
-    const axis = d3.axisLeft(y[a.key]).ticks(5).tickSize(3).tickFormat((v) => (a.down ? `P${v}` : d3.format("~g")(v)));
+    const axis = d3.axisLeft(y[a.key]).ticks(5).tickSize(TICK).tickFormat((v) => (a.down ? `P${v}` : d3.format("~g")(v)));
     if (a.int) axis.tickValues(y[a.key].ticks(5).filter(Number.isInteger));
     if (a.down) axis.tickValues([1, ...y[a.key].ticks(5).filter((v) => Number.isInteger(v) && v > 2)]); // always show P1
     g.call(axis);
@@ -250,11 +252,11 @@ function brokenScale(values, [bottom, top]) {
 function drawBrokenAxis(g, scale) {
   g.attr("class", "pc-axis pc-broken");
   const fmt = (v) => d3.format("~f")(+v.toFixed(2));
-  const label = (v, yy, dy) => g.append("text").attr("class", "pit-halo").attr("x", -7).attr("y", yy).attr("dy", dy)
+  const label = (v, yy, dy) => g.append("text").attr("class", "pit-halo").attr("x", -TICK - 3).attr("y", yy).attr("dy", dy)
     .attr("text-anchor", "end").text(fmt(v));
   // every subaxis labelled at both ends (bottom = lo, top = hi), even when two subaxes meet at the same value
   for (const s of scale.segments) {
-    g.append("path").attr("class", "domain").attr("d", `M-4,${s.y0}H0V${s.y1}H-4`);
+    g.append("path").attr("class", "domain").attr("d", `M${-TICK},${s.y0}H0V${s.y1}H${-TICK}`);
     if (s.hi === s.lo) { label(s.lo, (s.y0 + s.y1) / 2, "0.35em"); continue; }
     label(s.lo, s.y0, "0.2em");
     label(s.hi, s.y1, "0.75em");
