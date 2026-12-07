@@ -358,6 +358,8 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pc-axis .domain, .pc-axis .tick line { stroke: var(--muted); }
 .pc-axis .tick text { fill: var(--muted); font-size: 10px; }
 .pc-axis-title { fill: var(--text); font-size: 11px; font-weight: 600; }
+.pc-broken .domain { fill: none; }
+.pc-broken text:not(.pc-axis-title) { fill: var(--muted); font-size: 10px; }
 .pc-label { fill: var(--muted); font-size: 10px; cursor: pointer; outline: none; }
 .pc-label:hover, .pc-label:focus-visible { fill: var(--text); font-weight: 600; text-decoration: underline; }
 .pc-label.sel { fill: var(--pc-highlight); font-weight: 700; }

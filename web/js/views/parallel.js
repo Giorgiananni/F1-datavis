@@ -8,13 +8,13 @@ import { loadRace, loadDrivers, loadOvertakes, validLap } from "../data.js";
 import { setState } from "../state.js";
 
 // axes, left to right; "down" = position axes where P1 is at the top,
-// "int" = whole numbers only (no 1.5 pit stops), "tight" = scale ends exactly at the lowest and highest value
-// so the lines spread over the whole height (no rounding of the ends)
+// "int" = whole numbers only (no 1.5 pit stops), "breaks" = broken axis (see axisBreaks below): most cars
+// spend about the same time in the pit lane and a few slow stops would squeeze them into one point
 const AXES = [
   { key: "grid", label: "Grid", down: true, fmt: (v) => `P${v}` },
   { key: "firstStint", label: "First stint (laps)", int: true, fmt: (v) => `${v} laps` },
   { key: "stops", label: "Pit stops", int: true, fmt: (v) => `${v}` },
-  { key: "pitTime", label: "Avg pit lane (s)", tight: true, fmt: (v) => `${v.toFixed(1)} s` },
+  { key: "pitTime", label: "Avg pit lane (s)", breaks: true, fmt: (v) => `${v.toFixed(1)} s` },
   // tooltip shows the sum: places gained − places lost in pit-related position changes = net
   { key: "pitNet", label: "Pit swaps net", int: true,
     fmt: (v, r) => `${r.pitGain} − ${r.pitLoss} = ${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v)}` },
@@ -78,9 +78,10 @@ function chart({ width, rows, selected, tip, box, select }) {
   for (const a of AXES) {
     const ext = d3.extent(rows, (r) => r[a.key]);
     if (a.down) y[a.key] = d3.scaleLinear([1, d3.max(rows, (r) => r[a.key])], [m.top, height - m.bottom]);
+    else if (a.breaks) y[a.key] = brokenScale(rows.map((r) => r[a.key]).filter((v) => v != null), [height - m.bottom, m.top]);
     else {
       const scale = d3.scaleLinear(ext[0] === ext[1] ? [ext[0] - 1, ext[1] + 1] : ext, [height - m.bottom, m.top]);
-      y[a.key] = a.tight ? scale : scale.nice();
+      y[a.key] = scale.nice();
     }
   }
 
@@ -121,7 +122,12 @@ function chart({ width, rows, selected, tip, box, select }) {
   // axes and titles
   for (const a of AXES) {
     const g = svg.append("g").attr("transform", `translate(${x(a.key)},0)`);
-    const axis = d3.axisLeft(y[a.key]).ticks(5).tickSize(3).tickFormat((v) => (a.down ? `P${v}` : d3.format(a.tight ? ".1f" : "~g")(v)));
+    if (a.breaks) {
+      drawBrokenAxis(g, y[a.key]);
+      g.append("text").attr("class", "pc-axis-title").attr("y", m.top - 18).attr("text-anchor", "middle").text(a.label);
+      continue;
+    }
+    const axis = d3.axisLeft(y[a.key]).ticks(5).tickSize(3).tickFormat((v) => (a.down ? `P${v}` : d3.format("~g")(v)));
     if (a.int) axis.tickValues(y[a.key].ticks(5).filter(Number.isInteger));
     if (a.down) axis.tickValues([1, ...y[a.key].ticks(5).filter((v) => Number.isInteger(v) && v > 2)]); // always show P1
     g.call(axis);
@@ -143,4 +149,109 @@ function chart({ width, rows, selected, tip, box, select }) {
     .on("keydown", (event, r) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(r.id); } });
 
   return svg.node();
+}
+
+// ---------- broken axis: Thorsøe, Locher, Rathish & Schulz, "A Framework for Axis Breaks in Charts", VMV 2024 ----------
+// Step 1+2: number and position of the breaks by dynamic optimisation of the squared skew (sect. 3.1-3.3).
+// Step 3: data size scaling, each subaxis as tall as its share of the drivers (implied by the cost function).
+// Step 4: "nice" subaxis bounds from the candidates 10^m, 10^m/2, 10^m/5, 10^(m-1), ... (sect. 4, w = 0.9).
+// Step 5: subaxes drawn as separate segments with a gap, labelled at their bounds.
+const PHI = 0.9; // degree of fragmentation: 0 = never break, 1 = break as much as it helps
+const K_MAX = 5;
+const GAP = 16;  // px between two subaxes
+
+// Squared skew of one subaxis: points mapped linearly onto [0, 1] vs their uniform positions t / L (def. 1-3).
+function segSkew(x, a, b) {
+  const L = b - a + 1, lo = x[a], hi = x[b];
+  let c = 0;
+  for (let t = 0; t < L; t++) {
+    const p = hi === lo ? 0.5 : (x[a + t] - lo) / (hi - lo);
+    c += (p - (t + 1) / L) ** 2;
+  }
+  return c;
+}
+
+// Clusters of the sorted values, one per subaxis (algorithms 1 and 2; n is ~20, so no prefix sums needed).
+export function axisBreaks(values, phi = PHI, kMax = K_MAX) {
+  const x = [...values].sort(d3.ascending), n = x.length;
+  if (n < 3) return [x];
+  kMax = Math.min(kMax, n);
+  const D = Array.from({ length: kMax + 1 }, () => new Array(n + 1).fill(Infinity));
+  const T = Array.from({ length: kMax + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 1; i <= n; i++) D[1][i] = segSkew(x, 0, i - 1);
+  let k = 1;
+  for (let m = 2; m <= kMax; m++) {
+    for (let i = m; i <= n; i++) {
+      for (let j = m - 1; j < i; j++) {
+        const c = (j * j * D[m - 1][j] + (i - j) ** 2 * segSkew(x, j, i - 1)) / (i * i);
+        if (c < D[m][i]) { D[m][i] = c; T[m][i] = j; }
+      }
+    }
+    // stopping condition (eq. 1): stop once one more break no longer lowers the skew enough
+    if ((D[m - 1][n] - D[m][n]) / n <= (1 - phi) ** 2 + 0.001 * m) break;
+    k = m;
+  }
+  const out = [];
+  for (let row = k, col = n; row >= 1; row--) {
+    const j = row === 1 ? 0 : T[row][col];
+    out.unshift(x.slice(j, col));
+    col = j;
+  }
+  return out;
+}
+
+// Nice bound for one end of a cluster (sect. 4): simplicity (earlier candidate = simpler) vs tightness.
+function niceBound(r, side, cluster, total, min, max, w = 0.9) {
+  const len = d3.max(cluster) - d3.min(cluster) || 10 ** (Math.floor(Math.log10(Math.abs(r) || 1)) - 1);
+  const mag = Math.floor(Math.log10(len));
+  const cands = [];
+  for (let e = mag; e >= mag - 3; e--) for (const q of [1, 2, 5]) {
+    const g = 10 ** e / q;
+    cands.push(+((side === "lo" ? Math.floor(r / g) : Math.ceil(r / g)) * g).toPrecision(12));
+  }
+  let best = r, bestScore = -Infinity;
+  cands.forEach((b, j) => {
+    if (b < min || b > max) return;
+    const score = (1 - w) * (1 - j / cands.length) + w * (1 - Math.abs(b - r) / len) * (cluster.length / total);
+    if (score > bestScore) { bestScore = score; best = b; }
+  });
+  return best;
+}
+
+// value -> y for a broken axis; .segments keeps each subaxis (bounds and pixel range) for drawing it
+function brokenScale(values, [bottom, top]) {
+  const clusters = axisBreaks(values), n = values.length;
+  const avail = bottom - top - GAP * (clusters.length - 1);
+  let y = bottom, prevHi = -Infinity;
+  const segments = clusters.map((c, i) => {
+    const next = clusters[i + 1];
+    const lo = niceBound(c[0], "lo", c, n, prevHi, c[0]);
+    const hi = niceBound(c.at(-1), "hi", c, n, c.at(-1), next ? next[0] : Infinity);
+    prevHi = hi;
+    const h = avail * c.length / n;
+    const seg = { lo, hi, y0: y, y1: y - h };
+    y -= h + GAP;
+    return seg;
+  });
+  const scale = (v) => {
+    const s = segments.find((g) => v <= g.hi) ?? segments.at(-1);
+    return s.hi === s.lo ? (s.y0 + s.y1) / 2 : s.y0 + (v - s.lo) / (s.hi - s.lo) * (s.y1 - s.y0);
+  };
+  scale.segments = segments;
+  return scale;
+}
+
+function drawBrokenAxis(g, scale) {
+  g.attr("class", "pc-axis pc-broken");
+  const fmt = (v) => d3.format("~f")(+v.toFixed(2));
+  const label = (v, yy, dy) => g.append("text").attr("class", "pit-halo").attr("x", -7).attr("y", yy).attr("dy", dy)
+    .attr("text-anchor", "end").text(fmt(v));
+  scale.segments.forEach((s, i) => {
+    g.append("path").attr("class", "domain").attr("d", `M-4,${s.y0}H0V${s.y1}H-4`);
+    const prev = scale.segments[i - 1], next = scale.segments[i + 1];
+    // two subaxes meeting at the same value: one label in the gap between them
+    if (!prev || prev.hi !== s.lo) label(s.lo, s.y0, "0.2em");
+    if (next && next.lo === s.hi) label(s.hi, (s.y1 + next.y0) / 2, "0.35em");
+    else if (s.hi !== s.lo) label(s.hi, s.y1, "0.75em");
+  });
 }
