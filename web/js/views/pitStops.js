@@ -1,5 +1,5 @@
 // Pit stops (overview, selected year): pit lane time of every stop by lap.
-// The selected driver (and, if switched on, their teammate) is highlighted, the rest of the field is grey.
+// The selected driver is highlighted, the rest of the field is grey.
 // Stops slower than Y_MAX and red-flag tyre changes sit above the scale as arrows.
 // Every colour comes from css/style.css through the .pit-* classes (highlight colour: --pit-highlight).
 
@@ -13,10 +13,10 @@ import { neutralisations } from "./positions.js";
 const Y_MIN = 27, Y_MAX = 46, PX_PER_S = 15;
 const SHORT = { "Safety car": "SC", VSC: "VSC", "Red flag": "RF" };
 const BAND_CLASS = { "Safety car": "pit-band-sc", VSC: "pit-band-vsc", "Red flag": "pit-band-rf" };
-const ORDER = { f: 0, tm: 1, sel: 2 }; // drawing order: highlighted dots on top
+const ORDER = { f: 0, sel: 1 }; // drawing order: highlighted dots on top
 
 export function createPitStops(el) {
-  const options = { teammate: true, median: true }; // this view's switches, kept across redraws
+  const options = { median: true }; // this view's switches, kept across redraws
   let lastState = null;
 
   const update = latestOnly(async (state, isCurrent) => {
@@ -28,8 +28,7 @@ export function createPitStops(el) {
     const { stops, redFlag } = pitStops(drivers, info);
     const selected = state.driver;
     const team = info[selected]?.TeamName;
-    const mates = race.results.filter((r) => r.TeamName === team && r.DriverId !== selected).map((r) => r.DriverId);
-    const role = (id) => (id === selected ? "sel" : options.teammate && mates.includes(id) ? "tm" : "f");
+    const role = (id) => (id === selected ? "sel" : "f");
 
     const leaderLaps = drivers[race.results[0].DriverId].laps;
     const bands = mergeBands(neutralisations(race.trackStatus, leaderLaps));
@@ -45,7 +44,6 @@ export function createPitStops(el) {
     const head = document.createElement("div");
     head.className = "pit-head";
     head.innerHTML = `<b class="pit-who">${info[selected]?.Abbreviation ?? selected}</b> ${team ?? ""}` +
-      (options.teammate && mates.length ? ` · teammate ${mates.map((id) => info[id].Abbreviation).join(", ")}` : "") +
       ` · ${n} timed stop${n === 1 ? "" : "s"}`;
 
     el.replaceChildren(controls(options, () => update(lastState)), legend(options), head, box);
@@ -193,13 +191,11 @@ function chart({ width, race, stops, redFlag, bands, role, info, selected, optio
     const rfBand = bands.find((b) => b.name === "Red flag");
     const cx = rfBand ? x((rfBand.from + rfBand.to) / 2) : x(redFlag[0].lap);
     const mine = redFlag.find((s) => s.id === selected);
-    const mate = redFlag.find((s) => role(s.id) === "tm");
-    arrow(dots, cx, rfRow, `pit-rf-arrow ${mine ? "sel" : mate ? "tm" : ""}`, 5);
+    arrow(dots, cx, rfRow, `pit-rf-arrow ${mine ? "sel" : ""}`, 5);
     // short label: number of cars + who of the highlighted drivers was there (times in the tooltip)
     const label = dots.append("text").attr("class", "pit-halo").attr("x", cx + 10).attr("y", rfRow + 4);
     label.append("tspan").attr("class", "pit-axis-label").text(`${redFlag.length} cars`);
     if (mine) label.append("tspan").attr("class", "pit-sel-label").text(` · ${mine.abbr} ${fmt(mine.time)}`);
-    if (mate) label.append("tspan").attr("class", "pit-tm-label").text(` · ${mate.abbr} ${fmt(mate.time)}`);
     // tooltip: one short explanation, then every car's time (the selected driver in bold)
     const list = [...redFlag].sort((a, b) => b.time - a.time)
       .map((s) => (s.id === selected ? `<b>${s.abbr} ${fmt(s.time)}</b>` : `${s.abbr} ${fmt(s.time)}`)).join("<br>");
@@ -210,27 +206,26 @@ function chart({ width, race, stops, redFlag, bands, role, info, selected, optio
       .on("pointerleave", hideTip);
   }
 
-  // stops: field first, then teammate, then the selected driver on top
-  // label text: with the teammate on, both show their code (the selected one is bold via its class)
-  const labelText = (s, r) => (r === "tm" || (r === "sel" && options.teammate) ? `${s.abbr} ${fmt(s.time)}` : fmt(s.time));
+  // stops: field first, then the selected driver on top; the selected driver's dots are labelled with the time
+  const labelText = (s) => fmt(s.time);
   const labels = [];
   for (const s of [...stops].sort((a, b) => ORDER[role(a.id)] - ORDER[role(b.id)])) {
     const r = role(s.id), cx = x(s.lap);
     if (s.time > yMax) {
       arrow(dots, cx, outRow, `pit-out ${r}`).attr("data-id", s.id);
       text(dots, cx + 8, outRow + 4, r === "f" ? fmt(s.time) : labelText(s, r),
-        `pit-halo ${r === "sel" ? "pit-sel-label" : r === "tm" ? "pit-tm-label" : "pit-axis-label"}`, "start");
+        `pit-halo ${r === "sel" ? "pit-sel-label" : "pit-axis-label"}`, "start");
       hit(cx, outRow, s);
       continue;
     }
     const cy = y(s.time);
     dots.append("circle").attr("class", `pit-${r}`).attr("data-id", s.id)
-      .attr("cx", cx).attr("cy", cy).attr("r", r === "sel" ? 6 : r === "tm" ? 4.6 : 3.6);
+      .attr("cx", cx).attr("cy", cy).attr("r", r === "sel" ? 6 : 3.6);
     if (r !== "f") labels.push({ cx, cy, s, r });
     hit(cx, cy, s);
   }
 
-  // labels: the selected driver shows its time, the teammate code + time; nudged up away from each other
+  // labels: the selected driver's times, nudged up away from each other
   const placed = [];
   for (const l of labels.sort((a, b) => b.cy - a.cy)) {
     let ly = l.cy + 4;
@@ -242,7 +237,7 @@ function chart({ width, race, stops, redFlag, bands, role, info, selected, optio
     placed.push({ x: l.cx, y: ly });
     const right = l.cx < width - 110;
     text(dots, l.cx + (right ? 10 : -10), ly, labelText(l.s, l.r),
-      `pit-halo ${l.r === "sel" ? "pit-sel-label" : "pit-tm-label"}`, right ? "start" : "end");
+      "pit-halo pit-sel-label", right ? "start" : "end");
   }
   // hit areas above every label so hovering always works
   dots.selectAll(".pit-hit").raise();
@@ -258,7 +253,7 @@ function text(parent, x, y, value, cls, anchor) {
 function controls(options, redraw) {
   const box = document.createElement("div");
   box.className = "gap-picker";
-  for (const [key, label] of [["teammate", "Teammate"], ["median", "Field median"]]) {
+  for (const [key, label] of [["median", "Field median"]]) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = label;
@@ -277,7 +272,6 @@ function legend(options) {
   div.className = "pits-legend";
   div.innerHTML = [
     key('<circle class="pit-sel" r="5.5"/>', "Selected driver"),
-    options.teammate ? key('<circle class="pit-tm" r="4.3"/>', "Teammate") : "",
     key('<circle class="pit-f" r="3.5"/>', "Rest of field"),
     options.median ? key('<line class="pit-median" x1="-7" x2="7"/>', "Field median") : "",
     key(`<path class="pit-out f" d="${tri}"/>`, `Off the scale (> ${Y_MAX} s)`),

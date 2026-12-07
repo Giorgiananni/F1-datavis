@@ -33,8 +33,9 @@
   --sector-2: #0b6aa8;
   --sector-3: #033d6b;
 
-  /* pit stops chart: colour of the highlighted drivers (selected = filled dot, teammate = ring); change it here */
+  /* pit stops chart: colour of the selected driver (filled dot); change it here */
   --pit-highlight: #0072B2;
+  --pc-highlight: #0072B2;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -280,17 +281,13 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pit-median { stroke: var(--text); stroke-dasharray: 4 3; stroke-opacity: 0.6; }
 .pit-median-label { fill: var(--text); font-size: 10px; }
 .pit-f { fill: var(--muted); fill-opacity: 0.45; transition: fill-opacity 0.15s; }
-.pit-tm { fill: var(--card); stroke: var(--pit-highlight); stroke-width: 2; }
 .pit-sel { fill: var(--pit-highlight); stroke: var(--card); stroke-width: 1.5; }
 .pit-out.f { fill: var(--muted); }
-.pit-out.tm { fill: var(--card); stroke: var(--pit-highlight); stroke-width: 1.5; }
 .pit-out.sel { fill: var(--pit-highlight); }
 .pit-rf-arrow { fill: var(--card); stroke: var(--status-red); stroke-width: 1.5; }
-.pit-rf-arrow.tm { stroke: var(--pit-highlight); stroke-width: 2; }
 .pit-rf-arrow.sel { fill: var(--pit-highlight); stroke: var(--pit-highlight); }
 .pit-rf-label { fill: var(--text); font-weight: 600; }
 .pit-sel-label { fill: var(--text); font-weight: 600; }
-.pit-tm-label { fill: var(--pit-highlight); }
 /* card-coloured outline behind labels so grid and median lines never run through the text */
 .pit-halo { stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
 .pit-hit { fill: transparent; cursor: pointer; outline: none; }
@@ -325,3 +322,19 @@ g[aria-label="tip"] text { font-size: 12px; }
 .fr-muted { color: var(--muted); font-size: 12px; }
 .fr-status { min-height: 18px; }
 @media (max-width: 900px) { .fr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- parallel coordinates (views/parallel.js) ---------- */
+/* field = one muted colour in the back, selected driver = --pc-highlight on top; tooltip reuses .pit-tip */
+.pc-box { position: relative; }
+.pc-who { color: var(--pc-highlight); }
+.pc-line { stroke: var(--muted); stroke-width: 1.2; stroke-opacity: 0.18; stroke-linejoin: round; transition: stroke-opacity 0.15s; }
+.pc-line.pv { stroke: var(--text); stroke-opacity: 0.9; stroke-width: 2; }
+.pc-sel { stroke: var(--pc-highlight); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.pc-hit { stroke: transparent; stroke-width: 9; cursor: pointer; pointer-events: stroke; }
+.pc-axis .domain, .pc-axis .tick line { stroke: var(--muted); }
+.pc-axis .tick text { fill: var(--muted); font-size: 10px; }
+.pc-axis-title { fill: var(--text); font-size: 11px; font-weight: 600; }
+.pc-label { fill: var(--muted); font-size: 10px; cursor: pointer; outline: none; }
+.pc-label:hover, .pc-label:focus-visible { fill: var(--text); font-weight: 600; text-decoration: underline; }
+.pc-label.sel { fill: var(--pc-highlight); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .pc-line { transition: none; } }
