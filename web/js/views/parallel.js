@@ -158,7 +158,12 @@ function chart({ width, rows, selected, tip, box, select }) {
 // Step 5: subaxes drawn as separate segments with a gap, labelled at their bounds.
 const PHI = 0.9; // degree of fragmentation: 0 = never break, 1 = break as much as it helps
 const K_MAX = 5;
-const GAP = 16;  // px between two subaxes
+const GAP = 28;  // px between two subaxes (wide enough to read the break at a glance)
+// Our additions so a break always skips a real range of values:
+// MIN_GAP = a break may only fall between two neighbouring values at least this share of the full range apart
+// BOUND_REACH = a subaxis bound may stretch into the gap by at most this share of it, so at least half the gap is cut out
+const MIN_GAP = 0.05;
+const BOUND_REACH = 0.25;
 
 // Squared skew of one subaxis: points mapped linearly onto [0, 1] vs their uniform positions t / L (def. 1-3).
 function segSkew(x, a, b) {
@@ -176,6 +181,7 @@ export function axisBreaks(values, phi = PHI, kMax = K_MAX) {
   const x = [...values].sort(d3.ascending), n = x.length;
   if (n < 3) return [x];
   kMax = Math.min(kMax, n);
+  const minGap = MIN_GAP * (x[n - 1] - x[0]);
   const D = Array.from({ length: kMax + 1 }, () => new Array(n + 1).fill(Infinity));
   const T = Array.from({ length: kMax + 1 }, () => new Array(n + 1).fill(0));
   for (let i = 1; i <= n; i++) D[1][i] = segSkew(x, 0, i - 1);
@@ -183,6 +189,7 @@ export function axisBreaks(values, phi = PHI, kMax = K_MAX) {
   for (let m = 2; m <= kMax; m++) {
     for (let i = m; i <= n; i++) {
       for (let j = m - 1; j < i; j++) {
+        if (x[j] - x[j - 1] < minGap) continue; // no real gap between x[j - 1] and x[j]: no break here
         const c = (j * j * D[m - 1][j] + (i - j) ** 2 * segSkew(x, j, i - 1)) / (i * i);
         if (c < D[m][i]) { D[m][i] = c; T[m][i] = j; }
       }
@@ -222,12 +229,11 @@ function niceBound(r, side, cluster, total, min, max, w = 0.9) {
 function brokenScale(values, [bottom, top]) {
   const clusters = axisBreaks(values), n = values.length;
   const avail = bottom - top - GAP * (clusters.length - 1);
-  let y = bottom, prevHi = -Infinity;
+  let y = bottom;
   const segments = clusters.map((c, i) => {
-    const next = clusters[i + 1];
-    const lo = niceBound(c[0], "lo", c, n, prevHi, c[0]);
-    const hi = niceBound(c.at(-1), "hi", c, n, c.at(-1), next ? next[0] : Infinity);
-    prevHi = hi;
+    const prev = clusters[i - 1], next = clusters[i + 1];
+    const lo = niceBound(c[0], "lo", c, n, prev ? c[0] - (c[0] - prev.at(-1)) * BOUND_REACH : -Infinity, c[0]);
+    const hi = niceBound(c.at(-1), "hi", c, n, c.at(-1), next ? c.at(-1) + (next[0] - c.at(-1)) * BOUND_REACH : Infinity);
     const h = avail * c.length / n;
     const seg = { lo, hi, y0: y, y1: y - h };
     y -= h + GAP;
@@ -246,12 +252,11 @@ function drawBrokenAxis(g, scale) {
   const fmt = (v) => d3.format("~f")(+v.toFixed(2));
   const label = (v, yy, dy) => g.append("text").attr("class", "pit-halo").attr("x", -7).attr("y", yy).attr("dy", dy)
     .attr("text-anchor", "end").text(fmt(v));
-  scale.segments.forEach((s, i) => {
+  // every subaxis labelled at both ends (bottom = lo, top = hi), even when two subaxes meet at the same value
+  for (const s of scale.segments) {
     g.append("path").attr("class", "domain").attr("d", `M-4,${s.y0}H0V${s.y1}H-4`);
-    const prev = scale.segments[i - 1], next = scale.segments[i + 1];
-    // two subaxes meeting at the same value: one label in the gap between them
-    if (!prev || prev.hi !== s.lo) label(s.lo, s.y0, "0.2em");
-    if (next && next.lo === s.hi) label(s.hi, (s.y1 + next.y0) / 2, "0.35em");
-    else if (s.hi !== s.lo) label(s.hi, s.y1, "0.75em");
-  });
+    if (s.hi === s.lo) { label(s.lo, (s.y0 + s.y1) / 2, "0.35em"); continue; }
+    label(s.lo, s.y0, "0.2em");
+    label(s.hi, s.y1, "0.75em");
+  }
 }

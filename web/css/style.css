@@ -357,7 +357,8 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pc-line.pv { stroke: var(--text); stroke-opacity: 0.9; stroke-width: 2; }
 .pc-sel { stroke: var(--pc-highlight); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .pc-hit { stroke: transparent; stroke-width: 9; cursor: pointer; pointer-events: stroke; }
-.pc-axis .domain, .pc-axis .tick line { stroke: var(--muted); }
+.pc-axis .domain, .pc-axis .tick line { stroke: var(--muted); stroke-width: 1.6; }
+.pc-axis .domain { filter: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.25)); }
 .pc-axis .tick text { fill: var(--muted); font-size: 10px; }
 .pc-axis-title { fill: var(--text); font-size: 11px; font-weight: 600; }
 .pc-broken .domain { fill: none; }
