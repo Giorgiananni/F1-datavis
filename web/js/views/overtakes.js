@@ -1,4 +1,5 @@
 // Overtakes (overview, selected year): per driver, how often they passed someone (right) and got passed (left).
+// Both sides share one scale starting at the centre, so bar lengths compare directly across and between sides.
 // The thin inner bar is the difference, drawn on the side that wins.
 // Which position changes count is chosen with the buttons (default "All" = every kind; clicked again, green-flag passes on track only).
 // Colours: --ot-done / --ot-lost in css/style.css.
@@ -14,7 +15,10 @@ const TYPES = [
   ["neutralized", "SC/VSC", "position changes under safety car, VSC or red flag"],
   ["retirement", "DNF", "passing a car that had already stopped"],
 ];
-const SORTS = [["done", "Overtakes"], ["lost", "Got overtaken"], ["finish", "Finish"], ["team", "Teams"]];
+const SORTS = [["done", "Overtakes"], ["lost", "Got overtaken"], ["net", "Net"], ["finish", "Finish"], ["team", "Teams"]];
+
+// "Max Verstappen" -> "Verstappen", "Nyck de Vries" -> "de Vries": surnames read better than codes for newcomers
+const surname = (full, fallback) => (full ? full.split(" ").slice(1).join(" ") || full : fallback);
 
 export function createOvertakes(el) {
   // this view's switches, kept across redraws
@@ -33,7 +37,7 @@ export function createOvertakes(el) {
     }
 
     const info = Object.fromEntries(race.results.map((r) => [r.DriverId, r]));
-    const abbr = (id) => info[id]?.Abbreviation ?? id;
+    const name = (id) => surname(info[id]?.FullName, info[id]?.Abbreviation ?? id);
     const events = ot.overtakes.filter((o) => options.types.has(o.type));
 
     const rows = race.results.map((r) => ({ id: r.DriverId, pos: r.Position ?? 99, team: r.TeamName ?? "", done: [], lost: [] }));
@@ -42,11 +46,12 @@ export function createOvertakes(el) {
       byId[o.overtaking]?.done.push(o);
       byId[o.overtaken]?.lost.push(o);
     }
-    for (const r of rows) { r.nDone = r.done.length; r.nLost = r.lost.length; }
+    for (const r of rows) { r.nDone = r.done.length; r.nLost = r.lost.length; r.net = r.nDone - r.nLost; }
     const teamRank = new Map(d3.sort(d3.rollups(rows, (v) => d3.min(v, (r) => r.pos), (r) => r.team), (t) => t[1]).map(([t], i) => [t, i]));
     const key = {
       done: (r) => [-r.nDone, r.nLost],
       lost: (r) => [-r.nLost, r.nDone],
+      net: (r) => [-r.net, -r.nDone],
       finish: (r) => [r.pos, 0],
       team: (r) => [teamRank.get(r.team), r.pos], // teams in order of their best finisher, teammates together
     }[options.sort];
@@ -65,20 +70,21 @@ export function createOvertakes(el) {
     };
 
     const select = (id) => setState({ driver: id, lap: validLap(drivers[id], state.lap) });
-    box.append(chart({ width: el.clientWidth || 900, race, rows, selected: state.driver, info, abbr, showTip, tip, select }), tip);
+    box.append(chart({ width: el.clientWidth || 900, race, rows, selected: state.driver, info, name, showTip, tip, select }), tip);
 
-    el.replaceChildren(controls(options, redraw), legend(), box);
+    el.replaceChildren(controls(options, redraw), caption(options, events.length), legend(), box);
   });
   return update;
 }
 
-function chart({ width, race, rows, selected, info, abbr, showTip, tip, select }) {
-  const rowH = 24, top = 30, nameW = 96, gap = 6, numW = 34;
+function chart({ width, race, rows, selected, info, name, showTip, tip, select }) {
+  const rowH = 24, top = 30, nameW = 124, gap = 6, numW = 34;
   const height = top + rows.length * rowH + 6;
   const half = Math.max(120, (width - nameW) / 2 - gap - numW);
   const midL = width / 2 - nameW / 2 - gap, midR = width / 2 + nameW / 2 + gap;
   const max = d3.max(rows, (r) => Math.max(r.nDone, r.nLost)) || 1;
   const x = d3.scaleLinear([0, max], [0, half]);
+  const yTop = top - 4, yBottom = height - 4;
 
   const svg = d3.create("svg").attr("class", "ot-chart").attr("viewBox", `0 0 ${width} ${height}`)
     .attr("width", width).attr("height", height).attr("role", "img")
@@ -86,6 +92,10 @@ function chart({ width, race, rows, selected, info, abbr, showTip, tip, select }
 
   svg.append("text").attr("class", "ot-head lost").attr("x", midL).attr("y", 16).attr("text-anchor", "end").text("← got overtaken");
   svg.append("text").attr("class", "ot-head done").attr("x", midR).attr("y", 16).text("overtakes made →");
+
+  // zero lines: both bars grow outwards from here
+  svg.append("line").attr("class", "ot-zero").attr("x1", midL).attr("x2", midL).attr("y1", yTop).attr("y2", yBottom);
+  svg.append("line").attr("class", "ot-zero").attr("x1", midR).attr("x2", midR).attr("y1", yTop).attr("y2", yBottom);
 
   const g = svg.append("g").selectAll("g").data(rows).join("g")
     .attr("class", (r) => `ot-row${r.id === selected ? " sel" : ""}`)
@@ -98,20 +108,20 @@ function chart({ width, race, rows, selected, info, abbr, showTip, tip, select }
   // difference, on the side that wins
   g.append("rect").attr("class", "ot-diff")
     .attr("x", (r) => (r.nDone >= r.nLost ? midR : midL - x(r.nLost - r.nDone)))
-    .attr("y", -innerH / 2).attr("height", innerH).attr("width", (r) => x(Math.abs(r.nDone - r.nLost)));
+    .attr("y", -innerH / 2).attr("height", innerH).attr("width", (r) => x(Math.abs(r.net)));
 
   g.append("text").attr("class", "ot-num").attr("x", (r) => midL - x(r.nLost) - 5).attr("y", 4).attr("text-anchor", "end").text((r) => r.nLost);
   g.append("text").attr("class", "ot-num").attr("x", (r) => midR + x(r.nDone) + 5).attr("y", 4).text((r) => r.nDone);
 
-  // team colour right next to the name; the outline keeps white (or very light) team colours visible
-  g.append("rect").attr("class", "ot-team").attr("x", width / 2 - 22).attr("y", -5).attr("width", 10).attr("height", 10).attr("rx", 2)
+  // team colour next to the name; the outline keeps white (or very light) team colours visible
+  const nameX = width / 2 - nameW / 2 + 18;
+  g.append("rect").attr("class", "ot-team").attr("x", nameX - 15).attr("y", -5).attr("width", 10).attr("height", 10).attr("rx", 2)
     .attr("fill", (r) => info[r.id]?.TeamColor || "#999");
-  g.append("text").attr("class", "ot-name").attr("x", width / 2 - 7).attr("y", 4).attr("text-anchor", "start")
-    .text((r) => abbr(r.id));
+  g.append("text").attr("class", "ot-name").attr("x", nameX).attr("y", 4).text((r) => name(r.id));
 
   g.attr("tabindex", 0).attr("role", "button")
-    .attr("aria-label", (r) => `${abbr(r.id)}: ${r.nDone} overtakes, got overtaken ${r.nLost} times`)
-    .on("pointerenter pointermove", (event, r) => showTip(event, tipHtml(r, info)))
+    .attr("aria-label", (r) => `${info[r.id]?.FullName ?? r.id}: ${r.nDone} overtakes, got overtaken ${r.nLost} times, net ${r.net}`)
+    .on("pointerenter pointermove", (event, r) => showTip(event, tipHtml(r, info, name)))
     .on("pointerleave blur", () => { tip.hidden = true; })
     .on("click", (event, r) => { tip.hidden = true; select(r.id); })
     .on("keydown", (event, r) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); select(r.id); } });
@@ -119,9 +129,26 @@ function chart({ width, race, rows, selected, info, abbr, showTip, tip, select }
   return svg.node();
 }
 
-function tipHtml(r, info) {
-  const net = r.nDone - r.nLost;
-  return `<b>${info[r.id]?.FullName ?? r.id}</b> · net ${net > 0 ? "+" : ""}${net}`;
+// details on demand: net, and the drivers they passed / were passed by most often
+function tipHtml(r, info, name) {
+  const top3 = (list, field) => d3.sort(d3.rollups(list, (v) => v.length, (o) => o[field]), (d) => -d[1]).slice(0, 3)
+    .map(([id, n]) => `${name(id)}${n > 1 ? ` ×${n}` : ""}`).join(", ") || "nobody";
+  const net = r.net > 0 ? `+${r.net}` : `${r.net}`;
+  return `<b>${info[r.id]?.FullName ?? r.id}</b> · ${info[r.id]?.TeamName ?? ""}<br>`
+    + `made ${r.nDone} · got overtaken ${r.nLost} · net <b>${net}</b><br>`
+    + `passed most: ${top3(r.done, "overtaken")}<br>`
+    + `passed by most: ${top3(r.lost, "overtaking")}`;
+}
+
+// one line saying what is counted, so the numbers can't be read as "all position changes" by mistake
+function caption(options, total) {
+  const p = document.createElement("p");
+  p.className = "ot-note";
+  const counted = TYPES.filter(([t]) => options.types.has(t)).map(([, , what]) => what);
+  p.textContent = counted.length === 0
+    ? "Nothing selected: switch on at least one kind of position change."
+    : `Counting ${counted.join("; ")} · ${total} in total`;
+  return p;
 }
 
 // two rows of buttons: what counts, and the order of the rows
