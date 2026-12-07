@@ -302,7 +302,7 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pit-band-vsc { fill: url(#status-vsc); }
 .pit-band-label { fill: var(--text); opacity: 0.7; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; }
 .pit-grid { stroke: var(--line); }
-.pit-rowsep { stroke: var(--muted); stroke-dasharray: 2 3; stroke-opacity: 0.7; }
+.pit-core { fill: none; stroke: var(--muted); stroke-width: 1; }
 .pit-axis { stroke: var(--muted); }
 .pit-axis-label { fill: var(--muted); }
 .pit-median { stroke: var(--text); stroke-dasharray: 4 3; stroke-opacity: 0.6; }
@@ -311,9 +311,6 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pit-sel { fill: var(--pit-highlight); stroke: var(--card); stroke-width: 1.5; }
 .pit-out.f { fill: var(--muted); }
 .pit-out.sel { fill: var(--pit-highlight); }
-.pit-rf-arrow { fill: var(--card); stroke: var(--status-red); stroke-width: 1.5; }
-.pit-rf-arrow.sel { fill: var(--pit-highlight); stroke: var(--pit-highlight); }
-.pit-rf-label { fill: var(--text); font-weight: 600; }
 .pit-sel-label { fill: var(--text); font-weight: 600; }
 /* card-coloured outline behind labels so grid and median lines never run through the text */
 .pit-halo { stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; paint-order: stroke; }
