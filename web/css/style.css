@@ -57,6 +57,38 @@ header {
 }
 
 h1 { font-size: 18px; margin: 0 12px 0 0; }
+/* race status patterns (index.html): yellow lines for VSC, yellow dots for the safety car, wide red stripes for the red flag */
+.status-defs { position: absolute; }
+.st-bg-yellow { fill: var(--status-vsc); fill-opacity: 0.55; }
+.st-line-yellow { stroke: var(--status-sc); stroke-width: 2; }
+.st-dot-yellow { fill: var(--status-sc); }
+.st-bg-purple { fill: var(--status-start); fill-opacity: 0.35; }
+.st-fill-purple { fill: var(--status-restart); }
+.st-bg-red { fill: var(--status-red); fill-opacity: 0.08; }
+.st-stripe-red { fill: var(--status-red); fill-opacity: 0.6; }
+.status-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; margin-bottom: 4px; }
+.status-legend span { display: inline-flex; align-items: center; gap: 5px; }
+/* side menu: full-height panel on the left; when open the page moves right by its width */
+:root { --menu-w: 250px; }
+#menu-toggle { display: flex; align-items: center; justify-content: center; width: 34px; height: 30px; padding: 0;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); cursor: pointer; }
+#menu-toggle:hover, #menu-toggle[aria-expanded="true"] { background: #f0f0ee; }
+#menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#chart-menu { position: fixed; top: 0; bottom: 0; left: 0; z-index: 4; width: var(--menu-w); box-sizing: border-box;
+  padding: 14px 10px; overflow-y: auto; background: var(--card); border-right: 1px solid var(--line);
+  transform: translateX(-100%); transition: transform 0.2s ease; }
+body { transition: padding-left 0.2s ease; }
+footer { transition: left 0.2s ease; }
+body.menu-open { padding-left: var(--menu-w); }
+body.menu-open #chart-menu { transform: none; }
+body.menu-open footer { left: var(--menu-w); }
+.menu-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px 8px; }
+#chart-menu ul { list-style: none; margin: 0; padding: 0; }
+#chart-menu button { display: block; width: 100%; text-align: left; padding: 8px 10px; border: none; border-radius: 6px;
+  background: none; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+#chart-menu button:hover, #chart-menu button:focus-visible { background: #f0f0ee; outline: none; }
+#chart-menu button.current { background: #ececea; font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+@media (prefers-reduced-motion: reduce) { #chart-menu, body, footer { transition: none; } }
 #compare-drivers { flex-basis: 100%; }
 #compare-drivers .gap-picker { margin-bottom: 0; }
 h2 { font-size: 14px; margin: 0 0 8px; }
@@ -109,7 +141,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: #f0f0ee; }
 tbody tr.selected { background: #fbd6d2; font-weight: 600; }
-tbody tr.compared td:first-child { box-shadow: inset 3px 0 0 var(--text); }
 tbody tr.selected td:first-child { box-shadow: inset 5px 0 0 var(--accent); }
 #results tbody { user-select: none; }
 tbody tr.retired td { color: var(--muted); }
@@ -264,11 +295,9 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pit-box { position: relative; }
 .pit-chart { display: block; max-width: 100%; height: auto; overflow: visible; font-size: 11px; }
 .pit-chart text { font-variant-numeric: tabular-nums; }
-.pit-band-sc { fill: var(--status-sc); fill-opacity: 0.4; }
-.pit-band-rf { fill: var(--status-red); fill-opacity: 0.35; }
-.pit-band-vsc { fill: url(#pit-vsc-hatch); }
-.pit-hatch-bg { fill: var(--status-vsc); fill-opacity: 0.6; }
-.pit-hatch-line { stroke: var(--status-sc); stroke-width: 2.5; stroke-opacity: 0.7; }
+.pit-band-sc { fill: url(#status-sc); }
+.pit-band-rf { fill: url(#status-red); }
+.pit-band-vsc { fill: url(#status-vsc); }
 .pit-band-label { fill: var(--text); opacity: 0.7; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; }
 .pit-grid { stroke: var(--line); }
 .pit-rowsep { stroke: var(--muted); stroke-dasharray: 2 3; stroke-opacity: 0.7; }

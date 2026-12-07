@@ -37,17 +37,72 @@ const views = [
   { page: "overview", update: createDirtyAir($("dirty-air")) },
   { page: "compare", update: createGaps($("gaps"), $("compare-drivers")) },
   { page: "overview", update: createOvertakes($("overtakes")) },
-  { page: "compare", update: createGaps($("gaps")) },
   { page: "compare", update: createUnrolled($("unrolled")) },
   { page: "compare", update: createTyreCliff($("tyre-cliff")) },
   { page: "compare", update: createTelemetryStrip($("telemetry-strip")) },
 ];
+
+// Side menu: the button at the top left opens a full-height panel with the cards of the open page and pushes
+// the page to the right; a click scrolls the card under the header. Charts are redrawn at the new width.
+const menuToggle = $("menu-toggle"), chartMenu = $("chart-menu");
+const setMenu = (open) => {
+  document.body.classList.toggle("menu-open", open);
+  chartMenu.inert = !open;
+  menuToggle.setAttribute("aria-expanded", open);
+  setTimeout(redraw, 220); // after the slide
+};
+let menuItems = [];
+const cardTitle = (card) => {
+  const h2 = card.querySelector("h2").cloneNode(true);
+  h2.querySelectorAll("small, span").forEach((n) => n.remove());
+  return h2.textContent.trim();
+};
+// one line per row of the page: cards side by side share it, titles joined by a dash
+function buildMenu() {
+  const list = chartMenu.querySelector(`ul[data-page="${state.page}"]`);
+  const cards = [...document.querySelectorAll(`main section[data-page="${state.page}"]`)];
+  const rows = [];
+  for (const card of cards) {
+    const top = card.getBoundingClientRect().top, last = rows.at(-1);
+    if (last && Math.abs(last.top - top) < 2) last.cards.push(card);
+    else rows.push({ top, cards: [card] });
+  }
+  menuItems = rows.map(({ cards: row }) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: row.map(cardTitle).join(" – ") });
+    b.addEventListener("click", () => {
+      const top = row[0].getBoundingClientRect().top + window.scrollY - document.querySelector("header").offsetHeight - 12;
+      window.scrollTo({ top, behavior: "smooth" });
+    });
+    const li = document.createElement("li");
+    li.append(b);
+    return { card: row[0], b, li };
+  });
+  list.replaceChildren(...menuItems.map((m) => m.li));
+}
+menuToggle.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); menuToggle.focus(); }
+});
+// the card being read is marked in the menu
+const markCurrent = () => {
+  const line = document.querySelector("header").offsetHeight + 40;
+  const shown = menuItems.filter(({ card }) => card.offsetParent);
+  // the lowest card that has reached the header; of cards side by side, the first
+  let current = shown[0], best = -Infinity;
+  for (const m of shown) {
+    const top = m.card.getBoundingClientRect().top;
+    if (top <= line && top > best + 1) { current = m; best = top; }
+  }
+  for (const m of menuItems) m.b.classList.toggle("current", m === current);
+};
+window.addEventListener("scroll", markCurrent, { passive: true });
 
 const navButtons = [...document.querySelectorAll("#page-nav [data-goto]")];
 navButtons.forEach((b) => b.addEventListener("click", () => setState({ page: b.dataset.goto })));
 
 function showPage() {
   document.body.dataset.page = state.page;
+  requestAnimationFrame(() => { buildMenu(); markCurrent(); });
   // Comparison shows the year only, Overview the winner too
   for (const o of yearSelect.options) {
     const r = races.find((x) => x.year === Number(o.value));

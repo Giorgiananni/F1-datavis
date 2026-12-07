@@ -199,14 +199,14 @@ web/
   index.html          header (year, driver, lap selection) and one card per view
   css/style.css
   js/
-    main.js           fills the selectors, keeps the selection valid, redraws all views
+    main.js           fills the selectors, keeps the selection valid, redraws all views; menu button at the top left: a side panel listing the cards of the open page (built from their titles) that pushes the page right
     state.js          shared selection {year, driver, drivers, lap}, kept in the URL (?year=2021&driver=hamilton&drivers=hamilton,norris&lap=22)
     data.js           loads and caches the JSON files
     lib.js            D3 + Plot imports, track status colours, latestOnly helper
     views/
       track.js        track map (D3): corners, start/finish, pit lane, selected lap coloured by speed
-      results.js      results table, click a row = select driver, Ctrl/⌘+click = add/remove from the comparison
-      positions.js    positions by lap (Plot), SC / VSC / red flag bands, click = select driver and lap
+      results.js      results table, click a row = select driver
+      positions.js    positions by lap (Plot) from the grid (x = 0, pit lane starters at the back), SC / VSC / red flag bands, click = select driver and lap
       weather.js      weather of the selected lap, above the track map
       gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
       telemetryStrip.js  telemetry strip (Plot, Comparison page): fastest laps of the reference (A) and one chosen driver (B)

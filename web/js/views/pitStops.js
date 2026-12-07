@@ -123,11 +123,7 @@ function chart({ width, race, stops, redFlag, bands, role, info, selected, optio
     .attr("width", width).attr("height", height).attr("role", "img")
     .attr("aria-label", `Pit lane time of every stop in ${race.year}, by lap`);
 
-  // VSC = hatched, safety car = solid, red flag = solid red: told apart without relying on hue
-  const pat = svg.append("defs").append("pattern").attr("id", "pit-vsc-hatch").attr("width", 6).attr("height", 6)
-    .attr("patternUnits", "userSpaceOnUse").attr("patternTransform", "rotate(45)");
-  pat.append("rect").attr("class", "pit-hatch-bg").attr("width", 6).attr("height", 6);
-  pat.append("line").attr("class", "pit-hatch-line").attr("y2", 6);
+  // bands use the race status patterns of index.html (VSC lines, safety car cross-hatch, red flag stripes)
 
   // neutralisation columns over the whole height; labels drawn after so no column covers one
   const g = svg.append("g");

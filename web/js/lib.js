@@ -36,6 +36,24 @@ export function statusColors() {
   return Object.fromEntries(STATUS_ORDER.map((n) => [n, cssColor(STATUS_VARS[n])]));
 }
 
+// Fill of a race status: every status uses a pattern defined in index.html.
+const STATUS_PATTERN = {
+  Start: "url(#status-start)", Restart: "url(#status-restart)",
+  VSC: "url(#status-vsc)", "Safety car": "url(#status-sc)", "Red flag": "url(#status-red)",
+};
+export function statusFill(name) {
+  return STATUS_PATTERN[name] ?? cssColor(STATUS_VARS[name]);
+}
+
+// Legend of race statuses with the same fills as the charts.
+export function statusLegend(names) {
+  const div = document.createElement("div");
+  div.className = "status-legend";
+  div.innerHTML = names.map((n) =>
+    `<span><svg width="15" height="15"><rect x="0.5" y="0.5" width="14" height="14" fill="${statusFill(n)}" stroke="#999" stroke-width="0.5"/></svg>${n}</span>`).join("");
+  return div;
+}
+
 // Only the latest call draws: results that arrive after a newer selection are dropped.
 export function latestOnly(update) {
   let token = 0;
