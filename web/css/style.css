@@ -398,3 +398,30 @@ rect.da-followed { fill: var(--da-followed); }
 .cliff-mark-label.cliff { fill: var(--accent); }
 .cliff-mark-label.push { fill: #1a9850; }
 .cliff-mark-label.change { fill: var(--muted); }
+/* ---------- overtakes (overview) ---------- */
+/* blue = overtakes made, vermilion = got overtaken (Okabe-Ito pair, stays distinct with colour blindness) */
+:root { --ot-done: #009E73; --ot-lost: #D55E00; --ot-diff: #1d1d1f; }
+.ot-controls { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.ot-group { font-size: 12px; color: var(--muted); align-self: center; margin-right: 2px; }
+.ot-note { color: var(--muted); font-size: 13px; }
+.ot-box { position: relative; }
+.ot-chart { display: block; max-width: 100%; height: auto; font-size: 11.5px; }
+.ot-chart text { font-variant-numeric: tabular-nums; }
+.ot-head { font-size: 12px; font-weight: 600; }
+.ot-head.done { fill: var(--ot-done); }
+.ot-head.lost { fill: var(--ot-lost); }
+.ot-row { cursor: pointer; outline: none; }
+.ot-row-bg { fill: transparent; }
+.ot-row:hover .ot-row-bg, .ot-row:focus-visible .ot-row-bg { fill: #f0f0ee; }
+.ot-row.sel .ot-row-bg { fill: #fff4c2; }
+.ot-bar.done { fill: var(--ot-done); }
+.ot-bar.lost { fill: var(--ot-lost); }
+.ot-diff { fill: var(--ot-diff); }
+.ot-num { fill: var(--muted); }
+.ot-name { font-size: 12px; fill: var(--text); }
+.ot-team { stroke: #555; stroke-width: 1; }
+.ot-row.sel .ot-name { font-weight: 700; }
+.ot-key { display: inline-block; width: 12px; height: 10px; }
+.ot-key.done { background: var(--ot-done); }
+.ot-key.lost { background: var(--ot-lost); }
+.ot-key.diff { height: 3px; width: 16px; background: var(--ot-diff); }
