@@ -57,6 +57,40 @@ header {
 }
 
 h1 { font-size: 18px; margin: 0 12px 0 0; }
+/* race status patterns (index.html): yellow lines for VSC, yellow dots for the safety car, wide red stripes for the red flag */
+.status-defs { position: absolute; }
+.st-bg-yellow { fill: var(--status-vsc); fill-opacity: 0.55; }
+.st-line-yellow { stroke: var(--status-sc); stroke-width: 2; }
+.st-dot-yellow { fill: var(--status-sc); }
+.st-bg-purple { fill: var(--status-start); fill-opacity: 0.35; }
+.st-fill-purple { fill: var(--status-restart); }
+.st-bg-red { fill: var(--status-red); fill-opacity: 0.08; }
+.st-stripe-red { fill: var(--status-red); fill-opacity: 0.6; }
+.status-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; margin-bottom: 4px; }
+.status-legend span { display: inline-flex; align-items: center; gap: 5px; }
+/* side menu: full-height panel on the left; when open the page moves right by its width */
+:root { --menu-w: 250px; }
+#menu-toggle { display: flex; align-items: center; justify-content: center; width: 34px; height: 30px; padding: 0;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--text); cursor: pointer; }
+#menu-toggle:hover, #menu-toggle[aria-expanded="true"] { background: #f0f0ee; }
+#menu-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#chart-menu { position: fixed; top: 0; bottom: 0; left: 0; z-index: 4; width: var(--menu-w); box-sizing: border-box;
+  padding: 14px 10px; overflow-y: auto; background: var(--card); border-right: 1px solid var(--line);
+  transform: translateX(-100%); transition: transform 0.2s ease; }
+body { transition: padding-left 0.2s ease; }
+footer { transition: left 0.2s ease; }
+body.menu-open { padding-left: var(--menu-w); }
+body.menu-open #chart-menu { transform: none; }
+body.menu-open footer { left: var(--menu-w); }
+.menu-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 4px 10px 8px; }
+#chart-menu ul { list-style: none; margin: 0; padding: 0; }
+#chart-menu button { display: block; width: 100%; text-align: left; padding: 8px 10px; border: none; border-radius: 6px;
+  background: none; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+#chart-menu button:hover, #chart-menu button:focus-visible { background: #f0f0ee; outline: none; }
+#chart-menu button.current { background: #ececea; font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+@media (prefers-reduced-motion: reduce) { #chart-menu, body, footer { transition: none; } }
+#compare-drivers { flex-basis: 100%; }
+#compare-drivers .gap-picker { margin-bottom: 0; }
 h2 { font-size: 14px; margin: 0 0 8px; }
 h2 small { font-weight: normal; color: var(--muted); margin-left: 6px; }
 
@@ -107,7 +141,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr { cursor: pointer; }
 tbody tr:hover { background: #f0f0ee; }
 tbody tr.selected { background: #fbd6d2; font-weight: 600; }
-tbody tr.compared td:first-child { box-shadow: inset 3px 0 0 var(--text); }
 tbody tr.selected td:first-child { box-shadow: inset 5px 0 0 var(--accent); }
 #results tbody { user-select: none; }
 tbody tr.retired td { color: var(--muted); }
@@ -251,12 +284,6 @@ g[aria-label="tip"] text { font-size: 12px; }
 .unrolled-body > figure { margin: 0; flex: 1 1 0; min-width: 420px; }
 .unrolled-rail { width: 220px; flex: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
 
-.degr-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px 20px; margin: 6px 0 8px; }
-.degr-panel { min-width: 0; }
-.degr-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
-.degr-title i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); }
-.degr-labels { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.degr-labels b { color: var(--text); }
 /* ---------- pit stops chart (overview, selected year) ---------- */
 /* colours: field = --muted, highlighted drivers = --pit-highlight, columns = the --status-* race status colours */
 /* toggles use the shared .gap-picker buttons; legend is .pits-legend (.pit-key belongs to the gaps view) */
@@ -268,11 +295,9 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pit-box { position: relative; }
 .pit-chart { display: block; max-width: 100%; height: auto; overflow: visible; font-size: 11px; }
 .pit-chart text { font-variant-numeric: tabular-nums; }
-.pit-band-sc { fill: var(--status-sc); fill-opacity: 0.4; }
-.pit-band-rf { fill: var(--status-red); fill-opacity: 0.35; }
-.pit-band-vsc { fill: url(#pit-vsc-hatch); }
-.pit-hatch-bg { fill: var(--status-vsc); fill-opacity: 0.6; }
-.pit-hatch-line { stroke: var(--status-sc); stroke-width: 2.5; stroke-opacity: 0.7; }
+.pit-band-sc { fill: url(#status-sc); }
+.pit-band-rf { fill: url(#status-red); }
+.pit-band-vsc { fill: url(#status-vsc); }
 .pit-band-label { fill: var(--text); opacity: 0.7; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; }
 .pit-grid { stroke: var(--line); }
 .pit-core { fill: none; stroke: var(--muted); stroke-width: 1; }
@@ -368,6 +393,37 @@ rect.da-followed { fill: var(--da-followed); }
 .da-key.line.out { background: var(--da-arc); }
 .da-key.line.in { background: var(--da-in); }
 
+/* ---------- tyre cliff (comparison) ---------- */
+/* dots = tyre compound, black = trend segments, dashed = change of trend: red cliff, green pace up, grey other */
+.cliff-box { position: relative; }
+.cliff-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px 20px; margin: 6px 0 8px; }
+.cliff-panel { min-width: 0; }
+.cliff-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.cliff-title small { font-weight: normal; color: var(--muted); }
+.cliff-chart { display: block; max-width: 100%; height: auto; overflow: visible; font-size: 11px; }
+.cliff-chart text { font-variant-numeric: tabular-nums; }
+.cliff-axis text { fill: var(--muted); }
+.cliff-axis path, .cliff-axis line { stroke: var(--line); }
+.cliff-label { fill: var(--muted); }
+.cliff-trend { stroke: var(--text); stroke-width: 2; }
+.cliff-dot { stroke: #555; stroke-width: 0.6; cursor: pointer; }
+.cliff-dot.picked { stroke: var(--text); stroke-width: 2; }
+.cliff-mark { stroke-width: 1.5; stroke-dasharray: 4 3; }
+.cliff-hover { fill: transparent; cursor: crosshair; }
+.cliff-cursor { pointer-events: none; }
+.cliff-cursor line { stroke: var(--text); stroke-width: 1; }
+.cliff-cursor circle { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.cliff-cursor-bg { fill: var(--card); fill-opacity: 0.92; stroke: var(--line); }
+.cliff-cursor-main { font-size: 10px; font-weight: 600; fill: var(--text); }
+.cliff-cursor-sub { font-size: 9.5px; fill: var(--muted); }
+.pits-legend .cliff-mark { stroke-width: 2.5; stroke-dasharray: 4 2; }
+.cliff-mark.cliff { stroke: var(--accent); }
+.cliff-mark.push { stroke: #1a9850; }
+.cliff-mark.change { stroke: var(--muted); }
+.cliff-mark-label { font-size: 10.5px; font-weight: 600; }
+.cliff-mark-label.cliff { fill: var(--accent); }
+.cliff-mark-label.push { fill: #1a9850; }
+.cliff-mark-label.change { fill: var(--muted); }
 /* ---------- overtakes (overview) ---------- */
 /* blue = overtakes made, vermilion = got overtaken (Okabe-Ito pair, stays distinct with colour blindness) */
 :root { --ot-done: #009E73; --ot-lost: #D55E00; --ot-diff: #1d1d1f; }

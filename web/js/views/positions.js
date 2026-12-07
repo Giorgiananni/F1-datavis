@@ -1,6 +1,7 @@
-// Positions by lap (Plot) with SC / VSC / red flag bands. Hover = highlight a driver, click = select driver and lap.
+// Positions by lap (Plot) with SC / VSC / red flag bands. Lines start from the grid (x = 0), so passes on lap 1 show.
+// Hover = highlight a driver, click = select driver and lap.
 
-import { d3, Plot, NEUTRALISATION, latestOnly, cssColor, statusColors } from "../lib.js";
+import { d3, Plot, NEUTRALISATION, latestOnly, cssColor, statusFill, statusLegend } from "../lib.js";
 import { loadRace, loadDrivers, lapAtTime, isRetired } from "../data.js";
 import { setState } from "../state.js";
 
@@ -10,27 +11,33 @@ export function createPositions(el) {
     if (!isCurrent()) return;
 
     const abbr = Object.fromEntries(race.results.map((r) => [r.DriverId, r.Abbreviation]));
-    const rows = Object.entries(drivers).flatMap(([id, d]) =>
+    const laps = Object.entries(drivers).flatMap(([id, d]) =>
       d.laps.filter((l) => l.position != null).map((l) => ({ id, abbr: abbr[id], lap: l.lapNumber, position: l.position })));
-    const selected = rows.filter((r) => r.id === state.driver);
     const retired = new Set(race.results.filter(isRetired).map((r) => r.DriverId));
-    const ends = lineEnds(rows, race.results, retired);
+    const ends = lineEnds(laps, race.results, retired);
+    // out on lap 1 before any recorded position: their end point joins the line
+    const lap1Out = ends.filter((e) => !laps.some((r) => r.id === e.id));
+    // grid = lap 0, in grid order; pit lane starters (grid 0) at the back
+    const grid = race.results.filter((r) => ends.some((e) => e.id === r.DriverId))
+      .sort((a, b) => (a.GridPosition || 99) - (b.GridPosition || 99))
+      .map((r, i) => ({ id: r.DriverId, abbr: r.Abbreviation, lap: 0, position: i + 1, pitLane: !r.GridPosition }));
+    const rows = [...grid, ...laps, ...lap1Out.map(({ id, abbr: a, lap, position }) => ({ id, abbr: a, lap, position }))]
+      .sort((a, b) => a.lap - b.lap);
+    const selected = rows.filter((r) => r.id === state.driver);
 
     const leaderLaps = drivers[race.results[0].DriverId].laps;
     const bands = neutralisations(race.trackStatus, leaderLaps);
-    const colors = statusColors();
     const ink = cssColor("--text"), muted = cssColor("--muted"), accent = cssColor("--accent");
-    const kinds = ["VSC", "Safety car", "Red flag"]; // same legend every year
+    const kinds = ["VSC", "Safety car", "Red flag"].filter((k) => bands.some((b) => b.name === k)); // only this year's
 
     const plot = Plot.plot({
       width: el.clientWidth || 900,
       height: 360,
       marginRight: 56,
-      x: { label: "Lap", domain: [1, race.totalLaps] },
+      x: { label: "Lap", domain: [0, race.totalLaps], tickFormat: (d) => (d === 0 ? "Grid" : d) },
       y: { label: "Position", reverse: true, domain: [1, 20], ticks: 10 },
-      color: { legend: true, domain: kinds, range: kinds.map((k) => colors[k]) },
       marks: [
-        Plot.rectX(bands, { x1: "from", x2: "to", fill: "name" }),
+        ...kinds.map((k) => Plot.rectX(bands.filter((b) => b.name === k), { x1: "from", x2: "to", fill: statusFill(k) })),
         Plot.line(rows, { x: "lap", y: "position", z: "id", stroke: "#b8b8b4", strokeWidth: 1 }),
         Plot.line(selected, { x: "lap", y: "position", stroke: accent, strokeWidth: 2.5 }),
         Plot.dot(ends.filter((r) => retired.has(r.id)), { x: "lap", y: "position", symbol: "times", r: 4, stroke: ink, strokeWidth: 2 }),
@@ -39,15 +46,15 @@ export function createPositions(el) {
           fontWeight: (r) => (retired.has(r.id) ? 600 : 400) }),
         state.lap ? Plot.ruleX([state.lap], { stroke: ink, strokeDasharray: "3,3" }) : null,
         Plot.dot(rows, Plot.pointer({ x: "lap", y: "position", r: 4, fill: ink, tip: true,
-          title: (r) => `${r.abbr} · lap ${r.lap} · P${r.position}` })),
+          title: (r) => (r.lap === 0 ? `${r.abbr} · grid P${r.position}${r.pitLane ? " (pit lane start)" : ""}` : `${r.abbr} · lap ${r.lap} · P${r.position}`) })),
       ],
     });
 
     highlightOnHover(plot, rows);
     plot.addEventListener("click", () => {
-      if (plot.value) setState({ driver: plot.value.id, lap: plot.value.lap });
+      if (plot.value) setState({ driver: plot.value.id, lap: Math.max(1, plot.value.lap) });
     });
-    el.replaceChildren(plot);
+    el.replaceChildren(statusLegend(kinds), plot);
   });
 }
 

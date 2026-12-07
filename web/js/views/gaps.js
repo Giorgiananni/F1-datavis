@@ -1,5 +1,5 @@
 // Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
-import { d3, Plot, NEUTRALISATION, STATUS_ORDER, latestOnly, cssColor, tyreColors, statusColors } from "../lib.js";
+import { d3, Plot, NEUTRALISATION, STATUS_ORDER, latestOnly, cssColor, tyreColors, statusFill, statusLegend as statusKey } from "../lib.js";
 import { loadRace, loadDrivers, isRetired, validLap } from "../data.js";
 import { neutralisations } from "./positions.js";
 import { setState, MAX_DRIVERS } from "../state.js";
@@ -8,7 +8,7 @@ const STATUS_CODE = {SC: "4", VSC: "6", RED: "5"};
 
 const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit stop"};
 
-export function createGaps(el) {
+export function createGaps(el, pickerEl) {
     let mode = "cum"; // "cum" | "lap"
     let clickTimer = null, pickBefore = null;
     const update = latestOnly(async (state, isCurrent) => {
@@ -16,8 +16,7 @@ export function createGaps(el) {
         if (!isCurrent()) return;
         const COMPOUND = tyreColors(); // from the --tyre-* variables in css/style.css
         const COLOR = {domain: Object.keys(COMPOUND), range: Object.values(COMPOUND)};
-        // race status lane: Start/Restart plus the neutralisations, from the --status-* variables
-        const STATUS_COLOR = statusColors();
+        // race status lane: Start/Restart plus the neutralisations (fills from lib.js statusFill)
         const refId = state.driver;
         const chosen = race.results.map((r) => r.DriverId)
             .filter((id) => id === refId || state.drivers.includes(id));
@@ -83,18 +82,16 @@ export function createGaps(el) {
                     x1: (lap) => lap, x2: (lap) => lap + 1, fy: () => "status",
                     fill: "none", stroke: cssColor("--line"), strokeWidth: 0.75,
                 }),
-                Plot.rect(laneCells, {
+                ...STATUS_ORDER.map((name) => Plot.rect(laneCells.filter((c) => c.name === name), {
                     x1: "lap", x2: (c) => c.lap + 1, fy: () => "status",
-                    fill: (c) => STATUS_COLOR[c.name], stroke: "#333", strokeWidth: 0.75,
+                    fill: statusFill(name), stroke: "#333", strokeWidth: 0.75,
                     title: (c) => `${c.name} · lap ${c.from}` + (c.to - c.from > 1 ? `–${c.to - 1}` : ""),
-                }),
+                })),
             ],
         });
 
         const statusNames = STATUS_ORDER.filter((n) => lane.some((b) => b.name === n));
-        const statusLegend = Plot.legend({
-            color: {domain: statusNames, range: statusNames.map((n) => STATUS_COLOR[n])},
-        });
+        const statusLegend = statusKey(statusNames);
 
         const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop`
             : r.reason === "REF_OUT" ? `${abbr[ids[0]]} retired`
@@ -214,7 +211,8 @@ export function createGaps(el) {
             legendRow("Race status", statusLegend),
             legendRow("Pit stop", pitKey(abbr[ids[0]])),
         );
-        el.replaceChildren(picker, toggle, legends, laneP, strip, plot);
+        pickerEl.replaceChildren(picker); // in the page header, visible while scrolling
+        el.replaceChildren(toggle, legends, laneP, strip, plot);
     });
     return update;
 }
