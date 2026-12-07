@@ -332,7 +332,7 @@ g[aria-label="tip"] text { font-size: 12px; }
 .fr-kpi b small { font-size: 13px; font-weight: 500; color: var(--muted); }
 .fr-controls { margin-bottom: 6px; }
 .fr-body.side { display: flex; gap: 24px; align-items: flex-start; }
-.fr-body.side .fr-right { flex: none; width: 320px; border-left: 1px solid var(--line); padding-left: 16px; }
+.fr-body.side .fr-right { flex: none; width: 320px; box-sizing: border-box; border-left: 1px solid var(--line); padding-left: 16px; }
 .fr-body.side .fr-kpis { grid-template-columns: 1fr; margin-top: 0; margin-bottom: 22px; }
 .fr-side { font-size: 12.5px; }
 .fr-side-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }

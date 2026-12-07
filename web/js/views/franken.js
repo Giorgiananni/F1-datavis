@@ -57,8 +57,9 @@ export function createFranken(el) {
 
     // ---------- map ----------
     const full = el.clientWidth || 900;
-    const sideW = full >= 900 ? 320 : 0;
-    const W = Math.min(760, full - sideW - (sideW ? 24 : 0)), H = Math.round(W * 0.6), pad = 26;
+    const sideW = full < 900 ? 0 : full >= 1400 ? 360 : 320;
+    // the map takes all the width left by the side column; height is capped so big screens don't get a huge map
+    const W = full - sideW - (sideW ? 24 : 0), H = Math.min(560, Math.round(W * 0.6)), pad = 26;
     const xs = track.outline.x, ys = track.outline.y;
     const [x0, x1] = d3.extent(xs), [y0, y1] = d3.extent(ys);
     const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
@@ -191,6 +192,7 @@ export function createFranken(el) {
     mapBox.append(ctl, svg.node(), status);
     const right = document.createElement("div"); // lap times on top, pieces owned / piece ranking below
     right.className = "fr-right";
+    if (sideW) right.style.width = `${sideW}px`;
     right.append(head, side);
     body.append(mapBox, right);
     el.replaceChildren(body);
