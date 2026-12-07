@@ -20,7 +20,7 @@ export function preferB(id) {
 
 export function createTelemetryStrip(el) {
   let pickedB = null; // kept while the year stays the same
-  const otTypes = new Set(["track"]);
+  const otTypes = new Set(OT_TYPES.map(([k]) => k)); // default: All
 
   let last = null;
   const update = latestOnly(async (state, isCurrent) => {
@@ -230,6 +230,18 @@ function overtakesMap({ ot, track, who, events, types, lapLength, cursor, onMap,
     });
     chips.append(b);
   }
+  // All: every kind at once, as in Overtakes made and suffered; clicked again, back to track passes only
+  const everything = types.size === OT_TYPES.length;
+  const all = Object.assign(document.createElement("button"), { type: "button", textContent: "All",
+    title: "every position change: track, pits, SC/VSC and DNF" });
+  all.classList.toggle("on", everything);
+  all.setAttribute("aria-pressed", everything);
+  all.addEventListener("click", () => {
+    types.clear();
+    for (const [k] of everything ? [["track"]] : OT_TYPES) types.add(k);
+    redraw();
+  });
+  chips.append(all);
 
   // outline scaled like the track view (equal x / y scale, y up)
   const xs = track.outline.x, ys = track.outline.y, pad = 18;
