@@ -13,19 +13,19 @@ export function createWeather(el) {
     const w = race.lapWeather;
     const i = Math.max(0, w.LapNumber.indexOf(state.lap));
     el.replaceChildren(statsStrip([
+      ["Lap", `${w.LapNumber[i]}`],
       ["Track", `${w.TrackTemp[i].toFixed(1)} °C`],
       ["Air", `${w.AirTemp[i].toFixed(1)} °C`],
       ["Humidity", `${Math.round(w.Humidity[i])} %`],
       ["Wind", `${w.WindSpeed[i].toFixed(1)} m/s`],
       [w.Rainfall[i] ? "Rain" : "Dry", w.Rainfall[i] ? "wet lap" : "no rain", w.Rainfall[i] ? RAIN : null],
-    ], `lap ${w.LapNumber[i]}`));
+    ]));
   });
 }
 
 // [[label, value, colour?], ...] -> row of small stats
-function statsStrip(items, caption) {
+function statsStrip(items) {
   const strip = Object.assign(document.createElement("div"), { className: "weather-stats" });
-  strip.append(Object.assign(document.createElement("span"), { className: "weather-caption", textContent: caption }));
   for (const [label, value, color] of items) {
     const stat = Object.assign(document.createElement("span"), { className: "weather-stat" });
     const key = Object.assign(document.createElement("span"), { className: "weather-label", textContent: label });
