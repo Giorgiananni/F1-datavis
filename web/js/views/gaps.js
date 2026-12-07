@@ -1,7 +1,6 @@
 // Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
 import { d3, Plot, NEUTRALISATION, STATUS_ORDER, latestOnly, cssColor, tyreColors, statusFill, statusLegend as statusKey } from "../lib.js";
 import { loadRace, loadDrivers, isRetired, validLap } from "../data.js";
-import { neutralisations } from "./positions.js";
 import { setState, MAX_DRIVERS } from "../state.js";
 
 const STATUS_CODE = {SC: "4", VSC: "6", RED: "5"};
@@ -27,13 +26,23 @@ export function createGaps(el, pickerEl) {
         const inView = (lap) => lap >= from && lap <= to;
         const inX = (x) => x > from && x <= to + 1;
         const rows = gapRows(drivers, ids).filter((r) => inView(r.lap));
-        const leaderLaps = drivers[race.results[0].DriverId].laps;
-        const neutral = neutralisations(race.trackStatus, leaderLaps);
-        const lane = [
-            {name: "Start", from: 1, to: 2},
-            ...neutral,
-            ...neutral.filter((b) => b.name === NEUTRALISATION["5"].name).map((b) => ({name: "Restart", from: b.to, to: b.to + 1})),
-        ];
+        // race status lane read from the reference's own laps, with the same rule that leaves laps out of the
+        // chart: a car further back gets the red flag (and the restart) a lap later or earlier than the leader
+        const lane = [];
+        let wasRed = false;
+        for (const l of drivers[ids[0]].laps) {
+            const st = l.trackStatus ?? "", red = st.includes("5");
+            const name = l.lapNumber === 1 ? "Start"
+                : red ? "Red flag"
+                : wasRed ? "Restart"
+                : st.includes("4") ? "Safety car"
+                : /[67]/.test(st) ? "VSC" : null;
+            wasRed = red;
+            if (!name) continue;
+            const last = lane.at(-1);
+            if (last && last.name === name && last.to === l.lapNumber) last.to++;
+            else lane.push({ name, from: l.lapNumber, to: l.lapNumber + 1 });
+        }
 
         const laneCells = lane.flatMap((b) => d3.range(b.from, b.to).map((lap) => ({...b, lap}))).filter((c) => inView(c.lap));
         
@@ -42,7 +51,7 @@ export function createGaps(el, pickerEl) {
         const colors = domain.map((c) => COMPOUND[c]);
         const abbr = Object.fromEntries(race.results.map((r) => [r.DriverId,r.Abbreviation]));
         const W = el.clientWidth || 900;
-        const MARGIN = {marginLeft: 50, marginRight: 70};
+        const MARGIN = {marginLeft: 64, marginRight: 70};
         const X = {domain: [from, to + 1]};
         const legend = Plot.legend({
             color: {domain,range: colors}
@@ -97,7 +106,10 @@ export function createGaps(el, pickerEl) {
             : r.reason === "REF_OUT" ? `${abbr[ids[0]]} retired`
             : NEUTRALISATION[STATUS_CODE[r.reason]]?.name ?? LABEL[r.reason];
 
-        const isBar = (r) => isLap ? r.comparable : r.reason !== "RED" && r.reason !== "REF_OUT";
+        // Every lap is a bar except the red flag (the lap includes the suspension), laps after the ref retired and,
+        // for lap times, the restart (its difference would be taken against the red-flag lap).
+        const val = (r) => isLap ? r.lapDelta : r.gap;
+        const isBar = (r) => r.reason !== "RED" && r.reason !== "REF_OUT" && !(isLap && r.reason === "RESTART") && val(r) != null;
 
         const refAbbr = abbr[ids[0]];
         const fmtTime = (s) => s == null ? "–" : `${Math.floor(s / 60)}:${(s % 60).toFixed(3).padStart(6, "0")}`;
@@ -117,37 +129,80 @@ export function createGaps(el, pickerEl) {
             const last = d3.max(drivers[id].laps, (l) => l.lapNumber) ?? 0;
             return d3.range(last + 1, race.totalLaps + 1).filter(inView).map((lap) => ({ id, lap, retired: true }));
         });
-        const H = (ids.length - 1) * 80 + 40;
+        // Scale-stack bar chart (Hlawatsch et al., EuroVis 2013): each driver row is split into bands, every band a
+        // linear scale starting at 0; behind / slower grows up from the zero line, ahead / faster hangs below it,
+        // smaller scales nearest to zero. Variant of fig. 3c: a lap is drawn in every band it fits in, and a dashed
+        // line marks the bands it overflows.
+        // Band k of a sign spans y in [k, k + 1] (sign +) or [-k - 1, -k] (sign -).
+        const bars = others.filter(isBar);
+        const stacks = {};
+        for (const id of ids.slice(1)) {
+            const vs = bars.filter((r) => r.id === id).map(val);
+            stacks[id] = { 1: stackScales(vs.filter((v) => v >= 0)), [-1]: stackScales(vs.filter((v) => v < 0).map((v) => -v)) };
+        }
+        // bands above and below zero: as many as the driver needing the most, at least one each
+        const NB = { [1]: Math.max(1, ...Object.values(stacks).map((st) => st[1].length)),
+                     [-1]: Math.max(1, ...Object.values(stacks).map((st) => st[-1].length)) };
+        const pieces = [], overflow = [], tipY = new Map();
+        for (const r of bars) {
+            const v = val(r), sign = v < 0 ? -1 : 1, scales = stacks[r.id][sign];
+            scales.forEach((max, k) => {
+                if (Math.abs(v) > max) { overflow.push({ ...r, y1: sign * k, y2: sign * (k + 1) }); return; }
+                const y2 = sign * (k + Math.abs(v) / max);
+                pieces.push({ ...r, y1: sign * k, y2 });
+                if (!tipY.has(r)) tipY.set(r, y2);
+            });
+        }
+        const bandLabels = ids.slice(1).flatMap((id) => [1, -1].flatMap((sign) => stacks[id][sign].map((max, k) => ({
+            id, y: sign * (k + 0.5),
+            text: sign > 0 ? `0–${fmtSec(max)} s` : `−${fmtSec(max)}–0 s`,
+        }))));
+        const BAND = NB[1] + NB[-1] > 4 ? 22 : 26;
+        const H = (ids.length - 1) * ((NB[1] + NB[-1]) * BAND + 30) + 40;
         const plot = Plot.plot({
             width: W,
             height: H,
             ...MARGIN,
             x: { ...X, label: "Lap", labelAnchor: "left", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
-            y: { label: isLap ? "Lap time vs ref (s) · + slower, - faster" : "Gap to ref (s) · + behind, - ahead", grid: true, ticks: 4},
-            fy: { domain: ids.slice(1), label: null, tickFormat: (id) => abbr[id],},
+            y: { domain: [-NB[-1], NB[1]], axis: null },
+            fy: { domain: ids.slice(1), label: null, axis: "right", tickFormat: (id) => abbr[id], padding: 0.25 },
             color: COLOR,
             marks: [
-                Plot.rect(others.filter((r) => !isBar(r)), {
-                    x1: "lap", x2: (r) => r.lap + 1,
-                    fy: "id", fill: "#f1f1ef",
+                Plot.frame({ fill: "#fafaf8", stroke: cssColor("--line") }), // one box per driver
+                // laps left out: red flag / restart with their race status pattern, after the ref retired plain grey
+                ...[["RED", statusFill("Red flag")], ["RESTART", statusFill("Restart")], [null, "#f1f1ef"]].map(([why, fill]) =>
+                    Plot.rect(others.filter((r) => !isBar(r) && (why ? r.reason === why : r.reason !== "RED" && r.reason !== "RESTART")), {
+                        x1: "lap", x2: (r) => r.lap + 1, fy: "id", fill,
+                    })),
+                Plot.ruleY(d3.range(-NB[-1], NB[1]).map((k) => k + 0.5), { stroke: cssColor("--line"), strokeWidth: 0.5 }),
+                Plot.ruleY(d3.range(-NB[-1], NB[1] + 1).filter((k) => k !== 0), { stroke: "#999", strokeWidth: 1 }),
+                Plot.ruleX(overflow, {
+                    x: (r) => r.lap + 0.5, y1: "y1", y2: "y2", fy: "id",
+                    stroke: "#888", strokeWidth: 0.75, strokeDasharray: "2,2",
                 }),
-                Plot.rectY(others.filter(isBar), {
-                    x: "lap", interval: 1,
-                    y: isLap ? "lapDelta" : "gap",
+                Plot.rect(pieces, {
+                    x1: "lap", x2: (r) => r.lap + 1, y1: "y1", y2: "y2",
                     fy: "id", fill: "compound", stroke: "#333", strokeWidth: 0.75,
                 }),
-                Plot.ruleY([0]),
+                Plot.ruleY([0], { stroke: "#000", strokeWidth: 1.25 }),
+                Plot.text(bandLabels, {
+                    y: "y", fy: "id", text: "text", frameAnchor: "left", textAnchor: "end", dx: -6,
+                    fontSize: 9.5, fill: cssColor("--muted"),
+                }),
                 Plot.ruleX(ownStops, {x: "lap", fy: "id", stroke: "#000", strokeWidth: 2.5}),
                 Plot.ruleX(refStops, {stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3"}),
                 Plot.tip([...others, ...retired], Plot.pointerX({
                     x: (r) => r.lap + 0.5,
-                    y: (r) => r.retired || !isBar(r) ? 0 : (isLap ? r.lapDelta : r.gap),
+                    y: (r) => tipY.get(r) ?? 0,
                     fy: "id",
                     title: tipText,
                     maxRadius: Infinity,
                 })),
             ],
         });
+        const caption = document.createElement("div");
+        caption.className = "stack-caption";
+        caption.textContent = isLap ? "Lap time vs ref · above the line slower, below faster" : "Gap to ref · above the line behind, below ahead";
         // Brush on the chart: drag over some laps to zoom in.
         const sx = plot.scale("x");
         const brush = d3.brushX()
@@ -212,7 +267,7 @@ export function createGaps(el, pickerEl) {
             legendRow("Pit stop", pitKey(abbr[ids[0]])),
         );
         pickerEl.replaceChildren(picker); // in the page header, visible while scrolling
-        el.replaceChildren(toggle, legends, laneP, strip, plot);
+        el.replaceChildren(toggle, legends, laneP, strip, caption, plot);
     });
     return update;
 }
@@ -272,6 +327,32 @@ export function gapRows(drivers, ids) {
   
   return rows;
 }
+
+// Scale ranges for one sign of a scale-stack chart, smallest first, each rounded to 1, 2 or 5 x 10^k.
+// The paper's greedy merge (sect. 3.2) maximises the smallest bar of each scale; here most laps sit in a narrow
+// range with a few outliers (pit stops, safety car), so the choice maximises the mean bar height instead.
+// Up to 3 scales, at least 4x apart; each scale beyond the first must raise the mean height by 0.1.
+export function stackScales(values) {
+    const v = values.filter((x) => x > 0).sort(d3.ascending);
+    if (!v.length) return values.length ? [1] : [];
+    const top = niceMax(v.at(-1));
+    const cands = [...new Set(v.map(niceMax))].filter((m) => m < top);
+    const sets = [[top]];
+    for (const a of cands) {
+        sets.push([a, top]);
+        for (const b of cands) if (b > a) sets.push([a, b, top]);
+    }
+    const spaced = (set) => set.every((m, i) => i === 0 || m / set[i - 1] >= 4);
+    const score = (set) => d3.mean(v, (x) => x / set.find((m) => m >= x - 1e-9)) - 0.1 * (set.length - 1);
+    return d3.greatest(sets.filter(spaced), score);
+}
+
+function niceMax(x) {
+    const p = 10 ** Math.floor(Math.log10(x));
+    return [1, 2, 5, 10].map((m) => m * p).find((m) => m >= x - 1e-9);
+}
+
+const fmtSec = d3.format("~g");
 
 function isPit(lap) {
     return lap.pitIn != null || lap.pitOut != null;

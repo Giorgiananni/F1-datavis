@@ -208,7 +208,7 @@ web/
       results.js      results table, click a row = select driver
       positions.js    positions by lap (Plot) from the grid (x = 0, pit lane starters at the back), SC / VSC / red flag bands, click = select driver and lap
       weather.js      weather of the selected lap, above the track map
-      gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
+      gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time drawn as a scale-stack bar chart (Hlawatsch et al., EuroVis 2013: each driver row split into linear bands such as 0–2 s and 0–50 s, scales picked per driver; only red-flag laps left out), race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
       telemetryStrip.js  telemetry strip (Plot, Comparison page): fastest laps of the reference (A) and one chosen driver (B)
                       against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
                       corner numbers on the x axis, one hover cursor through all rows; a Passes row and, on the right, a track map of where A and B passed each other over the whole race (dot in the colour of who passed), with a car that follows the cursor;

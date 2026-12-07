@@ -1,6 +1,6 @@
 // Overtakes (overview, selected year): per driver, how often they passed someone (right) and got passed (left).
 // The thin inner bar is the difference, drawn on the side that wins.
-// Which position changes count is chosen with the buttons (default: green-flag passes on track; "All" = every kind).
+// Which position changes count is chosen with the buttons (default "All" = every kind; clicked again, green-flag passes on track only).
 // Colours: --ot-done / --ot-lost in css/style.css.
 
 import { d3, latestOnly } from "../lib.js";
@@ -18,7 +18,7 @@ const SORTS = [["done", "Overtakes"], ["lost", "Got overtaken"], ["finish", "Fin
 
 export function createOvertakes(el) {
   // this view's switches, kept across redraws
-  const options = { types: new Set(["track"]), sort: "done" };
+  const options = { types: new Set(TYPES.map(([type]) => type)), sort: "done" }; // default: All
   let lastState = null;
 
   const update = latestOnly(async (state, isCurrent) => {
