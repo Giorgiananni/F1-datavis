@@ -14,6 +14,7 @@ import { createDegradation } from "./views/degradation.js";
 import { createPitStops } from "./views/pitStops.js";
 import { createFranken } from "./views/franken.js";
 import { createParallel } from "./views/parallel.js";
+import { createDirtyAir } from "./views/dirtyAir.js";
 
 const $ = (id) => document.getElementById(id);
 const yearSelect = $("year-select");
@@ -30,6 +31,7 @@ const views = [
   { page: "overview", update: createPitStops($("pit-stops")) },
   { page: "overview", update: createParallel($("parallel")) },
   { page: "overview", update: createFranken($("franken")) },
+  { page: "overview", update: createDirtyAir($("dirty-air")) },
   { page: "compare", update: createGaps($("gaps")) },
   { page: "compare", update: createUnrolled($("unrolled")) },
   { page: "compare", update: createDegradation($("degradation")) },

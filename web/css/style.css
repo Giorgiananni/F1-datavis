@@ -338,3 +338,35 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pc-label:hover, .pc-label:focus-visible { fill: var(--text); font-weight: 600; text-decoration: underline; }
 .pc-label.sel { fill: var(--pc-highlight); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .pc-line { transition: none; } }
+/* ---------- dirty air (overview) ---------- */
+/* bars grey, colour only on the arcs: purple = followed, orange = followed by */
+:root { --da-follow: #55555a; --da-followed: #c8c8c5; --da-arc: #7b3fe4; --da-in: #e08214; --da-gained: #1a9850; }
+.da-box { position: relative; }
+.da-chart { display: block; max-width: 100%; height: auto; font-size: 11px; }
+.da-chart text { font-variant-numeric: tabular-nums; }
+.da-label { fill: var(--muted); }
+.da-name { font-size: 12px; fill: var(--text); }
+.da-row { cursor: pointer; }
+.da-row-bg { fill: transparent; }
+.da-row.sel .da-row-bg { fill: #fff4c2; }
+.da-row.sel .da-name, .da-row.pinned .da-name, .da-row.pair .da-name { font-weight: 700; }
+.da-row.pinned .da-row-bg { stroke: var(--da-arc); stroke-width: 1.5; }
+.da-axis { stroke: #bbb; }
+rect.da-follow { fill: var(--da-follow); }
+rect.da-followed { fill: var(--da-followed); }
+.da-cost { font-size: 11.5px; fill: #bbb; }
+.da-cost.lost { fill: var(--accent); }
+.da-cost.gained { fill: var(--da-gained); }
+.da-arc { fill: none; stroke: var(--da-arc); stroke-opacity: 0.35; pointer-events: none; }
+.da-arc.out { stroke-opacity: 0.85; }
+.da-arc.in { stroke: var(--da-in); stroke-opacity: 0.85; }
+.da-arc.faded { stroke-opacity: 0.06; }
+.da-arc.dim:not(.faded) { stroke-opacity: 0.3; }
+.da-arc.hl { stroke-opacity: 1; }
+.da-arc-hit { fill: none; stroke: transparent; cursor: pointer; }
+.da-key { display: inline-block; width: 12px; height: 10px; }
+.da-key.da-follow { background: var(--da-follow); }
+.da-key.da-followed { background: var(--da-followed); }
+.da-key.line { height: 3px; width: 16px; border-radius: 2px; }
+.da-key.line.out { background: var(--da-arc); }
+.da-key.line.in { background: var(--da-in); }

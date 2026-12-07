@@ -216,6 +216,9 @@ web/
       franken.js      Franken-lap (D3, Overview page, last card): track map cut into corner pieces coloured by their owner,
                       faded when the owner wins under half of the re-samples; team colours toned down, selected driver stronger,
                       ghost race against their fastest lap; hover = ranking of the piece, click = its owner becomes B in the telemetry strip
+      dirtyAir.js     Dirty air (D3, Overview page): laps each driver spent less than 1 s behind another car and with one
+                      less than 1 s behind, arcs = who followed whom, cost = lap time lost against their own clean-air pace;
+                      hover a driver = their arcs, click = select them and pin their arcs (click again or on empty space to unpin), click an arc = the pair in Comparison
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
