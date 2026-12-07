@@ -10,11 +10,11 @@ import { createGaps } from "./views/gaps.js";
 import { createWeatherTyres } from "./views/weatherTyres.js";
 import { createTelemetryStrip } from "./views/telemetryStrip.js";
 import { createUnrolled } from "./views/unrolled.js";
-import { createDegradation } from "./views/degradation.js";
 import { createPitStops } from "./views/pitStops.js";
 import { createFranken } from "./views/franken.js";
 import { createParallel } from "./views/parallel.js";
 import { createDirtyAir } from "./views/dirtyAir.js";
+import { createTyreCliff } from "./views/tyreCliff.js";
 
 const $ = (id) => document.getElementById(id);
 const yearSelect = $("year-select");
@@ -22,6 +22,8 @@ const driverSelect = $("driver-select");
 const status = $("status");
 
 // Each view belongs to one page; only the open page is drawn (hidden elements have no width).
+let races = [];
+
 const views = [
   { page: "overview", update: createTrack($("track"), $("track-note")) },
   { page: "overview", update: createResults($("results"), $("results-order")) },
@@ -32,9 +34,9 @@ const views = [
   { page: "overview", update: createParallel($("parallel")) },
   { page: "overview", update: createFranken($("franken")) },
   { page: "overview", update: createDirtyAir($("dirty-air")) },
-  { page: "compare", update: createGaps($("gaps")) },
+  { page: "compare", update: createGaps($("gaps"), $("compare-drivers")) },
   { page: "compare", update: createUnrolled($("unrolled")) },
-  { page: "compare", update: createDegradation($("degradation")) },
+  { page: "compare", update: createTyreCliff($("tyre-cliff")) },
   { page: "compare", update: createTelemetryStrip($("telemetry-strip")) },
 ];
 
@@ -43,6 +45,11 @@ navButtons.forEach((b) => b.addEventListener("click", () => setState({ page: b.d
 
 function showPage() {
   document.body.dataset.page = state.page;
+  // Comparison shows the year only, Overview the winner too
+  for (const o of yearSelect.options) {
+    const r = races.find((x) => x.year === Number(o.value));
+    o.textContent = state.page === "compare" ? `${r.year}` : `${r.year} · winner: ${r.winner}`;
+  }
   for (const b of navButtons) {
     if (b.dataset.goto === state.page) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
@@ -129,7 +136,7 @@ async function redraw() {
 }
 
 async function start() {
-  const races = await loadRaces();
+  races = await loadRaces();
   yearSelect.replaceChildren(...races.map((r) => new Option(`${r.year} · winner: ${r.winner}`, r.year)));
 
   const wanted = readUrl();

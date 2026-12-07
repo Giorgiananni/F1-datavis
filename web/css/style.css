@@ -57,6 +57,8 @@ header {
 }
 
 h1 { font-size: 18px; margin: 0 12px 0 0; }
+#compare-drivers { flex-basis: 100%; }
+#compare-drivers .gap-picker { margin-bottom: 0; }
 h2 { font-size: 14px; margin: 0 0 8px; }
 h2 small { font-weight: normal; color: var(--muted); margin-left: 6px; }
 
@@ -251,12 +253,6 @@ g[aria-label="tip"] text { font-size: 12px; }
 .unrolled-body > figure { margin: 0; flex: 1 1 0; min-width: 420px; }
 .unrolled-rail { width: 220px; flex: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
 
-.degr-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px 20px; margin: 6px 0 8px; }
-.degr-panel { min-width: 0; }
-.degr-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
-.degr-title i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); }
-.degr-labels { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.degr-labels b { color: var(--text); }
 /* ---------- pit stops chart (overview, selected year) ---------- */
 /* colours: field = --muted, highlighted drivers = --pit-highlight, columns = the --status-* race status colours */
 /* toggles use the shared .gap-picker buttons; legend is .pits-legend (.pit-key belongs to the gaps view) */
@@ -370,3 +366,35 @@ rect.da-followed { fill: var(--da-followed); }
 .da-key.line { height: 3px; width: 16px; border-radius: 2px; }
 .da-key.line.out { background: var(--da-arc); }
 .da-key.line.in { background: var(--da-in); }
+
+/* ---------- tyre cliff (comparison) ---------- */
+/* dots = tyre compound, black = trend segments, dashed = change of trend: red cliff, green pace up, grey other */
+.cliff-box { position: relative; }
+.cliff-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px 20px; margin: 6px 0 8px; }
+.cliff-panel { min-width: 0; }
+.cliff-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.cliff-title small { font-weight: normal; color: var(--muted); }
+.cliff-chart { display: block; max-width: 100%; height: auto; overflow: visible; font-size: 11px; }
+.cliff-chart text { font-variant-numeric: tabular-nums; }
+.cliff-axis text { fill: var(--muted); }
+.cliff-axis path, .cliff-axis line { stroke: var(--line); }
+.cliff-label { fill: var(--muted); }
+.cliff-trend { stroke: var(--text); stroke-width: 2; }
+.cliff-dot { stroke: #555; stroke-width: 0.6; cursor: pointer; }
+.cliff-dot.picked { stroke: var(--text); stroke-width: 2; }
+.cliff-mark { stroke-width: 1.5; stroke-dasharray: 4 3; }
+.cliff-hover { fill: transparent; cursor: crosshair; }
+.cliff-cursor { pointer-events: none; }
+.cliff-cursor line { stroke: var(--text); stroke-width: 1; }
+.cliff-cursor circle { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.cliff-cursor-bg { fill: var(--card); fill-opacity: 0.92; stroke: var(--line); }
+.cliff-cursor-main { font-size: 10px; font-weight: 600; fill: var(--text); }
+.cliff-cursor-sub { font-size: 9.5px; fill: var(--muted); }
+.pits-legend .cliff-mark { stroke-width: 2.5; stroke-dasharray: 4 2; }
+.cliff-mark.cliff { stroke: var(--accent); }
+.cliff-mark.push { stroke: #1a9850; }
+.cliff-mark.change { stroke: var(--muted); }
+.cliff-mark-label { font-size: 10.5px; font-weight: 600; }
+.cliff-mark-label.cliff { fill: var(--accent); }
+.cliff-mark-label.push { fill: #1a9850; }
+.cliff-mark-label.change { fill: var(--muted); }

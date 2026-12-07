@@ -245,8 +245,21 @@ function miniMap(track, L, sectors, colors, carColor) {
   }
   const [sx0, sy0] = at(0);
   svg.append("rect").attr("x", sx0 - 2).attr("y", sy0 - 6).attr("width", 4).attr("height", 12).attr("fill", cssColor("--text")); // start/finish
-  const marker = svg.append("g").style("display", "none");
-  marker.append("circle").attr("r", 13).attr("fill", cssColor("--card"))
+  const marker = carMarker(svg, carColor);
+  return {
+    node: svg.node(),
+    show: (d) => {
+      const [x, y] = at(d), [x1, y1] = at(d - 20), [x2, y2] = at(d + 20);
+      marker.show(x, y, (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI);
+    },
+    hide: marker.hide,
+  };
+}
+
+// Top view of a car in a white disc, pointing along the track; also used by the telemetry strip map.
+export function carMarker(svg, carColor, size = 1.2) {
+  const marker = svg.append("g").attr("pointer-events", "none").style("display", "none");
+  marker.append("circle").attr("r", 11 * size).attr("fill", cssColor("--card"))
     .attr("stroke", cssColor("--text")).attr("stroke-width", 1);
   const car = marker.append("g")
     .attr("stroke", cssColor("--text")).attr("stroke-width", 0.6).attr("stroke-linejoin", "round");
@@ -258,12 +271,9 @@ function miniMap(track, L, sectors, colors, carColor) {
   car.append("rect").attr("x", 7).attr("y", -4).attr("width", 1.8).attr("height", 8).attr("fill", carColor);
   car.append("rect").attr("x", -9.5).attr("y", -3.4).attr("width", 2).attr("height", 6.8).attr("fill", carColor);
   return {
-    node: svg.node(),
-    show: (d) => {
-      const [x, y] = at(d), [x1, y1] = at(d - 20), [x2, y2] = at(d + 20);
-      const angle = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+    show: (x, y, angle) => {
       marker.attr("transform", `translate(${x},${y})`).style("display", null);
-      car.attr("transform", `rotate(${angle}) scale(1.2)`);
+      car.attr("transform", `rotate(${angle}) scale(${size})`);
     },
     hide: () => marker.style("display", "none"),
   };
