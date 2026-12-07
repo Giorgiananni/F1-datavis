@@ -8,7 +8,7 @@ const STATUS_CODE = {SC: "4", VSC: "6", RED: "5"};
 
 const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit stop"};
 
-export function createGaps(el) {
+export function createGaps(el, pickerEl) {
     let mode = "cum"; // "cum" | "lap"
     let clickTimer = null, pickBefore = null;
     const update = latestOnly(async (state, isCurrent) => {
@@ -214,7 +214,8 @@ export function createGaps(el) {
             legendRow("Race status", statusLegend),
             legendRow("Pit stop", pitKey(abbr[ids[0]])),
         );
-        el.replaceChildren(picker, toggle, legends, laneP, strip, plot);
+        pickerEl.replaceChildren(picker); // in the page header, visible while scrolling
+        el.replaceChildren(toggle, legends, laneP, strip, plot);
     });
     return update;
 }

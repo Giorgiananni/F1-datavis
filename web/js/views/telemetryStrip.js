@@ -1,5 +1,6 @@
 import { d3, Plot, latestOnly, cssColor } from "../lib.js";
 import { loadRace, loadDrivers, loadTrack, loadOvertakes } from "../data.js";
+import { carMarker } from "./unrolled.js";
 
 const MARGIN = { marginLeft: 64, marginRight: 16, style: { fontSize: "12px", color: "var(--text)" } };
 const SIDE_W = 300; 
@@ -74,28 +75,38 @@ export function createTelemetryStrip(el) {
       y: { label: "Brake", domain: [a.abbr, b.abbr] },
       marks: [cornerRules,
         Plot.rectX(brakes, { x1: "from", x2: "to", y: "who", fill: (z) => (z.who === a.abbr ? colorA : colorB), inset: 2 })] });
-    // last row carries the corner numbers
+    // last row carries the corner numbers in a smaller font; when two corners are very close
+    // the first number sits left of its tick and the second right of it
+    const pxPerM = (width - MARGIN.marginLeft - MARGIN.marginRight) / lapLength;
+    const labelSide = new Map();
+    corners.forEach((c, i) => {
+      if (i && !labelSide.has(corners[i - 1]) && (c.d - corners[i - 1].d) * pxPerM < 16) { labelSide.set(corners[i - 1], "end"); labelSide.set(c, "start"); }
+    });
+    const cornerAxis = (list, textAnchor, extra = {}) => Plot.axisX(list.map((c) => c.d), { textAnchor, fontSize: 9, label: null,
+      tickFormat: (d) => corners.find((c) => c.d === d)?.label, ...extra });
     const gapPlot = Plot.plot({ width, height: 110, ...MARGIN, marginBottom: 30,
-      x: { domain: [0, lapLength], ticks: corners.map((c) => c.d), tickFormat: (d) => corners.find((c) => c.d === d)?.label, label: "Corner" },
+      x: { domain: [0, lapLength], axis: null },
       y: { label: `Gap (s) · ↑ ${a.abbr} ahead`, grid: true, ticks: 3 },
-      marks: [cornerRules, Plot.ruleY([0], { stroke: cssColor("--muted") }), Plot.line(gap, { x: "d", y: "gap", stroke: cssColor("--text"), strokeWidth: 1.6 })] });
+      marks: [cornerRules, Plot.ruleY([0], { stroke: cssColor("--muted") }), Plot.line(gap, { x: "d", y: "gap", stroke: cssColor("--text"), strokeWidth: 1.6 }),
+        cornerAxis(corners.filter((c) => !labelSide.has(c)), "middle", { label: "Corner", labelAnchor: "right" }),
+        cornerAxis(corners.filter((c) => labelSide.get(c) === "end"), "end", { dx: 1 }),
+        cornerAxis(corners.filter((c) => labelSide.get(c) === "start"), "start", { dx: -1 })] });
 
-    // overtakes of A and B over the whole race, placed on this lap; one mark per driver involved
-    const who = [{ id: idA, abbr: a.abbr, color: colorA }, { id: pickedB, abbr: b.abbr, color: colorB }];
+    // overtakes between A and B over the whole race, placed on this lap; one mark in the row of who passed
+    const who = [{ id: idA, abbr: a.abbr, color: colorA, team: byId[idA].TeamColor }, { id: pickedB, abbr: b.abbr, color: colorB }];
     const events = (ot?.overtakes ?? []).filter((o) => otTypes.has(o.type) && o.place != null &&
-      (o.overtaking === idA || o.overtaken === idA || o.overtaking === pickedB || o.overtaken === pickedB))
+      ((o.overtaking === idA && o.overtaken === pickedB) || (o.overtaking === pickedB && o.overtaken === idA)))
       .map((o) => ({ ...o, d: o.place * lapLength, corner: nearestCorner(corners, o.place * lapLength, lapLength) }));
-    const marks = events.flatMap((o) => who.filter((w) => w.id === o.overtaking || w.id === o.overtaken)
-      .map((w) => ({ d: o.d, who: w.abbr, color: w.color, won: w.id === o.overtaking, o })));
+    const marks = events.map((o) => { const w = who.find((x) => x.id === o.overtaking); return { d: o.d, who: w.abbr, color: w.color, o }; });
     const otRow = Plot.plot({ width, height: 46, ...MARGIN, marginTop: 6, marginBottom: 6, x,
       y: { label: "Passes", domain: [a.abbr, b.abbr] },
       marks: [cornerRules,
-        Plot.dot(marks, { x: "d", y: "who", r: 4.5, strokeWidth: 1.8, stroke: "color",
-          fill: (m) => (m.won ? m.color : cssColor("--card")), title: (m) => describe(m.o, byId) })] });
+        Plot.dot(marks, { x: "d", y: "who", r: 4.5, fill: "color", title: (m) => describe(m.o, byId) })] });
 
     const readout = Object.assign(document.createElement("div"), { className: "tele-readout" });
     const plots = [speed, throttle, brake, otRow, gapPlot];
-    const cursor = linkCursor(plots, readout, (d) => {
+    const onMap = { show() {}, hide() {} }; // filled in by the map
+    const cursor = linkCursor(plots, readout, onMap, (d) => {
       const at = (rows, key) => interpolate(rows, d, key);
       const g = interpolate(gap, d, "gap");
       const near = events.filter((o) => Math.abs(o.d - d) < 25).map((o) => describe(o, byId));
@@ -114,7 +125,7 @@ export function createTelemetryStrip(el) {
     const strip = Object.assign(document.createElement("div"), { className: "tele-strip" });
     strip.append(readout, ...plots);
     const panel = Object.assign(document.createElement("div"), { className: "tele-side" });
-    panel.replaceChildren(...overtakesMap({ ot, race, track, who, events, types: otTypes, lapLength, cursor, byId,
+    panel.replaceChildren(...overtakesMap({ ot, track, who, events, types: otTypes, lapLength, cursor, onMap, byId,
       width: side ? SIDE_W : Math.min(full, 420), redraw: () => update(last) }));
     const body = Object.assign(document.createElement("div"), { className: side ? "tele-body side" : "tele-body" });
     body.append(strip, panel);
@@ -158,7 +169,7 @@ function interpolate(rows, d, key) {
   return p[key] + (q[key] - p[key]) * Math.max(0, Math.min(1, f));
 }
 
-function linkCursor(plots, readout, text) {
+function linkCursor(plots, readout, onMap, text) {
   const xScale = plots[0].scale("x");
   const lines = plots.map((p) => d3.select(p).append("line")
     .attr("y1", 0).attr("y2", p.getAttribute("height")).attr("stroke", cssColor("--text"))
@@ -167,10 +178,12 @@ function linkCursor(plots, readout, text) {
     const px = xScale.apply(d);
     for (const l of lines) l.attr("x1", px).attr("x2", px).style("display", null);
     readout.textContent = text(d);
+    onMap.show(d);
   };
   const hide = () => {
     for (const l of lines) l.style("display", "none");
     readout.textContent = "Hover the chart to read both drivers at the same point of the lap.";
+    onMap.hide();
   };
   for (const p of plots) {
     p.addEventListener("pointermove", (e) => {
@@ -186,9 +199,9 @@ function linkCursor(plots, readout, text) {
   return { show, hide };
 }
 
-// Where A and B overtook or were overtaken: dots on the track outline (filled = overtook, ring = got overtaken).
-// Hovering a dot moves the strip cursor to the same point of the lap.
-function overtakesMap({ ot, race, track, who, events, types, lapLength, cursor, byId, width, redraw }) {
+// Where A and B passed each other: dots on the track outline in the colour of who passed.
+// The car follows the strip cursor; hovering a dot moves the cursor to the same point of the lap.
+function overtakesMap({ ot, track, who, events, types, lapLength, cursor, onMap, byId, width, redraw }) {
   const title = Object.assign(document.createElement("div"), { className: "tele-side-title", textContent: "Where they overtook" });
   if (!ot) return [title, note("No overtakes data for this year.")];
 
@@ -200,19 +213,14 @@ function overtakesMap({ ot, race, track, who, events, types, lapLength, cursor, 
     p.append(t);
     return p;
   }));
-  const all = ot.overtakes.filter((o) => types.has(o.type));
-  const ids = race.results.map((r) => r.DriverId);
-  const avg = all.length / ids.length; // every change of order has one winner and one loser
-  const summary = () => show([
-    ...who.map((w) => [w.abbr, `overtook ${all.filter((o) => o.overtaking === w.id).length} · got overtaken ${all.filter((o) => o.overtaken === w.id).length}`, w.color]),
-    [null, `field average ${avg.toFixed(1)} each way · counting: ${OT_TYPES.filter(([k]) => types.has(k)).map(([, n]) => n).join(", ")}`],
-  ]);
+  const [A, B] = who;
+  // empty unless a dot is hovered; a short note when there is nothing to show
+  const summary = () => show(events.length ? []
+    : [[null, `${A.abbr} and ${B.abbr} never passed each other`]]);
 
   const chips = Object.assign(document.createElement("div"), { className: "gap-picker tele-types" });
   for (const [k, name, about] of OT_TYPES) {
-    const b = Object.assign(document.createElement("button"), { type: "button", textContent: name });
-    b.addEventListener("pointerenter", () => show([[name, about], [null, types.has(k) ? "shown · click to hide" : "hidden · click to show"]]));
-    b.addEventListener("pointerleave", summary);
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: name, title: about });
     b.classList.toggle("on", types.has(k));
     b.setAttribute("aria-pressed", types.has(k));
     b.addEventListener("click", () => {
@@ -224,12 +232,13 @@ function overtakesMap({ ot, race, track, who, events, types, lapLength, cursor, 
   }
 
   // outline scaled like the track view (equal x / y scale, y up)
-  const xs = track.outline.x, ys = track.outline.y, pad = 14;
+  const xs = track.outline.x, ys = track.outline.y, pad = 18;
   const [x0, x1] = d3.extent(xs), [y0, y1] = d3.extent(ys);
   const height = Math.round(width * 0.66);
   const k = Math.min((width - 2 * pad) / (x1 - x0), (height - 2 * pad) / (y1 - y0));
   const ox = (width - k * (x1 - x0)) / 2, oy = (height - k * (y1 - y0)) / 2;
-  const pts = xs.map((x, i) => [ox + k * (x - x0), height - oy - k * (ys[i] - y0)]);
+  const proj = (x, y) => [ox + k * (x - x0), height - oy - k * (y - y0)];
+  const pts = xs.map((x, i) => proj(x, ys[i]));
   pts.push(pts[0]);
   const along = [0];
   for (let i = 1; i < pts.length; i++) along.push(along[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
@@ -243,44 +252,48 @@ function overtakesMap({ ot, race, track, who, events, types, lapLength, cursor, 
     return { x: ax + (bx - ax) * f, y: ay + (by - ay) * f, nx: -(by - ay) / len, ny: (bx - ax) / len };
   };
 
-  const ink = cssColor("--text"), muted = cssColor("--muted"), card = cssColor("--card");
+  const ink = cssColor("--text"), muted = cssColor("--muted");
   const svg = d3.create("svg").attr("viewBox", [0, 0, width, height]).attr("width", width).attr("height", height).attr("font-size", 10);
   svg.append("path").attr("d", d3.line()(pts)).attr("fill", "none").attr("stroke", "#d6d6d3").attr("stroke-width", 6).attr("stroke-linejoin", "round");
   const sf = at(0);
   svg.append("line").attr("x1", sf.x - sf.nx * 7).attr("y1", sf.y - sf.ny * 7).attr("x2", sf.x + sf.nx * 7).attr("y2", sf.y + sf.ny * 7)
     .attr("stroke", ink).attr("stroke-width", 2);
+  // corner numbers placed like the unrolled-lap map: pushed out along each corner's own angle
   for (const c of track.corners) {
-    const p = at(c.Distance / track.lapLengthMeasured);
-    svg.append("text").attr("x", p.x - p.nx * 11).attr("y", p.y - p.ny * 11).attr("dy", "0.35em").attr("text-anchor", "middle")
+    const r = (c.Angle * Math.PI) / 180, off = 12 / k;
+    const [tx, ty] = proj(c.X + Math.cos(r) * off, c.Y + Math.sin(r) * off);
+    svg.append("text").attr("x", tx).attr("y", ty).attr("dy", "0.35em").attr("text-anchor", "middle")
       .attr("fill", muted).text(c.Number + c.Letter);
   }
 
-  // one dot per driver involved; dots in the same spot stack outwards
-  const dots = events.flatMap((o) => who.filter((w) => w.id === o.overtaking || w.id === o.overtaken)
-    .map((w) => ({ o, w, won: w.id === o.overtaking })));
+  // one dot per pass, in the colour of who passed; dots in the same spot stack outwards
   const used = new Map();
-  for (const m of dots) {
-    const bin = Math.round(m.o.place * 120);
-    const n = used.get(bin) ?? 0;
+  const dots = events.map((o) => {
+    const bin = Math.round(o.place * 120), n = used.get(bin) ?? 0;
     used.set(bin, n + 1);
-    const p = at(m.o.place), off = 8 + n * 9;
-    Object.assign(m, { x: p.x + p.nx * off, y: p.y + p.ny * off });
-  }
+    const p = at(o.place), off = 8 + n * 9;
+    return { o, w: who.find((w) => w.id === o.overtaking), x: p.x + p.nx * off, y: p.y + p.ny * off };
+  });
   svg.append("g").selectAll("circle").data(dots).join("circle")
-    .attr("cx", (m) => m.x).attr("cy", (m) => m.y).attr("r", 4.5).attr("stroke-width", 1.8)
-    .attr("stroke", (m) => m.w.color).attr("fill", (m) => (m.won ? m.w.color : card)).style("cursor", "pointer")
+    .attr("cx", (m) => m.x).attr("cy", (m) => m.y).attr("r", 4.5).attr("fill", (m) => m.w.color).style("cursor", "pointer")
     .on("pointerenter", function (_, m) {
       d3.select(this).attr("r", 6.5);
       cursor.show(m.o.d);
-      show([[`Lap ${m.o.lap}`, describe(m.o, byId)], [null, OT_TYPES.find(([k]) => k === m.o.type)?.[2] ?? m.o.type]]);
+      show([[`Lap ${m.o.lap}`, describe(m.o, byId)], [null, OT_TYPES.find(([t]) => t === m.o.type)?.[2] ?? m.o.type]]);
     })
     .on("pointerleave", function () { d3.select(this).attr("r", 4.5); cursor.hide(); summary(); });
 
+  // car of the reference (team colour, as in the unrolled lap) at the cursor's point of the lap
+  const car = carMarker(svg, A.team ?? A.color, 0.9);
+  onMap.show = (d) => {
+    const share = d / lapLength, p = at(share), p1 = at(share - 0.004), p2 = at(share + 0.004);
+    car.show(p.x, p.y, (Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180) / Math.PI);
+  };
+  onMap.hide = car.hide;
+
   const key = document.createElement("div");
   key.className = "tele-side-key";
-  key.innerHTML = `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${muted}" stroke="${muted}" stroke-width="1.8"/></svg>overtook</span>` +
-    `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${card}" stroke="${muted}" stroke-width="1.8"/></svg>got overtaken</span>` +
-    `<span>${events.length ? "hover a dot" : "none of the chosen kinds"}</span>`;
+  key.innerHTML = who.map((w) => `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${w.color}"/></svg>${w.abbr} passed</span>`).join("");
 
   summary();
   return [title, chips, svg.node(), key, info];

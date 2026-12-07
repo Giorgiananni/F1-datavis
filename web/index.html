@@ -20,6 +20,7 @@
       <button id="lap-fastest" type="button">Fastest lap</button>
     </div>
     <span id="status" role="status"></span>
+    <div id="compare-drivers" data-page="compare"></div>
   </header>
 
   <main>
@@ -79,11 +80,11 @@
       <div id="unrolled"></div>
     </section>
 
-    <section class="card wide" data-page="compare">
-      <h2>How does lap time change over a stint? <small>zoom in Gaps &amp; tyres to choose the laps · the lap clicked there is circled</small></h2>
-      <div id="degradation"></div>
-    </section>
 
+    <section class="card wide" data-page="compare">
+      <h2>Where does the tyre fall off? <small>changes of trend inside every stint · hover to read all drivers on the same lap · click a lap to pick it · zoom in Gaps &amp; tyres to choose the laps</small></h2>
+      <div id="tyre-cliff"></div>
+    </section>
     <section class="card wide" data-page="compare">
       <h2>Telemetry strip <small>fastest laps of the reference and one other driver · hover to read both · on the right: where on the track they overtook in the race</small></h2>
       <div id="telemetry-strip"></div>

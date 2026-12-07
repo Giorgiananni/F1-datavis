@@ -208,10 +208,10 @@ web/
       results.js      results table, click a row = select driver, Ctrl/⌘+click = add/remove from the comparison
       positions.js    positions by lap (Plot), SC / VSC / red flag bands, click = select driver and lap
       weather.js      weather of the selected lap, above the track map
-      gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap
+      gaps.js         gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time, race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
       telemetryStrip.js  telemetry strip (Plot, Comparison page): fastest laps of the reference (A) and one chosen driver (B)
                       against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
-                      corner numbers on the x axis, one hover cursor through all rows; a Passes row and, on the right, a track map of where A and B overtook (filled) or were overtaken (ring) over the whole race;
+                      corner numbers on the x axis, one hover cursor through all rows; a Passes row and, on the right, a track map of where A and B passed each other over the whole race (dot in the colour of who passed), with a car that follows the cursor;
                       hovering a dot moves the strip cursor there; choice of kinds shown, counts and field average below
       franken.js      Franken-lap (D3, Overview page, last card): track map cut into corner pieces coloured by their owner,
                       faded when the owner wins under half of the re-samples; team colours toned down, selected driver stronger,
@@ -219,6 +219,9 @@ web/
       dirtyAir.js     Dirty air (D3, Overview page): laps each driver spent less than 1 s behind another car and with one
                       less than 1 s behind, arcs = who followed whom, cost = lap time lost against their own clean-air pace;
                       hover a driver = their arcs, click = select them and pin their arcs (click again or on empty space to unpin), click an arc = the pair in Comparison
+      tyreCliff.js    Tyre cliff (D3, Comparison page): lap times of the compared drivers (reference first), each stint split into
+                      straight segments by changepoint detection; dashed lines = cliff (slope up), pace up or other change;
+                      one cursor through all panels (hover = same lap everywhere); follows the Gaps & tyres zoom, click a lap = pick it
 ```
 
 **Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
