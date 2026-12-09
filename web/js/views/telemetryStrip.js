@@ -1,6 +1,6 @@
 import { d3, Plot, latestOnly, cssColor } from "../lib.js";
 import { loadRace, loadDrivers, loadTrack, loadOvertakes } from "../data.js";
-import { carMarker } from "./unrolled.js";
+import { carMarker } from "./unrolledLap.js";
 
 const MARGIN = { marginLeft: 64, marginRight: 16, style: { fontSize: "12px", color: "var(--text)" } };
 const SIDE_W = 300; 

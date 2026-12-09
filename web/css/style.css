@@ -36,7 +36,7 @@
 
   /* pit stops chart: colour of the selected driver (filled dot); change it here */
   --pit-highlight: #0072B2;
-  --pc-highlight: #0072B2;
+  --fc-highlight: #0072B2;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -126,7 +126,7 @@ main {
 }
 .card.wide { grid-column: 1 / -1; }
 
-#track svg, #positions svg, #weather svg { display: block; max-width: 100%; height: auto; }
+#track svg, #positions-by-lap svg, #weather svg { display: block; max-width: 100%; height: auto; }
 
 /* results table */
 #results-card h2 { display: flex; align-items: center; }
@@ -175,7 +175,7 @@ tbody tr.retired td { color: var(--muted); }
 /* Gaps view: legends side by side, each with its title above. */
 .legends { display: flex; flex-wrap: wrap; gap: 8px 0; margin-bottom: 10px; }
 .legend-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-#gaps g[aria-label="fy-axis tick label"] text { font-size: 12px; font-weight: 600; }
+#gaps-tyres g[aria-label="fy-axis tick label"] text { font-size: 12px; font-weight: 600; }
 .stack-caption { font-size: 11px; color: var(--muted); margin: 6px 0 -2px; }
 .legend-row + .legend-row { border-left: 1px solid var(--line); margin-left: 18px; padding-left: 18px; }
 .legend-title { color: var(--muted); font-size: 12px; font-weight: 600; }
@@ -227,7 +227,7 @@ footer {
   #page-nav button { flex: 1; min-width: 0; }
 }
 
-/* ---------- weather & tyres chart (overview, selected year) ---------- */
+/* ---------- Weather & tyres (overview, selected year) ---------- */
 /* panels stacked on one lap axis, spaced apart so each keeps its own axes */
 .wt-stack { position: relative; outline: none; isolation: isolate; } /* own stacking context: the sticky header stays on top */
 .wt-stack:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
@@ -286,7 +286,7 @@ g[aria-label="tip"] text { font-size: 12px; }
 .unrolled-body > figure { margin: 0; flex: 1 1 0; min-width: 420px; }
 .unrolled-rail { width: 220px; flex: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
 
-/* ---------- pit stops chart (overview, selected year) ---------- */
+/* ---------- Pit times (overview, selected year) ---------- */
 /* colours: field = --muted, highlighted drivers = --pit-highlight, columns = the --status-* race status colours */
 /* toggles use the shared .gap-picker buttons; legend is .pits-legend (.pit-key belongs to the gaps view) */
 .pits-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
@@ -324,114 +324,114 @@ g[aria-label="tip"] text { font-size: 12px; }
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); font-size: 12px; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .pit-f { transition: none; } }
 
-/* ---------- Franken-lap (overview) ---------- */
-.fr-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 10px; }
-.fr-kpi { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.fr-kpi div, .fr-kpi span { font-size: 12px; color: var(--muted); }
-.fr-kpi b { font-size: 20px; font-variant-numeric: tabular-nums; }
-.fr-kpi b small { font-size: 13px; font-weight: 500; color: var(--muted); }
-.fr-controls { margin-bottom: 6px; }
-.fr-body.side { display: flex; gap: 24px; align-items: flex-start; }
-.fr-body.side .fr-right { flex: none; width: 320px; box-sizing: border-box; border-left: 1px solid var(--line); padding-left: 16px; }
-.fr-body.side .fr-kpis { grid-template-columns: 1fr; margin-top: 0; margin-bottom: 22px; }
-.fr-side { font-size: 12.5px; }
-.fr-side-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-.fr-side table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-.fr-side td { padding: 2px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.fr-side td:not(:first-child) { text-align: right; }
-.fr-side td.bar { width: 40%; }
-.fr-side td.bar span { display: block; height: 9px; border-radius: 2px; }
-.fr-side td.bar svg { display: block; width: 100%; height: 10px; }
-.fr-side tr.me td { font-weight: 700; background: color-mix(in srgb, var(--text) 5%, transparent); }
-.fr-side i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
-.fr-side p { margin: 8px 0 0; line-height: 1.45; }
-.fr-muted { color: var(--muted); font-size: 12px; }
-.fr-status { min-height: 18px; }
-@media (max-width: 900px) { .fr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ---------- Combined best lap (overview) ---------- */
+.cbl-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 10px; }
+.cbl-kpi { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cbl-kpi div, .cbl-kpi span { font-size: 12px; color: var(--muted); }
+.cbl-kpi b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.cbl-kpi b small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.cbl-controls { margin-bottom: 6px; }
+.cbl-body.side { display: flex; gap: 24px; align-items: flex-start; }
+.cbl-body.side .cbl-right { flex: none; width: 320px; box-sizing: border-box; border-left: 1px solid var(--line); padding-left: 16px; }
+.cbl-body.side .cbl-kpis { grid-template-columns: 1fr; margin-top: 0; margin-bottom: 22px; }
+.cbl-side { font-size: 12.5px; }
+.cbl-side-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.cbl-side table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.cbl-side td { padding: 2px 4px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.cbl-side td:not(:first-child) { text-align: right; }
+.cbl-side td.bar { width: 40%; }
+.cbl-side td.bar span { display: block; height: 9px; border-radius: 2px; }
+.cbl-side td.bar svg { display: block; width: 100%; height: 10px; }
+.cbl-side tr.me td { font-weight: 700; background: color-mix(in srgb, var(--text) 5%, transparent); }
+.cbl-side i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+.cbl-side p { margin: 8px 0 0; line-height: 1.45; }
+.cbl-muted { color: var(--muted); font-size: 12px; }
+.cbl-status { min-height: 18px; }
+@media (max-width: 900px) { .cbl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ---------- parallel coordinates (views/parallel.js) ---------- */
-/* field = one muted colour in the back, selected driver = --pc-highlight on top; tooltip reuses .pit-tip */
-.pc-box { position: relative; }
-.pc-who { color: var(--pc-highlight); }
-.pc-line { stroke: var(--muted); stroke-width: 1.2; stroke-opacity: 0.18; stroke-linejoin: round; transition: stroke-opacity 0.15s; }
-.pc-line.pv { stroke: var(--text); stroke-opacity: 0.9; stroke-width: 2; }
-.pc-sel { stroke: var(--pc-highlight); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
-.pc-hit { stroke: transparent; stroke-width: 9; cursor: pointer; pointer-events: stroke; }
-.pc-axis .domain, .pc-axis .tick line { stroke: var(--muted); stroke-width: 1.6; }
-.pc-axis .domain { filter: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.25)); }
-.pc-axis .tick text { fill: var(--muted); font-size: 10px; }
-.pc-axis-title { fill: var(--text); font-size: 11px; font-weight: 600; }
-.pc-broken .domain { fill: none; }
-.pc-broken text:not(.pc-axis-title) { fill: var(--muted); font-size: 10px; }
-.pc-label { fill: var(--muted); font-size: 10px; cursor: pointer; outline: none; }
-.pc-label:hover, .pc-label:focus-visible { fill: var(--text); font-weight: 600; text-decoration: underline; }
-.pc-label.sel { fill: var(--pc-highlight); font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .pc-line { transition: none; } }
-/* ---------- dirty air (overview) ---------- */
+/* ---------- Factor correlation (overview) ---------- */
+/* field = one muted colour in the back, selected driver = --fc-highlight on top; tooltip reuses .pit-tip */
+.fc-box { position: relative; }
+.fc-who { color: var(--fc-highlight); }
+.fc-line { stroke: var(--muted); stroke-width: 1.2; stroke-opacity: 0.18; stroke-linejoin: round; transition: stroke-opacity 0.15s; }
+.fc-line.pv { stroke: var(--text); stroke-opacity: 0.9; stroke-width: 2; }
+.fc-sel { stroke: var(--fc-highlight); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.fc-hit { stroke: transparent; stroke-width: 9; cursor: pointer; pointer-events: stroke; }
+.fc-axis .domain, .fc-axis .tick line { stroke: var(--muted); stroke-width: 1.6; }
+.fc-axis .domain { filter: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.25)); }
+.fc-axis .tick text { fill: var(--muted); font-size: 10px; }
+.fc-axis-title { fill: var(--text); font-size: 11px; font-weight: 600; }
+.fc-broken .domain { fill: none; }
+.fc-broken text:not(.fc-axis-title) { fill: var(--muted); font-size: 10px; }
+.fc-label { fill: var(--muted); font-size: 10px; cursor: pointer; outline: none; }
+.fc-label:hover, .fc-label:focus-visible { fill: var(--text); font-weight: 600; text-decoration: underline; }
+.fc-label.sel { fill: var(--fc-highlight); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .fc-line { transition: none; } }
+/* ---------- Car-to-car proximity (overview) ---------- */
 /* bars grey, colour only on the arcs: purple = followed, orange = followed by */
-:root { --da-follow: #55555a; --da-followed: #c8c8c5; --da-arc: #7b3fe4; --da-in: #e08214; --da-gained: #1a9850; }
-.da-box { position: relative; }
-.da-chart { display: block; max-width: 100%; height: auto; font-size: 11px; }
-.da-chart text { font-variant-numeric: tabular-nums; }
-.da-label { fill: var(--muted); }
-.da-name { font-size: 12px; fill: var(--text); }
-.da-row { cursor: pointer; }
-.da-row-bg { fill: transparent; }
-.da-row.sel .da-row-bg { fill: #fff4c2; }
-.da-row.sel .da-name, .da-row.pinned .da-name, .da-row.pair .da-name { font-weight: 700; }
-.da-row.pinned .da-row-bg { stroke: var(--da-arc); stroke-width: 1.5; }
-.da-axis { stroke: #bbb; }
-rect.da-follow { fill: var(--da-follow); }
-rect.da-followed { fill: var(--da-followed); }
-.da-cost { font-size: 11.5px; fill: #bbb; }
-.da-cost.lost { fill: var(--accent); }
-.da-cost.gained { fill: var(--da-gained); }
-.da-arc { fill: none; stroke: var(--da-arc); stroke-opacity: 0.35; pointer-events: none; }
-.da-arc.out { stroke-opacity: 0.85; }
-.da-arc.in { stroke: var(--da-in); stroke-opacity: 0.85; }
-.da-arc.faded { stroke-opacity: 0.06; }
-.da-arc.dim:not(.faded) { stroke-opacity: 0.3; }
-.da-arc.hl { stroke-opacity: 1; }
-.da-arc-hit { fill: none; stroke: transparent; cursor: pointer; }
-.da-key { display: inline-block; width: 12px; height: 10px; }
-.da-key.da-follow { background: var(--da-follow); }
-.da-key.da-followed { background: var(--da-followed); }
-.da-key.line { height: 3px; width: 16px; border-radius: 2px; }
-.da-key.line.out { background: var(--da-arc); }
-.da-key.line.in { background: var(--da-in); }
+:root { --cp-follow: #55555a; --cp-followed: #c8c8c5; --cp-arc: #7b3fe4; --cp-in: #e08214; --cp-gained: #1a9850; }
+.cp-box { position: relative; }
+.cp-chart { display: block; max-width: 100%; height: auto; font-size: 11px; }
+.cp-chart text { font-variant-numeric: tabular-nums; }
+.cp-label { fill: var(--muted); }
+.cp-name { font-size: 12px; fill: var(--text); }
+.cp-row { cursor: pointer; }
+.cp-row-bg { fill: transparent; }
+.cp-row.sel .cp-row-bg { fill: #fff4c2; }
+.cp-row.sel .cp-name, .cp-row.pinned .cp-name, .cp-row.pair .cp-name { font-weight: 700; }
+.cp-row.pinned .cp-row-bg { stroke: var(--cp-arc); stroke-width: 1.5; }
+.cp-axis { stroke: #bbb; }
+rect.cp-follow { fill: var(--cp-follow); }
+rect.cp-followed { fill: var(--cp-followed); }
+.cp-cost { font-size: 11.5px; fill: #bbb; }
+.cp-cost.lost { fill: var(--accent); }
+.cp-cost.gained { fill: var(--cp-gained); }
+.cp-arc { fill: none; stroke: var(--cp-arc); stroke-opacity: 0.35; pointer-events: none; }
+.cp-arc.out { stroke-opacity: 0.85; }
+.cp-arc.in { stroke: var(--cp-in); stroke-opacity: 0.85; }
+.cp-arc.faded { stroke-opacity: 0.06; }
+.cp-arc.dim:not(.faded) { stroke-opacity: 0.3; }
+.cp-arc.hl { stroke-opacity: 1; }
+.cp-arc-hit { fill: none; stroke: transparent; cursor: pointer; }
+.cp-key { display: inline-block; width: 12px; height: 10px; }
+.cp-key.cp-follow { background: var(--cp-follow); }
+.cp-key.cp-followed { background: var(--cp-followed); }
+.cp-key.line { height: 3px; width: 16px; border-radius: 2px; }
+.cp-key.line.out { background: var(--cp-arc); }
+.cp-key.line.in { background: var(--cp-in); }
 
-/* ---------- tyre cliff (comparison) ---------- */
+/* ---------- Stint trends (comparison) ---------- */
 /* dots = tyre compound, black = trend segments, dashed = change of trend: red cliff, green pace up, grey other */
-.cliff-box { position: relative; }
-.cliff-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px 20px; margin: 6px 0 8px; }
-.cliff-panel { min-width: 0; }
-.cliff-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
-.cliff-title small { font-weight: normal; color: var(--muted); }
-.cliff-chart { display: block; max-width: 100%; height: auto; overflow: visible; font-size: 11px; }
-.cliff-chart text { font-variant-numeric: tabular-nums; }
-.cliff-axis text { fill: var(--muted); }
-.cliff-axis path, .cliff-axis line { stroke: var(--line); }
-.cliff-label { fill: var(--muted); }
-.cliff-trend { stroke: var(--text); stroke-width: 2; }
-.cliff-dot { stroke: #555; stroke-width: 0.6; cursor: pointer; }
-.cliff-dot.picked { stroke: var(--text); stroke-width: 2; }
-.cliff-mark { stroke-width: 1.5; stroke-dasharray: 4 3; }
-.cliff-hover { fill: transparent; cursor: crosshair; }
-.cliff-cursor { pointer-events: none; }
-.cliff-cursor line { stroke: var(--text); stroke-width: 1; }
-.cliff-cursor circle { fill: none; stroke: var(--text); stroke-width: 1.5; }
-.cliff-cursor-bg { fill: var(--card); fill-opacity: 0.92; stroke: var(--line); }
-.cliff-cursor-main { font-size: 10px; font-weight: 600; fill: var(--text); }
-.cliff-cursor-sub { font-size: 9.5px; fill: var(--muted); }
-.pits-legend .cliff-mark { stroke-width: 2.5; stroke-dasharray: 4 2; }
-.cliff-mark.cliff { stroke: var(--accent); }
-.cliff-mark.push { stroke: #1a9850; }
-.cliff-mark.change { stroke: var(--muted); }
-.cliff-mark-label { font-size: 10.5px; font-weight: 600; }
-.cliff-mark-label.cliff { fill: var(--accent); }
-.cliff-mark-label.push { fill: #1a9850; }
-.cliff-mark-label.change { fill: var(--muted); }
-/* ---------- overtakes (overview) ---------- */
+.stint-box { position: relative; }
+.stint-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px 20px; margin: 6px 0 8px; }
+.stint-panel { min-width: 0; }
+.stint-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.stint-title small { font-weight: normal; color: var(--muted); }
+.stint-chart { display: block; max-width: 100%; height: auto; overflow: visible; font-size: 11px; }
+.stint-chart text { font-variant-numeric: tabular-nums; }
+.stint-axis text { fill: var(--muted); }
+.stint-axis path, .stint-axis line { stroke: var(--line); }
+.stint-label { fill: var(--muted); }
+.stint-trend { stroke: var(--text); stroke-width: 2; }
+.stint-dot { stroke: #555; stroke-width: 0.6; cursor: pointer; }
+.stint-dot.picked { stroke: var(--text); stroke-width: 2; }
+.stint-mark { stroke-width: 1.5; stroke-dasharray: 4 3; }
+.stint-hover { fill: transparent; cursor: crosshair; }
+.stint-cursor { pointer-events: none; }
+.stint-cursor line { stroke: var(--text); stroke-width: 1; }
+.stint-cursor circle { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.stint-cursor-bg { fill: var(--card); fill-opacity: 0.92; stroke: var(--line); }
+.stint-cursor-main { font-size: 10px; font-weight: 600; fill: var(--text); }
+.stint-cursor-sub { font-size: 9.5px; fill: var(--muted); }
+.pits-legend .stint-mark { stroke-width: 2.5; stroke-dasharray: 4 2; }
+.stint-mark.cliff { stroke: var(--accent); }
+.stint-mark.push { stroke: #1a9850; }
+.stint-mark.change { stroke: var(--muted); }
+.stint-mark-label { font-size: 10.5px; font-weight: 600; }
+.stint-mark-label.cliff { fill: var(--accent); }
+.stint-mark-label.push { fill: #1a9850; }
+.stint-mark-label.change { fill: var(--muted); }
+/* ---------- Overtakes (overview) ---------- */
 /* bluish green = overtakes made, vermilion = got overtaken (Okabe-Ito pair, stays distinct with colour blindness) */
 :root { --ot-done: #009E73; --ot-lost: #D55E00; --ot-diff: #1d1d1f; }
 .ot-controls { display: flex; flex-wrap: wrap; gap: 0 24px; }

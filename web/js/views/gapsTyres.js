@@ -1,4 +1,4 @@
-// Gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
+// Gaps & tyres: gaps to the best-placed of 4 drivers, one bar per lap coloured by compound.
 import { d3, Plot, NEUTRALISATION, STATUS_ORDER, latestOnly, cssColor, tyreColors, statusFill, statusLegend as statusKey } from "../lib.js";
 import { loadRace, loadDrivers, isRetired, validLap } from "../data.js";
 import { setState, MAX_DRIVERS } from "../state.js";
@@ -7,7 +7,7 @@ const STATUS_CODE = {SC: "4", VSC: "6", RED: "5"};
 
 const LABEL = {LAP1: "Start", RESTART: "Restart", PIT: "Pit stop"};
 
-export function createGaps(el, pickerEl) {
+export function createGapsTyres(el, pickerEl) {
     let mode = "cum"; // "cum" | "lap"
     let clickTimer = null, pickBefore = null;
     const update = latestOnly(async (state, isCurrent) => {

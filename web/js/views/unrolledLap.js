@@ -5,13 +5,13 @@
 import { d3, Plot, latestOnly, cssColor } from "../lib.js";
 import { loadRace, loadDrivers, loadTrack, loadTelemetry } from "../data.js";
 import { setState } from "../state.js";
-import { gapRows } from "./gaps.js";
+import { gapRows } from "./gapsTyres.js";
 
 const STEP = 50; // metres per cell
 // fixed class width (s): a single lap varies more than the average of many laps
 const CLASS = { lap: 0.02, avg: 0.01 };
 
-export function createUnrolled(el) {
+export function createUnrolledLap(el) {
   return latestOnly(async (state, isCurrent) => {
     // the reference is state.driver, never a position in state.drivers
     const refId = state.driver;

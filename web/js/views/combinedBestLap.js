@@ -3,7 +3,7 @@ import { loadTrack, loadRace, loadFranken } from "../data.js";
 import { setState, MAX_DRIVERS } from "../state.js";
 import { preferB } from "./telemetryStrip.js";
 
-export function createFranken(el) {
+export function createCombinedBestLap(el) {
   let raf = null;
 
   const update = latestOnly(async (state, isCurrent) => {
@@ -30,8 +30,8 @@ export function createFranken(el) {
 
     // ---------- headline ----------
     const head = document.createElement("div");
-    head.className = "fr-kpis";
-    const kpi = (label, value, sub, delta) => `<div class="fr-kpi"><div>${label}</div>` +
+    head.className = "cbl-kpis";
+    const kpi = (label, value, sub, delta) => `<div class="cbl-kpi"><div>${label}</div>` +
       `<b>${value}${delta == null ? "" : ` <small title="to the combined best lap">${sgn(delta)} s</small>`}</b><span>${sub}</span></div>`;
     const best = (id) => fr.drivers[id].best;
     head.innerHTML =
@@ -42,7 +42,7 @@ export function createFranken(el) {
 
     // ---------- controls ----------
     const ctl = document.createElement("div");
-    ctl.className = "gap-picker fr-controls";
+    ctl.className = "gap-picker cbl-controls";
     const btn = (text, on, click) => {
       const b = Object.assign(document.createElement("button"), { type: "button", textContent: text });
       b.classList.toggle("on", on);
@@ -119,13 +119,13 @@ export function createFranken(el) {
 
     // ---------- side panel ----------
     const side = document.createElement("div");
-    side.className = "fr-side";
+    side.className = "cbl-side";
     const owned = d3.rollups(P, (v) => v.length, (p) => p.owner).sort((a, b) => b[1] - a[1]);
     const overview = () => {
       hl.style("display", "none");
       const rows = owned.map(([id, n]) => `<tr${id === me ? ' class="me"' : ""}><td><i ${swatch(id)}></i>${abbr(id)}</td><td>${n}</td>` +
         `<td class="bar"><span ${swatch(id, `width:${(n / owned[0][1]) * 100}%;`)}></span></td></tr>`).join("");
-      side.innerHTML = `<div class="fr-side-title">Pieces owned</div><table>${rows}</table>`;
+      side.innerHTML = `<div class="cbl-side-title">Pieces owned</div><table>${rows}</table>`;
     };
     const focus = (p, j) => {
       hl.attr("d", piecePath(p)).style("display", null);
@@ -133,7 +133,7 @@ export function createFranken(el) {
       const shown = ranked.slice(0, 6);
       if (me && !shown.some((r) => r.id === me)) shown.push(ranked.find((r) => r.id === me));
       const t0 = ranked[0].t;
-      side.innerHTML = `<div class="fr-side-title">${p.name} <span class="fr-muted">${Math.round(p.from)}–${Math.round(p.to)} m</span></div>` +
+      side.innerHTML = `<div class="cbl-side-title">${p.name} <span class="cbl-muted">${Math.round(p.from)}–${Math.round(p.to)} m</span></div>` +
         `<table>${shown.map((r) => `<tr${r.id === me ? ' class="me"' : ""}><td><i ${swatch(r.id)}></i>${abbr(r.id)}</td>` +
           `<td>${r.t.toFixed(3)}</td><td>${r.t === t0 ? "" : "+" + (r.t - t0).toFixed(3)}</td></tr>`).join("")}</table>`;
     };
@@ -183,14 +183,14 @@ export function createFranken(el) {
       };
       raf = requestAnimationFrame(step);
     }
-    const status = Object.assign(document.createElement("div"), { className: "fr-muted fr-status" });
+    const status = Object.assign(document.createElement("div"), { className: "cbl-muted cbl-status" });
 
     const body = document.createElement("div");
-    body.className = sideW ? "fr-body side" : "fr-body";
+    body.className = sideW ? "cbl-body side" : "cbl-body";
     const mapBox = document.createElement("div");
     mapBox.append(ctl, svg.node(), status);
     const right = document.createElement("div"); // lap times on top, pieces owned / piece ranking below
-    right.className = "fr-right";
+    right.className = "cbl-right";
     if (sideW) right.style.width = `${sideW}px`;
     right.append(head, side);
     body.append(mapBox, right);

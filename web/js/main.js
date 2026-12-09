@@ -4,17 +4,17 @@ import { state, setState, onChange, readUrl, MAX_DRIVERS, withRef } from "./stat
 import { loadRaces, loadRace, loadDrivers, fastestLapOf, validLap  } from "./data.js";
 import { createTrack } from "./views/track.js";
 import { createResults } from "./views/results.js";
-import { createPositions } from "./views/positions.js";
+import { createPositionsByLap } from "./views/positionsByLap.js";
 import { createWeather } from "./views/weather.js";
-import { createGaps } from "./views/gaps.js";
+import { createGapsTyres } from "./views/gapsTyres.js";
 import { createWeatherTyres } from "./views/weatherTyres.js";
 import { createTelemetryStrip } from "./views/telemetryStrip.js";
-import { createUnrolled } from "./views/unrolled.js";
-import { createPitStops } from "./views/pitStops.js";
-import { createFranken } from "./views/franken.js";
-import { createParallel } from "./views/parallel.js";
-import { createDirtyAir } from "./views/dirtyAir.js";
-import { createTyreCliff } from "./views/tyreCliff.js";
+import { createUnrolledLap } from "./views/unrolledLap.js";
+import { createPitTimes } from "./views/pitTimes.js";
+import { createCombinedBestLap } from "./views/combinedBestLap.js";
+import { createFactorCorrelation } from "./views/factorCorrelation.js";
+import { createCarProximity } from "./views/carProximity.js";
+import { createStintTrends } from "./views/stintTrends.js";
 import { createOvertakes } from "./views/overtakes.js";
 
 const $ = (id) => document.getElementById(id);
@@ -28,17 +28,17 @@ let races = [];
 const views = [
   { page: "overview", update: createTrack($("track"), $("track-note")) },
   { page: "overview", update: createResults($("results"), $("results-order")) },
-  { page: "overview", update: createPositions($("positions")) },
+  { page: "overview", update: createPositionsByLap($("positions-by-lap")) },
   { page: "overview", update: createWeather($("weather")) },
   { page: "overview", update: createWeatherTyres($("weather-tyres")) },
-  { page: "overview", update: createPitStops($("pit-stops")) },
-  { page: "overview", update: createParallel($("parallel")) },
-  { page: "overview", update: createFranken($("franken")) },
-  { page: "overview", update: createDirtyAir($("dirty-air")) },
-  { page: "compare", update: createGaps($("gaps"), $("compare-drivers")) },
+  { page: "overview", update: createPitTimes($("pit-times")) },
+  { page: "overview", update: createFactorCorrelation($("factor-correlation")) },
+  { page: "overview", update: createCombinedBestLap($("combined-best-lap")) },
+  { page: "overview", update: createCarProximity($("car-proximity")) },
+  { page: "compare", update: createGapsTyres($("gaps-tyres"), $("compare-drivers")) },
   { page: "overview", update: createOvertakes($("overtakes")) },
-  { page: "compare", update: createUnrolled($("unrolled")) },
-  { page: "compare", update: createTyreCliff($("tyre-cliff")) },
+  { page: "compare", update: createUnrolledLap($("unrolled-lap")) },
+  { page: "compare", update: createStintTrends($("stint-trends")) },
   { page: "compare", update: createTelemetryStrip($("telemetry-strip")) },
 ];
 

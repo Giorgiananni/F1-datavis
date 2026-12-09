@@ -1,4 +1,4 @@
-// Tyre cliff (comparison): inside every stint, the laps where the lap time trend changes.
+// Stint trends (comparison): inside every stint, the laps where the lap time trend changes.
 // Each stint is split into straight segments by changepoint detection (optimal partitioning, the optimum PELT
 // finds, Killick et al. 2012), a new segment only when it explains the lap times much better (BIC-like penalty).
 // A change is a cliff when the slope grows by more than CLIFF_SLOPE, a pace up when lap times drop by more than
@@ -12,7 +12,7 @@ const SLOW = 1.04, MIN_SEG = 5, CLIFF_SLOPE = 0.05, CLIFF_MIN = 0.03, PUSH_JUMP 
 const NEUTRALISED = /[4567]/;
 const KIND = { cliff: "cliff", push: "pace up", change: "other change" };
 
-export function createTyreCliff(el) {
+export function createStintTrends(el) {
   return latestOnly(async (state, isCurrent) => {
     const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
     if (!isCurrent()) return;
@@ -29,7 +29,7 @@ export function createTyreCliff(el) {
     const showLap = (lap) => { for (const c of charts) c.showLap(lap); };
 
     const used = new Set();
-    const grid = Object.assign(document.createElement("div"), { className: "cliff-grid" });
+    const grid = Object.assign(document.createElement("div"), { className: "stint-grid" });
     grid.style.setProperty("--cols", cols);
     for (const id of ids) {
       const stints = d3.groups(cleanLaps(drivers[id]?.laps ?? []).filter((l) => l.lapNumber >= from && l.lapNumber <= to), (l) => l.stint)
@@ -37,8 +37,8 @@ export function createTyreCliff(el) {
         .filter((s) => s.pts.length >= 3);
       for (const s of stints) { s.segs = segment(s.pts); used.add(s.compound); }
 
-      const panel = Object.assign(document.createElement("div"), { className: "cliff-panel" });
-      const title = Object.assign(document.createElement("div"), { className: "cliff-title" });
+      const panel = Object.assign(document.createElement("div"), { className: "stint-panel" });
+      const title = Object.assign(document.createElement("div"), { className: "stint-title" });
       title.innerHTML = `<span class="team-color" style="background:${byId[id].TeamColor}"></span>${byId[id].Abbreviation}` +
         (id === state.driver ? " <small>reference</small>" : "");
       panel.append(title);
@@ -62,44 +62,44 @@ function chart({ width, from, to, stints, abbr, pick, tyre, showLap }) {
   const all = stints.flatMap((s) => s.pts.map((p) => ({ ...p, s })));
   const x = d3.scaleLinear([from - 0.5, to + 0.5], [m.l, width - m.r]);
   const y = d3.scaleLinear(d3.extent(all, (p) => p.y), [height - m.b, m.t]).nice();
-  const svg = d3.create("svg").attr("class", "cliff-chart").attr("viewBox", `0 0 ${width} ${height}`)
+  const svg = d3.create("svg").attr("class", "stint-chart").attr("viewBox", `0 0 ${width} ${height}`)
     .attr("width", width).attr("height", height).attr("role", "img").attr("aria-label", `Lap times of ${abbr} with changes of trend`);
 
-  svg.append("g").attr("class", "cliff-axis").attr("transform", `translate(0,${height - m.b})`)
+  svg.append("g").attr("class", "stint-axis").attr("transform", `translate(0,${height - m.b})`)
     .call(d3.axisBottom(x).ticks(Math.min(10, Math.floor(width / 60))).tickFormat(d3.format("d")));
-  svg.append("g").attr("class", "cliff-axis").attr("transform", `translate(${m.l},0)`)
+  svg.append("g").attr("class", "stint-axis").attr("transform", `translate(${m.l},0)`)
     .call(d3.axisLeft(y).ticks(5).tickSize(-(width - m.l - m.r)).tickFormat((s) => lapClock(s)))
     .call((g) => g.select(".domain").remove());
-  svg.append("text").attr("class", "cliff-label").attr("x", width - m.r).attr("y", height - 2).attr("text-anchor", "end").text("Lap →");
+  svg.append("text").attr("class", "stint-label").attr("x", width - m.r).attr("y", height - 2).attr("text-anchor", "end").text("Lap →");
 
   for (const s of stints) {
     s.segs.forEach((g, k) => {
       const x0 = s.pts[g.i].x, x1 = s.pts[g.j - 1].x;
-      svg.append("line").attr("class", "cliff-trend").attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(g.a + g.b * x0)).attr("y2", y(g.a + g.b * x1));
+      svg.append("line").attr("class", "stint-trend").attr("x1", x(x0)).attr("x2", x(x1)).attr("y1", y(g.a + g.b * x0)).attr("y2", y(g.a + g.b * x1));
       if (k === 0) return;
       const prev = s.segs[k - 1], at = s.pts[g.i];
       const jump = (g.a + g.b * at.x) - (prev.a + prev.b * at.x);
       const kind = g.b - prev.b > CLIFF_SLOPE && g.b > CLIFF_MIN && jump > -0.15 ? "cliff" : jump < PUSH_JUMP ? "push" : "change";
       const cx = x(at.x - 0.5);
-      svg.append("line").attr("class", `cliff-mark ${kind}`).attr("x1", cx).attr("x2", cx).attr("y1", m.t - 6).attr("y2", height - m.b);
-      svg.append("text").attr("class", `cliff-mark-label ${kind}`).attr("x", cx + 3).attr("y", m.t - 9)
+      svg.append("line").attr("class", `stint-mark ${kind}`).attr("x1", cx).attr("x2", cx).attr("y1", m.t - 6).attr("y2", height - m.b);
+      svg.append("text").attr("class", `stint-mark-label ${kind}`).attr("x", cx + 3).attr("y", m.t - 9)
         .text(kind === "cliff" ? `${KIND[kind]} · age ${at.l.tyreLife}` : KIND[kind]);
     });
   }
 
   svg.append("g").selectAll("circle").data(all).join("circle")
-    .attr("class", (p) => `cliff-dot${p.x === pick ? " picked" : ""}`)
+    .attr("class", (p) => `stint-dot${p.x === pick ? " picked" : ""}`)
     .attr("cx", (p) => x(p.x)).attr("cy", (p) => y(p.y)).attr("r", (p) => (p.x === pick ? 6 : 3.6))
     .attr("fill", (p) => tyre[p.s.compound] ?? "#ccc");
 
   // cursor: vertical line, ring on the lap and its values next to it
-  const cursor = svg.append("g").attr("class", "cliff-cursor").style("display", "none");
+  const cursor = svg.append("g").attr("class", "stint-cursor").style("display", "none");
   const rule = cursor.append("line").attr("y1", m.t).attr("y2", height - m.b);
   const ring = cursor.append("circle").attr("r", 7);
-  const bg = cursor.append("rect").attr("class", "cliff-cursor-bg").attr("rx", 4);
+  const bg = cursor.append("rect").attr("class", "stint-cursor-bg").attr("rx", 4);
   const label = cursor.append("text");
-  const line1 = label.append("tspan").attr("class", "cliff-cursor-main");
-  const line2 = label.append("tspan").attr("class", "cliff-cursor-sub");
+  const line1 = label.append("tspan").attr("class", "stint-cursor-main");
+  const line2 = label.append("tspan").attr("class", "stint-cursor-sub");
   const byLap = new Map(all.map((p) => [p.x, p]));
 
   const node = svg.node();
@@ -123,7 +123,7 @@ function chart({ width, from, to, stints, abbr, pick, tyre, showLap }) {
     const [px] = d3.pointer(event, node);
     return Math.max(from, Math.min(to, Math.round(x.invert(px))));
   };
-  svg.append("rect").attr("class", "cliff-hover").attr("x", m.l).attr("y", m.t).attr("width", width - m.l - m.r).attr("height", height - m.t - m.b)
+  svg.append("rect").attr("class", "stint-hover").attr("x", m.l).attr("y", m.t).attr("width", width - m.l - m.r).attr("height", height - m.t - m.b)
     .on("pointermove", (event) => showLap(lapAt(event)))
     .on("pointerleave", () => showLap(null))
     .on("click", (event) => setState({ pick: lapAt(event) }));
@@ -178,10 +178,10 @@ export function segment(points) {
 
 function legend(tyre, compounds) {
   const key = (svg, label) => `<span><svg width="16" height="12" viewBox="-8 -6 16 12">${svg}</svg>${label}</span>`;
-  const mark = (kind) => `<line class="cliff-mark ${kind}" x1="-8" x2="8"/>`;
+  const mark = (kind) => `<line class="stint-mark ${kind}" x1="-8" x2="8"/>`;
   const div = Object.assign(document.createElement("div"), { className: "pits-legend" });
   div.innerHTML = [
-    ...compounds.map((c) => key(`<circle class="cliff-dot" r="4" fill="${tyre[c]}"/>`, title(c))),
+    ...compounds.map((c) => key(`<circle class="stint-dot" r="4" fill="${tyre[c]}"/>`, title(c))),
     key(mark("cliff"), "cliff"),
     key(mark("push"), "pace up"),
     key(mark("change"), KIND.change),

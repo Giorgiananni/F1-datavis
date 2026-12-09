@@ -203,28 +203,43 @@ web/
     state.js          shared selection {year, driver, drivers, lap}, kept in the URL (?year=2021&driver=hamilton&drivers=hamilton,norris&lap=22)
     data.js           loads and caches the JSON files
     lib.js            D3 + Plot imports, track status colours, latestOnly helper
-    views/
+    views/            one file per card, named after the card title (Overview page first, then Comparison, in page order)
       track.js        Track & weather, track map (D3): corners, start/finish, pit lane, selected lap coloured by speed
-      results.js      Results table, click a row = select driver
-      positions.js    Positions by lap (Plot) from the grid (x = 0, pit lane starters at the back), SC / VSC / red flag bands, click = select driver and lap
       weather.js      Track & weather, weather of the selected lap above the track map
-      gaps.js         Gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time drawn as a scale-stack bar chart (Hlawatsch et al., EuroVis 2013: each driver row split into linear bands such as 0–2 s and 0–50 s, scales picked per driver; only red-flag laps left out), race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
+      results.js      Results table, click a row = select driver
+      overtakes.js    Overtakes (D3, Overview page): per driver, passes made (right) and suffered (left) on one shared scale,
+                      thin inner bar = the difference; buttons choose the kinds counted (track, pits, SC/VSC, DNF) and the sort order;
+                      click a driver = select them
+      combinedBestLap.js  Combined best lap (D3, Overview page): track map cut into corner pieces coloured by their owner,
+                      faded when the owner wins under half of the re-samples; team colours toned down, selected driver stronger,
+                      ghost race against their fastest lap; hover = ranking of the piece, click = its owner becomes B in the Telemetry strip
+      positionsByLap.js  Positions by lap (Plot) from the grid (x = 0, pit lane starters at the back), SC / VSC / red flag bands, click = select driver and lap
+      factorCorrelation.js  Factor correlation (D3, Overview page): parallel coordinates, one line per driver across Grid, First stint,
+                      Pit stops, Avg pit lane (broken axis), Pit swaps net, Places gained, Finish; selected driver on top,
+                      hover a line = every value, click a line or a driver code = select that driver
+      weatherTyres.js Weather & tyres (Plot, Overview page): temperature, humidity, wind and share of the cars on each compound,
+                      stacked on one lap axis, rain as a background column; fixed y scales so the years compare;
+                      hover = one tooltip with every value, click = select the lap; the selected driver's tyre on the selected lap is highlighted
+      pitTimes.js     Pit times (D3, Overview page): pit lane time of every stop by lap, full scale break (typical stops in a framed,
+                      zoomed box, outliers in their own boxes, stops over 60 s as arrows), SC / VSC / red flag bands;
+                      selected driver highlighted, click a dot = select that driver
+      carProximity.js Car-to-car proximity (D3, Overview page): laps each driver spent less than 1 s behind another car and with one
+                      less than 1 s behind, arcs = who followed whom, cost = lap time lost against their own clean-air pace;
+                      hover a driver = their arcs, click = select them and pin their arcs (click again or on empty space to unpin), click an arc = the pair in Comparison
       telemetryStrip.js  Telemetry strip (Plot, Comparison page): fastest laps of the reference (A) and one chosen driver (B)
                       against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
                       corner numbers on the x axis, one hover cursor through all rows; a Passes row and, on the right, a track map of where A and B passed each other over the whole race (dot in the colour of who passed), with a car that follows the cursor;
                       hovering a dot moves the strip cursor there; choice of kinds shown, counts and field average below
-      franken.js      Combined best lap (D3, Overview page): track map cut into corner pieces coloured by their owner,
-                      faded when the owner wins under half of the re-samples; team colours toned down, selected driver stronger,
-                      ghost race against their fastest lap; hover = ranking of the piece, click = its owner becomes B in the Telemetry strip
-      dirtyAir.js     Car-to-car proximity (D3, Overview page): laps each driver spent less than 1 s behind another car and with one
-                      less than 1 s behind, arcs = who followed whom, cost = lap time lost against their own clean-air pace;
-                      hover a driver = their arcs, click = select them and pin their arcs (click again or on empty space to unpin), click an arc = the pair in Comparison
-      tyreCliff.js    Stint trends (D3, Comparison page): lap times of the compared drivers (reference first), each stint split into
+      gapsTyres.js    Gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time drawn as a scale-stack bar chart (Hlawatsch et al., EuroVis 2013: each driver row split into linear bands such as 0–2 s and 0–50 s, scales picked per driver; only red-flag laps left out), race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
+      unrolledLap.js  Unrolled lap (Plot, Comparison page): the lap laid out flat, one row per compared driver, each 50 m cell
+                      coloured by the time gained or lost on the reference; default = average of the comparable laps in the
+                      Gaps & tyres zoom, a lap clicked there = that lap alone
+      stintTrends.js  Stint trends (D3, Comparison page): lap times of the compared drivers (reference first), each stint split into
                       straight segments by changepoint detection; dashed lines = cliff (slope up), pace up or other change;
                       one cursor through all panels (hover = same lap everywhere); follows the Gaps & tyres zoom, click a lap = pick it
 ```
 
-**Adding a view**: create `views/NAME.js` exporting `createNAME(el)` that returns
+**Adding a view**: create `views/NAME.js` (NAME = the card title in camelCase) exporting `createNAME(el)` that returns
 `latestOnly(async (state, isCurrent) => {...})`; load data with `data.js`, draw into `el`, call `setState({...})`
 on clicks. Then add a card in `index.html` and the view in `main.js`.
 
@@ -232,11 +247,11 @@ on clicks. Then add a card in `index.html` and the view in `main.js`.
 
 Papers whose methods are used in the views:
 
-- **Gaps & tyres** (`gaps.js`): M. Hlawatsch, F. Sadlo, M. Burch, D. Weiskopf. *Scale-Stack Bar Charts*. Computer Graphics Forum 32(3), EuroVis 2013. doi:10.1111/cgf.12105. Scale-stack bars with negative values below zero; fig. 3c variant (bar in every band it fits, dashed line where it overflows). Scale ranges: own choice (highest mean bar height, up to 3 scales per sign) instead of the paper's greedy merge.
-- **Factor correlation** (`parallel.js`): R. Thorsøe, P. Locher, H. Rathish, H.-J. Schulz. *A Framework for Axis Breaks in Charts*. VMV 2024. doi:10.2312/vmv.20241198. Broken "Avg pit lane" axis: dynamic optimisation of the squared skew (φ = 0.9), data size scaling, nice bounds (w = 0.9).
-- **Pit times** (`pitStops.js`): W. S. Cleveland. *Graphical Methods for Data Presentation: Full Scale Breaks, Dot Charts, and Multibased Logging*. The American Statistician 38(4), 1984, 270–280. doi:10.1080/00031305.1984.10483224. Full scale break: the typical stops (inside the Tukey fences) in their own framed panel, outliers in separate panels with a gap between them.
-- **Stint trends** (`tyreCliff.js`): R. Killick, P. Fearnhead, I. A. Eckley. *Optimal Detection of Changepoints With a Linear Computational Cost*. Journal of the American Statistical Association 107(500), 2012. Changepoints inside each stint (optimal partitioning with a BIC-like penalty, the optimum PELT finds).
-- **Car-to-car proximity** (`dirtyAir.js`): idea of an exposure / contact network from M. Salathé et al. *A high-resolution human contact network for infectious disease transmission*. PNAS 107(51), 2010. Contact = crossing the line less than 1 s behind another car.
+- **Gaps & tyres** (`gapsTyres.js`): M. Hlawatsch, F. Sadlo, M. Burch, D. Weiskopf. *Scale-Stack Bar Charts*. Computer Graphics Forum 32(3), EuroVis 2013. doi:10.1111/cgf.12105. Scale-stack bars with negative values below zero; fig. 3c variant (bar in every band it fits, dashed line where it overflows). Scale ranges: own choice (highest mean bar height, up to 3 scales per sign) instead of the paper's greedy merge.
+- **Factor correlation** (`factorCorrelation.js`): R. Thorsøe, P. Locher, H. Rathish, H.-J. Schulz. *A Framework for Axis Breaks in Charts*. VMV 2024. doi:10.2312/vmv.20241198. Broken "Avg pit lane" axis: dynamic optimisation of the squared skew (φ = 0.9), data size scaling, nice bounds (w = 0.9).
+- **Pit times** (`pitTimes.js`): W. S. Cleveland. *Graphical Methods for Data Presentation: Full Scale Breaks, Dot Charts, and Multibased Logging*. The American Statistician 38(4), 1984, 270–280. doi:10.1080/00031305.1984.10483224. Full scale break: the typical stops (inside the Tukey fences) in their own framed panel, outliers in separate panels with a gap between them.
+- **Stint trends** (`stintTrends.js`): R. Killick, P. Fearnhead, I. A. Eckley. *Optimal Detection of Changepoints With a Linear Computational Cost*. Journal of the American Statistical Association 107(500), 2012. Changepoints inside each stint (optimal partitioning with a BIC-like penalty, the optimum PELT finds).
+- **Car-to-car proximity** (`carProximity.js`): idea of an exposure / contact network from M. Salathé et al. *A high-resolution human contact network for infectious disease transmission*. PNAS 107(51), 2010. Contact = crossing the line less than 1 s behind another car.
 
  ## Initial plan docs
 

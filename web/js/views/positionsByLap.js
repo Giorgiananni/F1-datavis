@@ -5,7 +5,7 @@ import { d3, Plot, NEUTRALISATION, latestOnly, cssColor, statusFill, statusLegen
 import { loadRace, loadDrivers, lapAtTime, isRetired } from "../data.js";
 import { setState } from "../state.js";
 
-export function createPositions(el) {
+export function createPositionsByLap(el) {
   return latestOnly(async (state, isCurrent) => {
     const [race, drivers] = await Promise.all([loadRace(state.year), loadDrivers(state.year)]);
     if (!isCurrent()) return;

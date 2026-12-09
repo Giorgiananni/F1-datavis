@@ -1,4 +1,4 @@
-// Pit stops (overview, selected year): pit lane time of every stop by lap.
+// Pit times (overview, selected year): pit lane time of every stop by lap.
 // The selected driver is highlighted, the rest of the field is grey.
 // Typical stops sit in a framed, zoomed box; outliers in their own box (full scale break).
 // Stops slower than Y_MAX sit above the scale as arrows; red-flag tyre changes are left out.
@@ -7,7 +7,7 @@
 import { d3, latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, validLap } from "../data.js";
 import { setState } from "../state.js";
-import { neutralisations } from "./positions.js";
+import { neutralisations } from "./positionsByLap.js";
 
 // y axis in seconds, split in zones: the typical stops of the race (inside the Tukey fences,
 // Q1 - 1.5 IQR .. Q3 + 1.5 IQR) get a framed, stretched box so close times are told apart; outliers
@@ -21,7 +21,7 @@ const SHORT = { "Safety car": "SC", VSC: "VSC", "Red flag": "RF" };
 const BAND_CLASS = { "Safety car": "pit-band-sc", VSC: "pit-band-vsc", "Red flag": "pit-band-rf" };
 const ORDER = { f: 0, sel: 1 }; // drawing order: highlighted dots on top
 
-export function createPitStops(el) {
+export function createPitTimes(el) {
   const options = { median: false }; // this view's switches, kept across redraws
   let lastState = null;
 

@@ -1,4 +1,4 @@
-// Dirty air (overview, selected year): who crossed the line less than 1 s behind whom, and what it cost.
+// Car-to-car proximity (overview, selected year): who crossed the line less than 1 s behind whom, and what it cost.
 // Contact = less than CLOSE s behind the car ahead at the line, green flag, no pit laps, lap 1 left out.
 // Cost = mean lap time in those laps minus the driver's own clean-air pace (more than CLEAN s from the car ahead)
 // in the same stint, at the same tyre age (straight line fitted on the clean laps).
@@ -11,7 +11,7 @@ const CLOSE = 1.0, CLEAN = 2.5;
 const green = (l) => !/[4567]/.test(l?.trackStatus || "");
 const usable = (l) => l && l.lapNumber > 1 && green(l) && !l.pitIn && !l.pitOut && l.lapTime;
 
-export function createDirtyAir(el) {
+export function createCarProximity(el) {
   let pinned = null, pinnedYear = null; // driver whose arcs stay highlighted after a click
 
   return latestOnly(async (state, isCurrent) => {
@@ -25,7 +25,7 @@ export function createDirtyAir(el) {
     if (pinnedYear !== state.year || !per[pinned]) pinned = null;
 
     const box = document.createElement("div");
-    box.className = "da-box";
+    box.className = "cp-box";
     const tip = Object.assign(document.createElement("div"), { className: "pit-tip", hidden: true });
     const showTip = (event, html) => {
       tip.innerHTML = html;
@@ -45,14 +45,14 @@ export function createDirtyAir(el) {
     const maxDose = d3.max(order, (id) => Math.max(per[id].follow, per[id].followed)) || 1;
     const xb = d3.scaleLinear([0, maxDose], [0, barW / 2 - 24]);
 
-    const svg = d3.create("svg").attr("class", "da-chart").attr("viewBox", `0 0 ${width} ${height}`)
+    const svg = d3.create("svg").attr("class", "cp-chart").attr("viewBox", `0 0 ${width} ${height}`)
       .attr("width", width).attr("height", height).attr("role", "img")
       .attr("aria-label", `Laps spent less than ${CLOSE} s behind another car in ${race.year}`);
 
-    text(svg, arcW - 4, 14, "followed whom", "da-label", "end");
-    text(svg, mid - 6, 14, "← in dirty air (laps)", "da-label", "end");
-    text(svg, mid + 6, 14, "car behind (laps) →", "da-label", "start");
-    text(svg, barX + barW + 12, 14, "cost vs clean air", "da-label", "start");
+    text(svg, arcW - 4, 14, "followed whom", "cp-label", "end");
+    text(svg, mid - 6, 14, "← in dirty air (laps)", "cp-label", "end");
+    text(svg, mid + 6, 14, "car behind (laps) →", "cp-label", "start");
+    text(svg, barX + barW + 12, 14, "cost vs clean air", "cp-label", "start");
 
     // two cars that swapped places have an arc each way: for the highlighted driver the "followed by" one is tighter
     const arcPath = (e, tight) => {
@@ -65,28 +65,28 @@ export function createDirtyAir(el) {
     const arcs = svg.append("g").selectAll("path").data(edges).join("path").attr("stroke-width", arcWidth);
     // invisible wider copies on top: thin arcs are easy to hover
     const hits = svg.append("g").selectAll("path").data(edges).join("path")
-      .attr("class", "da-arc-hit").attr("stroke-width", (e) => Math.max(10, arcWidth(e) + 6));
+      .attr("class", "cp-arc-hit").attr("stroke-width", (e) => Math.max(10, arcWidth(e) + 6));
 
     const rows = svg.append("g").selectAll("g").data(order).join("g")
-      .attr("class", (id) => `da-row${id === state.driver ? " sel" : ""}`)
+      .attr("class", (id) => `cp-row${id === state.driver ? " sel" : ""}`)
       .attr("transform", (id) => `translate(0,${yOf[id]})`);
-    rows.append("rect").attr("class", "da-row-bg").attr("x", arcW).attr("y", -rowH / 2).attr("width", width - arcW).attr("height", rowH);
+    rows.append("rect").attr("class", "cp-row-bg").attr("x", arcW).attr("y", -rowH / 2).attr("width", width - arcW).attr("height", rowH);
     rows.append("rect").attr("x", arcW + 4).attr("y", -6).attr("width", 3).attr("height", 12).attr("fill", (id) => info[id].TeamColor || "#999");
-    rows.append("text").attr("class", "da-name").attr("x", arcW + 12).attr("y", 4)
+    rows.append("text").attr("class", "cp-name").attr("x", arcW + 12).attr("y", 4)
       .text((id) => `${info[id].Position ? `P${info[id].Position}` : ""} ${abbr(id)}`);
-    rows.append("rect").attr("class", "da-follow").attr("x", (id) => mid - xb(per[id].follow)).attr("y", -6).attr("height", 12).attr("width", (id) => xb(per[id].follow));
-    rows.append("rect").attr("class", "da-followed").attr("x", mid).attr("y", -6).attr("height", 12).attr("width", (id) => xb(per[id].followed));
-    rows.append("text").attr("class", "da-label").attr("x", (id) => mid - xb(per[id].follow) - 4).attr("y", 4).attr("text-anchor", "end").text((id) => per[id].follow || "");
-    rows.append("text").attr("class", "da-label").attr("x", (id) => mid + xb(per[id].followed) + 4).attr("y", 4).text((id) => per[id].followed || "");
-    rows.append("text").attr("class", (id) => `da-cost${per[id].cost == null ? "" : per[id].cost > 0 ? " lost" : " gained"}`)
+    rows.append("rect").attr("class", "cp-follow").attr("x", (id) => mid - xb(per[id].follow)).attr("y", -6).attr("height", 12).attr("width", (id) => xb(per[id].follow));
+    rows.append("rect").attr("class", "cp-followed").attr("x", mid).attr("y", -6).attr("height", 12).attr("width", (id) => xb(per[id].followed));
+    rows.append("text").attr("class", "cp-label").attr("x", (id) => mid - xb(per[id].follow) - 4).attr("y", 4).attr("text-anchor", "end").text((id) => per[id].follow || "");
+    rows.append("text").attr("class", "cp-label").attr("x", (id) => mid + xb(per[id].followed) + 4).attr("y", 4).text((id) => per[id].followed || "");
+    rows.append("text").attr("class", (id) => `cp-cost${per[id].cost == null ? "" : per[id].cost > 0 ? " lost" : " gained"}`)
       .attr("x", barX + barW + 12).attr("y", 4)
       .text((id) => per[id].cost == null ? "–" : `${per[id].cost > 0 ? "+" : ""}${per[id].cost.toFixed(2)} s/lap`);
-    svg.append("line").attr("class", "da-axis").attr("x1", mid).attr("x2", mid).attr("y1", top - 4).attr("y2", height - 6);
+    svg.append("line").attr("class", "cp-axis").attr("x1", mid).attr("x2", mid).attr("y1", top - 4).attr("y2", height - 6);
 
     // id = driver to highlight (null = all arcs); hovered = arc under the pointer
     const show = (id, hovered = null) => {
       const role = (e) => (!id ? "" : e.from === id ? " out" : e.to === id ? " in" : " faded");
-      arcs.attr("class", (e) => `da-arc${hovered && !id ? (e === hovered ? " out" : " faded") : role(e)}${hovered ? (e === hovered ? " hl" : " dim") : ""}`)
+      arcs.attr("class", (e) => `cp-arc${hovered && !id ? (e === hovered ? " out" : " faded") : role(e)}${hovered ? (e === hovered ? " hl" : " dim") : ""}`)
         .attr("d", (e) => arcPath(e, id != null && e.to === id));
       hits.attr("d", (e) => arcPath(e, id != null && e.to === id))
         .style("pointer-events", (e) => (!id || e.from === id || e.to === id ? "stroke" : "none"));
@@ -201,10 +201,10 @@ function legend() {
   const div = document.createElement("div");
   div.className = "pits-legend";
   div.innerHTML = [
-    '<span><i class="da-key da-follow"></i>in dirty air</span>',
-    '<span><i class="da-key da-followed"></i>car behind</span>',
-    '<span><i class="da-key line out"></i>followed</span>',
-    '<span><i class="da-key line in"></i>followed by</span>',
+    '<span><i class="cp-key cp-follow"></i>in dirty air</span>',
+    '<span><i class="cp-key cp-followed"></i>car behind</span>',
+    '<span><i class="cp-key line out"></i>followed</span>',
+    '<span><i class="cp-key line in"></i>followed by</span>',
   ].join("");
   return div;
 }

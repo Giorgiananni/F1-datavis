@@ -1,7 +1,7 @@
-// Parallel coordinates (overview, selected year): one line per driver across strategy and result axes.
+// Factor correlation (parallel coordinates) (overview, selected year): one line per driver across strategy and result axes.
 // The selected driver's line is highlighted on top; the rest of the field is one muted colour in the back.
 // Click a line or a driver code at the Finish axis to make that driver the selected one.
-// Every colour comes from css/style.css through the .pc-* classes (highlight colour: --pc-highlight).
+// Every colour comes from css/style.css through the .fc-* classes (highlight colour: --fc-highlight).
 
 import { d3, latestOnly } from "../lib.js";
 import { loadRace, loadDrivers, loadOvertakes, validLap } from "../data.js";
@@ -24,7 +24,7 @@ const AXES = [
   { key: "finish", label: "Finish", down: true, fmt: (v) => `P${v}` },
 ];
 
-export function createParallel(el) {
+export function createFactorCorrelation(el) {
   return latestOnly(async (state, isCurrent) => {
     const [race, drivers, overtakes] = await Promise.all([loadRace(state.year), loadDrivers(state.year), loadOvertakes(state.year)]);
     if (!isCurrent()) return;
@@ -33,7 +33,7 @@ export function createParallel(el) {
     const select = (id) => setState({ driver: id, lap: validLap(drivers[id], state.lap) });
 
     const box = document.createElement("div");
-    box.className = "pc-box";
+    box.className = "fc-box";
     const tip = Object.assign(document.createElement("div"), { className: "pit-tip", hidden: true });
     box.append(chart({ width: el.clientWidth || 900, rows, selected: state.driver, tip, box, select }), tip);
     el.replaceChildren(header(rows, state.driver), box);
@@ -68,7 +68,7 @@ function header(rows, selected) {
   const div = document.createElement("div");
   div.className = "pit-head";
   const me = rows.find((r) => r.id === selected);
-  div.innerHTML = `<b class="pc-who">${me?.abbr ?? ""}</b> ${me?.team ?? ""}`;
+  div.innerHTML = `<b class="fc-who">${me?.abbr ?? ""}</b> ${me?.team ?? ""}`;
   return div;
 }
 
@@ -87,7 +87,7 @@ function chart({ width, rows, selected, tip, box, select }) {
     }
   }
 
-  const svg = d3.create("svg").attr("class", "pit-chart pc-chart").attr("viewBox", `0 0 ${width} ${height}`)
+  const svg = d3.create("svg").attr("class", "pit-chart fc-chart").attr("viewBox", `0 0 ${width} ${height}`)
     .attr("width", width).attr("height", height).attr("role", "img")
     .attr("aria-label", "Parallel coordinates: one line per driver across grid, strategy and result");
 
@@ -98,8 +98,8 @@ function chart({ width, rows, selected, tip, box, select }) {
   const lines = svg.append("g").attr("fill", "none");
   const field = rows.filter((r) => r.id !== selected);
   const me = rows.find((r) => r.id === selected);
-  const fieldPaths = lines.selectAll("path.pc-line").data(field).join("path").attr("class", "pc-line").attr("d", path);
-  const mePath = me ? lines.append("path").datum(me).attr("class", "pc-sel").attr("d", path) : null;
+  const fieldPaths = lines.selectAll("path.fc-line").data(field).join("path").attr("class", "fc-line").attr("d", path);
+  const mePath = me ? lines.append("path").datum(me).attr("class", "fc-sel").attr("d", path) : null;
 
   // hover + click: wide invisible copies of every line, easier to hit than the thin lines
   const showTip = (event, r) => {
@@ -112,7 +112,7 @@ function chart({ width, rows, selected, tip, box, select }) {
     tip.style.top = `${py + 14}px`;
   };
   const hover = svg.append("g").attr("fill", "none");
-  hover.selectAll("path").data(rows).join("path").attr("class", "pc-hit").attr("d", path)
+  hover.selectAll("path").data(rows).join("path").attr("class", "fc-hit").attr("d", path)
     .on("pointerenter pointermove", (event, r) => {
       showTip(event, r);
       if (r.id !== selected) fieldPaths.filter((f) => f.id === r.id).classed("pv", true).raise();
@@ -126,15 +126,15 @@ function chart({ width, rows, selected, tip, box, select }) {
     const g = svg.append("g").attr("transform", `translate(${x(a.key)},0)`);
     if (a.breaks) {
       drawBrokenAxis(g, y[a.key]);
-      g.append("text").attr("class", "pc-axis-title").attr("y", m.top - 18).attr("text-anchor", "middle").text(a.label);
+      g.append("text").attr("class", "fc-axis-title").attr("y", m.top - 18).attr("text-anchor", "middle").text(a.label);
       continue;
     }
     const axis = d3.axisLeft(y[a.key]).ticks(5).tickSize(TICK).tickFormat((v) => (a.down ? `P${v}` : d3.format("~g")(v)));
     if (a.int) axis.tickValues(y[a.key].ticks(5).filter(Number.isInteger));
     if (a.down) axis.tickValues([1, ...y[a.key].ticks(5).filter((v) => Number.isInteger(v) && v > 2)]); // always show P1
     g.call(axis);
-    g.attr("class", "pc-axis");
-    g.append("text").attr("class", "pc-axis-title").attr("y", m.top - 18).attr("text-anchor", "middle").text(a.label);
+    g.attr("class", "fc-axis");
+    g.append("text").attr("class", "fc-axis-title").attr("y", m.top - 18).attr("text-anchor", "middle").text(a.label);
   }
 
   // driver codes at the Finish axis: click (or Enter) = make that driver the selected one;
@@ -142,7 +142,7 @@ function chart({ width, rows, selected, tip, box, select }) {
   const fx = x("finish") + 8;
   const preview = (r, on) => { if (r.id !== selected) fieldPaths.filter((f) => f.id === r.id).classed("pv", on).raise(); mePath?.raise(); };
   svg.append("g").selectAll("text").data(rows).join("text")
-    .attr("class", (r) => (r.id === selected ? "pc-label sel" : "pc-label"))
+    .attr("class", (r) => (r.id === selected ? "fc-label sel" : "fc-label"))
     .attr("x", fx).attr("y", (r) => y.finish(r.finish) + 4).text((r) => r.abbr)
     .attr("tabindex", 0).attr("role", "button").attr("aria-label", (r) => `Select ${r.name}`)
     .on("pointerenter", (event, r) => { showTip(event, r); preview(r, true); })
@@ -250,7 +250,7 @@ function brokenScale(values, [bottom, top]) {
 }
 
 function drawBrokenAxis(g, scale) {
-  g.attr("class", "pc-axis pc-broken");
+  g.attr("class", "fc-axis fc-broken");
   const fmt = (v) => d3.format("~f")(+v.toFixed(2));
   const label = (v, yy, dy) => g.append("text").attr("class", "pit-halo").attr("x", -TICK - 3).attr("y", yy).attr("dy", dy)
     .attr("text-anchor", "end").text(fmt(v));
