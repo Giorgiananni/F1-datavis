@@ -72,7 +72,7 @@
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Combined best lap <button class="help-btn" type="button" popovertarget="help-combined-best-lap" aria-label="What this chart shows">i</button><span class="help-pop" id="help-combined-best-lap" popover>The lap cut into corner pieces. Each piece is coloured by the driver who was fastest there, measured over their five fastest green-flag laps. Put together, the pieces make a lap that no single driver drove. A faded piece means the owner was fastest in fewer than half of 400 re-samples, so the win is uncertain. The ghost race plays this lap against the selected driver's fastest lap.</span><small>hover a piece for its ranking · click it to see telemetry</small></h2>
+      <h2>Combined best lap <button class="help-btn" type="button" popovertarget="help-combined-best-lap" aria-label="What this chart shows">i</button><span class="help-pop" id="help-combined-best-lap" popover>The lap cut into corner pieces. Each piece is coloured by the driver who was fastest there, measured over their five fastest green-flag laps. Put together, the pieces make a lap that no single driver drove. A faded piece means the owner was fastest in fewer than half of 400 re-samples, so the win is uncertain. The ghost race plays this lap against the selected driver's fastest lap.</span><small>hover a piece for its ranking</small></h2>
       <div id="combined-best-lap"></div>
     </section>
 
@@ -102,11 +102,6 @@
     </section>
 
     <section class="card wide" data-page="compare">
-      <h2>Telemetry strip <button class="help-btn" type="button" popovertarget="help-telemetry-strip" aria-label="What this chart shows">i</button><span class="help-pop" id="help-telemetry-strip" popover>The fastest laps of two drivers against distance: speed, throttle, braking and the running gap (how far behind or ahead B is at each point of the lap). Corner numbers are on the axis. The map on the right shows where on the track the two cars passed each other during the race.</span><small>hover to read both </small></h2>
-      <div id="telemetry-strip"></div>
-    </section>
-
-    <section class="card wide" data-page="compare">
       <h2>Gaps &amp; tyres <button class="help-btn" type="button" popovertarget="help-gaps-tyres" aria-label="What this chart shows">i</button><span class="help-pop" id="help-gaps-tyres" popover>The gap of each driver to the reference driver (the first one chosen), lap by lap, with tyre stints, pit stops and race status underneath. Gaps range from tenths of a second to minutes, so each row is split into bands with their own scale (scale-stack bars). Drag across laps to zoom; the zoom also sets the laps used by the views below.</span><small>drag on the chart to zoom · double-click to reset</small></h2>
       <div id="gaps-tyres"></div>
     </section>
@@ -114,6 +109,11 @@
     <section class="card wide" data-page="compare">
       <h2>Unrolled lap <button class="help-btn" type="button" popovertarget="help-unrolled-lap" aria-label="What this chart shows">i</button><span class="help-pop" id="help-unrolled-lap" popover>The lap laid out as a straight line, one row per driver. Every 50 m is coloured by the time that driver gained or lost against the reference there, averaged over the laps chosen in Gaps &amp; tyres.</span><small>click a lap in Gaps &amp; tyres to see it alone</small></h2>
       <div id="unrolled-lap"></div>
+    </section>
+
+    <section class="card wide" data-page="compare">
+      <h2>Telemetry strip <button class="help-btn" type="button" popovertarget="help-telemetry-strip" aria-label="What this chart shows">i</button><span class="help-pop" id="help-telemetry-strip" popover>One lap of each of two drivers, against distance: the lap clicked in Gaps &amp; tyres; if none is clicked, each driver's fastest lap inside the zoom there; without a zoom, their fastest lap of the race. Rows: speed, throttle, braking and the running gap (how far behind or ahead B is at each point of the lap). Corner numbers are on the axis. The map on the right shows where on the track the two cars overtook each other during the race.</span><small>hover to read both </small></h2>
+      <div id="telemetry-strip"></div>
     </section>
 
     <section class="card wide" data-page="compare">

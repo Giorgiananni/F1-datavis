@@ -212,7 +212,7 @@ web/
                       click a driver = select them
       combinedBestLap.js  Combined best lap (D3, Overview page): track map cut into corner pieces coloured by their owner,
                       faded when the owner wins under half of the re-samples; team colours toned down, selected driver stronger,
-                      ghost race against their fastest lap; hover = ranking of the piece, click = its owner becomes B in the Telemetry strip
+                      ghost race against their fastest lap; hover = ranking of the piece
       positionsByLap.js  Positions by lap (Plot) from the grid (x = 0, pit lane starters at the back), SC / VSC / red flag bands, click = select driver and lap
       factorCorrelation.js  Factor correlation (D3, Overview page): parallel coordinates, one line per driver across Grid, First stint,
                       Pit stops, Avg pit lane (broken axis), Pit swaps net, Places gained, Finish; selected driver on top,
