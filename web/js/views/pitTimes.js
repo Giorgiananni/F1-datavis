@@ -1,5 +1,6 @@
 // Pit times (overview, selected year): pit lane time of every stop by lap.
-// The selected driver is highlighted, the rest of the field is grey.
+// The selected driver is highlighted, the rest of the field is grey; "Teammate" adds the other driver of the
+// same team as rings in the same colour (same pit crew, so their stops compare directly).
 // Typical stops sit in a framed, zoomed box; outliers in their own box (full scale break).
 // Stops slower than Y_MAX sit above the scale as arrows; red-flag tyre changes are left out.
 // Every colour comes from css/style.css through the .pit-* classes (highlight colour: --pit-highlight).
@@ -19,10 +20,10 @@ const OUT_PX_PER_S = 6.5, OUT_PAD = 6, ZONE_GAP = 16;             // outlier zon
 const OUT_STEPS = [2, 4, 5, 10], OUT_MAX_TICKS = 5;  // outlier tick step: smallest one giving <= 5 ticks
 const SHORT = { "Safety car": "SC", VSC: "VSC", "Red flag": "RF" };
 const BAND_CLASS = { "Safety car": "pit-band-sc", VSC: "pit-band-vsc", "Red flag": "pit-band-rf" };
-const ORDER = { f: 0, sel: 1 }; // drawing order: highlighted dots on top
+const ORDER = { f: 0, mate: 1, sel: 2 }; // drawing order: highlighted dots on top
 
 export function createPitTimes(el) {
-  const options = { median: false }; // this view's switches, kept across redraws
+  const options = { median: false, mate: false }; // this view's switches, kept across redraws
   let lastState = null;
 
   const update = latestOnly(async (state, isCurrent) => {
@@ -34,7 +35,8 @@ export function createPitTimes(el) {
     const stops = pitStops(drivers, info);
     const selected = state.driver;
     const team = info[selected]?.TeamName;
-    const role = (id) => (id === selected ? "sel" : "f");
+    const mate = race.results.find((r) => r.TeamName === team && r.DriverId !== selected)?.DriverId;
+    const role = (id) => (id === selected ? "sel" : options.mate && id === mate ? "mate" : "f");
 
     const leaderLaps = drivers[race.results[0].DriverId].laps;
     const bands = mergeBands(neutralisations(race.trackStatus, leaderLaps));
@@ -46,13 +48,17 @@ export function createPitTimes(el) {
     const svg = chart({ width: el.clientWidth || 900, race, stops, bands, role, options, tip, box, select });
     box.append(svg, tip);
 
-    const n = stops.filter((s) => s.id === selected).length;
+    const count = (id) => {
+      const n = stops.filter((s) => s.id === id).length;
+      return n ? `${n} timed stop${n === 1 ? "" : "s"}` : "no timed stops";
+    };
+    const mateAbbr = info[mate]?.Abbreviation ?? mate;
     const head = document.createElement("div");
     head.className = "pit-head";
     head.innerHTML = `<b class="pit-who">${info[selected]?.Abbreviation ?? selected}</b> ${team ?? ""}` +
-      ` · ${n} timed stop${n === 1 ? "" : "s"}`;
+      ` · ${count(selected)}` + (options.mate && mate ? ` · <b class="pit-who">${mateAbbr}</b> ${count(mate)}` : "");
 
-    el.replaceChildren(controls(options, () => update(lastState)), legend(options), head, box);
+    el.replaceChildren(controls(options, () => update(lastState)), legend(options, mate && mateAbbr), head, box);
   });
   return update;
 }
@@ -229,7 +235,7 @@ function chart({ width, race, stops, bands, role, options, tip, box, select }) {
     parent.append("path").attr("class", cls).attr("d", `M${cx} ${cy - 6} L${cx + size} ${cy + 4} L${cx - size} ${cy + 4} Z`);
 
 
-  // stops: field first, then the selected driver on top; the selected driver's dots are labelled with the time
+  // stops: field first, then the teammate, then the selected driver on top; both are labelled with the time
   const labelText = (s) => fmt(s.time);
   const labels = [];
   for (const s of [...stops].sort((a, b) => ORDER[role(a.id)] - ORDER[role(b.id)])) {
@@ -237,30 +243,31 @@ function chart({ width, race, stops, bands, role, options, tip, box, select }) {
     if (s.time > Y_MAX) {
       arrow(dots, cx, outRow, `pit-out ${r}`).attr("data-id", s.id);
       text(dots, cx + 8, outRow + 4, r === "f" ? fmt(s.time) : labelText(s, r),
-        `pit-halo ${r === "sel" ? "pit-sel-label" : "pit-axis-label"}`, "start");
+        `pit-halo ${r === "f" ? "pit-axis-label" : `pit-${r}-label`}`, "start");
       hit(cx, outRow, s);
       continue;
     }
     const cy = y(s.time);
     dots.append("circle").attr("class", `pit-${r}`).attr("data-id", s.id)
-      .attr("cx", cx).attr("cy", cy).attr("r", r === "sel" ? 6 : 3.6);
+      .attr("cx", cx).attr("cy", cy).attr("r", r === "sel" ? 6 : r === "mate" ? 5 : 3.6);
     if (r !== "f") labels.push({ cx, cy, s, r });
     hit(cx, cy, s);
   }
 
-  // labels: the selected driver's times, nudged up away from each other
+  // labels: selected driver's times on the right of the dot, the teammate's on the left (so a double stop on
+  // the same lap keeps both readable), nudged up away from other labels on the same side
   const placed = [];
   for (const l of labels.sort((a, b) => b.cy - a.cy)) {
+    const right = l.r === "mate" ? l.cx < m.left + 60 : l.cx < width - 110;
     let ly = l.cy + 4;
     for (let k = 0; k < 6; k++) {
-      const near = placed.find((p) => Math.abs(p.x - l.cx) < 90 && Math.abs(p.y - ly) < 12);
+      const near = placed.find((p) => p.right === right && Math.abs(p.x - l.cx) < 90 && Math.abs(p.y - ly) < 12);
       if (!near) break;
       ly = near.y - 12;
     }
-    placed.push({ x: l.cx, y: ly });
-    const right = l.cx < width - 110;
+    placed.push({ x: l.cx, y: ly, right });
     text(dots, l.cx + (right ? 10 : -10), ly, labelText(l.s, l.r),
-      "pit-halo pit-sel-label", right ? "start" : "end");
+      `pit-halo pit-${l.r}-label`, right ? "start" : "end");
   }
   // hit areas above every label so hovering always works
   dots.selectAll(".pit-hit").raise();
@@ -276,7 +283,7 @@ function text(parent, x, y, value, cls, anchor) {
 function controls(options, redraw) {
   const box = document.createElement("div");
   box.className = "gap-picker";
-  for (const [key, label] of [["median", "Field average"]]) {
+  for (const [key, label] of [["median", "Field average"], ["mate", "Teammate"]]) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = label;
@@ -288,12 +295,13 @@ function controls(options, redraw) {
   return box;
 }
 
-function legend(options) {
+function legend(options, mateAbbr) {
   const key = (svg, label) => `<span><svg width="14" height="14" viewBox="-7 -7 14 14">${svg}</svg>${label}</span>`;
   const div = document.createElement("div");
   div.className = "pits-legend";
   div.innerHTML = [
     key('<circle class="pit-sel" r="5.5"/>', "Selected driver"),
+    options.mate && mateAbbr ? key('<circle class="pit-mate" r="4.5"/>', `Teammate (${mateAbbr})`) : "",
     key('<circle class="pit-f" r="3.5"/>', "Rest of field"),
     options.median ? key('<line class="pit-median" x1="-7" x2="7"/>', "Field average") : "",
   ].join("");
