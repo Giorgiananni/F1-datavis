@@ -234,7 +234,7 @@ def build_pit_stops(laps):
             "pitInTime": pit_in,
             "pitOutTime": pit_out,
             "pitLaneTime": round(pit_out - pit_in, 3),
-            "redFlag": has_red_flag(l["trackStatus"]) or has_red_flag(nxt["trackStatus"]),
+            "redFlag": has_red_flag(l["trackStatus"]),
             "compoundBefore": l["compound"],
             "compoundAfter": nxt["compound"],
             "tyreAgeBefore": l["tyreLife"],

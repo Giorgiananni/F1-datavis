@@ -99,7 +99,7 @@ export function createGapsTyres(el, pickerEl) {
             ],
         });
 
-        const statusNames = STATUS_ORDER.filter((n) => lane.some((b) => b.name === n));
+        const statusNames = STATUS_ORDER.filter((n) => laneCells.some((c) => c.name === n));
         const statusLegend = statusKey(statusNames);
 
         const reasonText = (r) => r.reason === "REF_PIT" ? `${abbr[ids[0]]} pit stop`
@@ -131,8 +131,8 @@ export function createGapsTyres(el, pickerEl) {
         });
         // Scale-stack bar chart (Hlawatsch et al., EuroVis 2013): each driver row is split into bands, every band a
         // linear scale starting at 0; behind / slower grows up from the zero line, ahead / faster hangs below it,
-        // smaller scales nearest to zero. Variant of fig. 3c: a lap is drawn in every band it fits in, and a dashed
-        // line marks the bands it overflows.
+        // smaller scales nearest to zero. Variant of fig. 3c: a lap fills every band it overflows
+        // and is drawn to scale in the bands it fits in.
         // Layout as in the paper: every scale is its own row (all rows equally tall) and a driver gets only the
         // rows it needs: its positive scales above the zero line (largest on top), its negative ones below.
         // Each row is a facet with y in [0, 1]: above zero the bars grow up from 0, below zero they hang from 1.
@@ -157,13 +157,12 @@ export function createGapsTyres(el, pickerEl) {
             const inner = rowsOf[id].find((b) => b.sign === 1 && b.k === 0) ?? rowsOf[id].find((b) => b.sign === -1 && b.k === 0);
             return [id, inner];
         }));
-        const pieces = [], overflow = [];
+        const pieces = [];
         for (const r of bars) {
             const v = val(r), sign = v < 0 ? -1 : 1;
             stacks[r.id][sign].forEach((max, k) => {
                 const key = `${r.id}|${sign}|${k}`;
-                if (Math.abs(v) > max) { overflow.push({ ...r, key }); return; }
-                const h = Math.abs(v) / max;
+                const h = Math.min(1, Math.abs(v) / max);
                 pieces.push({ ...r, key, sign, y1: sign > 0 ? 0 : 1, y2: sign > 0 ? h : 1 - h });
             });
         }
@@ -176,7 +175,7 @@ export function createGapsTyres(el, pickerEl) {
             height: H,
             ...MARGIN,
             marginTop: 20,
-            x: { ...X, label: "Lap", labelAnchor: "left", ticks: d3.ticks(from, to + 1, 10).filter(Number.isInteger), tickFormat: "d" },
+            x: { ...X, label: "Lap", labelAnchor: "left", ticks: d3.ticks(from, to, 10).filter(Number.isInteger).map((t) => t + 0.5), tickFormat: (t) => t - 0.5 },
             y: { domain: [0, 1], axis: null },
             fy: { domain: keys, label: null, axis: "right", padding: 0,
                   tickFormat: (key) => { const b = bands.find((x) => x.key === key); return b && zeroRow[b.id] === b ? abbr[b.id] : ""; } },
@@ -193,10 +192,6 @@ export function createGapsTyres(el, pickerEl) {
                 // as in the paper (fig. 2): thin grid lines inside each row, every row delimited by bold lines
                 Plot.ruleY(allRows.flatMap((b) => [0.25, 0.5, 0.75].map((y) => ({ ...b, y }))),
                     { y: "y", fy: "key", stroke: cssColor("--line"), strokeWidth: 0.5 }),
-                Plot.ruleX(overflow, {
-                    x: (r) => r.lap + 0.5, y1: 0, y2: 1, fy: "key",
-                    stroke: "#555", strokeWidth: 1.2, strokeDasharray: "3,2",
-                }),
                 // behind / slower = solid tyre colour, ahead / faster = the same colour lighter
                 Plot.rect(pieces, {
                     x1: "lap", x2: (r) => r.lap + 1, y1: "y1", y2: "y2",
@@ -209,10 +204,11 @@ export function createGapsTyres(el, pickerEl) {
                 Plot.ruleY(Object.values(zeroRow), { y: (b) => (b.sign > 0 ? 0 : 1), fy: "key", stroke: "#000", strokeWidth: 2 }),
                 Plot.text(Object.values(zeroRow), { y: (b) => (b.sign > 0 ? 0 : 1), fy: "key", text: () => "0",
                     frameAnchor: "left", textAnchor: "end", dx: -6, fontSize: 10, fontWeight: 700 }),
-                Plot.text(allRows, {
-                    y: 0.5, fy: "key", text: (b) => (b.sign > 0 ? `0–${fmtSec(b.max)} s` : `−${fmtSec(b.max)}–0 s`),
+                // each band's full-scale value at its outer edge
+                ...[[1, 1, "top", "+"], [-1, 0, "bottom", "−"]].map(([sign, y, lineAnchor, prefix]) => Plot.text(allRows.filter((b) => b.sign === sign), {
+                    y, fy: "key", text: (b) => `${prefix}${fmtSec(b.max)} s`, lineAnchor,
                     frameAnchor: "left", textAnchor: "end", dx: -6, fontSize: 9.5, fill: cssColor("--muted"),
-                }),
+                })),
                 Plot.ruleX(perRow(ownStops), { x: "lap", fy: "key", stroke: "#000", strokeWidth: 2.5 }),
                 Plot.ruleX(allRows.flatMap((b) => refStops.map((lap) => ({ lap, key: b.key }))),
                     { x: "lap", fy: "key", stroke: "#000", strokeWidth: 2.5, strokeDasharray: "4,3" }),
@@ -287,9 +283,9 @@ export function createGapsTyres(el, pickerEl) {
         legends.className = "legends";
         legends.append(
             legendRow("Tyre", legend),
-            legendRow("Race status", statusLegend),
-            legendRow("Pit stop", pitKey(abbr[ids[0]])),
         );
+        if (statusNames.length) legends.append(legendRow("Race status", statusLegend));
+        if (ownStops.length || refStops.length) legends.append(legendRow("Pit stop", pitKey(abbr[ids[0]], ownStops.length > 0, refStops.length > 0)));
         pickerEl.replaceChildren(picker); // in the page header, visible while scrolling
         el.replaceChildren(toggle, legends, laneP, strip, caption, plot);
     });
@@ -482,11 +478,12 @@ function legendRow(title, node) {
 }
 
 // Key for the pit lines: solid = the driver's own stop, dashed = the reference's.
-function pitKey(refAbbr) {
+function pitKey(refAbbr, own, ref) {
     const box = document.createElement("div");
     box.className = "pit-key";
     const line = (width, dash) =>
         `<svg width="12" height="14"><line x1="6" x2="6" y1="0" y2="14" stroke="#000" stroke-width="${width}" stroke-dasharray="${dash}"/></svg>`;
-    box.innerHTML = `<span>${line(2.5, "none")} Own pit stop</span><span>${line(2.5, "4,3")} ${refAbbr} pit stop (reference)</span>`;
+    box.innerHTML = (own ? `<span>${line(2.5, "none")} Own pit stop</span>` : "")
+        + (ref ? `<span>${line(2.5, "4,3")} ${refAbbr} pit stop (reference)</span>` : "");
     return box;
 }

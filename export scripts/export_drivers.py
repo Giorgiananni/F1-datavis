@@ -87,7 +87,7 @@ def build_pit_stops(dlaps, race_start):
             continue
         pit_in = rel(l["PitInTime"], race_start)               
         pit_out = rel(nxt["PitOutTime"], race_start)           
-        red = has_red_flag(val(l["TrackStatus"])) or has_red_flag(val(nxt["TrackStatus"]))
+        red = has_red_flag(val(l["TrackStatus"]))
         stops.append({
             "stop": len(stops) + 1,
             "inLap": to_int(l["LapNumber"]),

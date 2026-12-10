@@ -35,6 +35,8 @@ const H = { tyre: 150 };
 const ARROW_ROW = 18; // extra space above the wind panel for the arrows
 const ARROW_EVERY = 4; // one wind arrow every 4 laps
 
+const FADE = 0.3; // opacity of the tyre bands outside the selected driver's, in the chart and in the legend
+
 const TYRE_NAMES = { SOFT: "Soft", MEDIUM: "Medium", HARD: "Hard", INTERMEDIATE: "Intermediate", WET: "Wet" };
 
 // Display options, kept while the page is open (toggle buttons above the legend).
@@ -188,7 +190,7 @@ function legends(d) {
   box.className = "legends";
   box.append(
     legendRow("Weather", weatherKey()),
-    legendRow("Tyre", tyreKey(d.used.map((c) => [TYRE_NAMES[c], tc[c]]))),
+    legendRow("Tyre", tyreKey(d.used.map((c) => [TYRE_NAMES[c], tc[c]]), d.highlight.length ? FADE : 1)),
   );
   if (options.average) addAverageKey(box);
   if (options.arrows) addWindKey(box);
@@ -197,11 +199,12 @@ function legends(d) {
 
 // Tyre key: one square per compound used in this race. Every key of this legend is a .wt-key row of
 // the same height, so the items of all sections sit on one line.
-function tyreKey(items) {
+// The squares take the same opacity as the bands in the chart.
+function tyreKey(items, opacity) {
   const key = document.createElement("div");
   key.className = "wt-key";
   key.innerHTML = items.map(([label, color]) =>
-    `<span><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="${color}" stroke="rgba(0,0,0,0.25)"/></svg> ${label}</span>`).join("");
+    `<span><svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="${color}" fill-opacity="${opacity}" stroke="rgba(0,0,0,0.25)"/></svg> ${label}</span>`).join("");
   return key;
 }
 
@@ -411,7 +414,7 @@ function tyrePlot(d, width, x, selectedLap) {
       Plot.areaY(d.tyreRows, Plot.stackY({
         x: "x", y: "share", fill: "compound", z: "compound", order: d.used, curve: "step-after",
         stroke: "#333", strokeWidth: 0.75, // same edge as the tyre strips of the gaps view
-        fillOpacity: h.length ? 0.3 : 1, strokeOpacity: h.length ? 0.3 : 1,
+        fillOpacity: h.length ? FADE : 1, strokeOpacity: h.length ? FADE : 1,
       })),
       // the selected driver's band at full colour (stroke in the fill colour hides seams between laps)
       Plot.rect(h, { x1: (r) => r.lap - 0.5, x2: (r) => r.lap + 0.5, y1: "y1", y2: "y2", fill: "compound", stroke: "compound", strokeWidth: 1 }),
