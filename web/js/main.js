@@ -54,7 +54,7 @@ const setMenu = (open) => {
 let menuItems = [];
 const cardTitle = (card) => {
   const h2 = card.querySelector("h2").cloneNode(true);
-  h2.querySelectorAll("small, span").forEach((n) => n.remove());
+  h2.querySelectorAll("small, span, button").forEach((n) => n.remove());
   return h2.textContent.trim();
 };
 // one line per row of the page: cards side by side share it, titles joined by a dash
@@ -218,6 +218,17 @@ async function start() {
   });
   setState({ page: wanted.page, year: first.year, driver: first.driver, lap: first.lap, drivers: first.drivers, range: first.range, pick: first.pick });
 }
+
+// "i" next to a card title: open its explanation right under the button, close it on scroll
+document.querySelectorAll(".help-pop").forEach((pop) => {
+  pop.addEventListener("beforetoggle", (e) => {
+    if (e.newState !== "open") return;
+    const b = document.querySelector(`[popovertarget="${pop.id}"]`).getBoundingClientRect();
+    pop.style.top = `${b.bottom + 6}px`;
+    pop.style.left = `${Math.max(8, Math.min(b.left, innerWidth - Math.min(420, innerWidth - 16) - 8))}px`;
+  });
+});
+window.addEventListener("scroll", () => document.querySelector(".help-pop:popover-open")?.hidePopover(), { passive: true });
 
 let resizeTimer;
 window.addEventListener("resize", () => {

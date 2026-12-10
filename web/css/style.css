@@ -93,7 +93,13 @@ body.menu-open footer { left: var(--menu-w); }
 #compare-drivers { flex-basis: 100%; }
 #compare-drivers .gap-picker { margin-bottom: 0; }
 h2 { font-size: 14px; margin: 0 0 8px; }
-h2 small { font-weight: normal; color: var(--muted); margin-left: 6px; }
+h2 small { display: block; font-weight: normal; color: var(--muted); margin-top: 2px; }
+.help-btn { width: 16px; height: 16px; padding: 0; margin-left: 2px; border: 1px solid var(--muted); border-radius: 50%;
+  background: var(--card); color: var(--muted); font: italic 700 11px/14px Georgia, serif; cursor: pointer; vertical-align: 1px; }
+.help-btn:hover { color: var(--text); border-color: var(--text); }
+.help-pop { box-sizing: border-box; max-width: min(420px, calc(100vw - 16px)); margin: 0; inset: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text); font-size: 13px; font-weight: normal; line-height: 1.5;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .15); }
 
 label { font-size: 14px; color: var(--muted); }
 select { font: inherit; margin-left: 4px; }
@@ -130,6 +136,8 @@ main {
 
 /* results table */
 #results-card h2 { display: flex; align-items: center; }
+#results-card h2 small { order: 1; flex-basis: 100%; }  /* hint on its own line, under the title and the order buttons */
+#results-card h2 { flex-wrap: wrap; column-gap: 6px; }
 #results-order { margin: 0 0 0 auto; }
 #results-order button { font-weight: normal; }
 table { border-collapse: collapse; width: 100%; font-size: 13px; }
