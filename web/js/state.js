@@ -8,10 +8,10 @@ export const PAGES = ["overview", "compare"];
 export const state = { page: "overview", year: null, driver: null, lap: null, drivers: [], range: null, pick: null };
 
 // New reference for the comparison group: drivers always contains the reference, at most MAX_DRIVERS.
+// A driver not in the group is added; if the group is full, the last driver leaves it.
 export function withRef(drivers, oldRef, newRef) {
   if (drivers.includes(newRef)) return drivers;
   if (drivers.length < MAX_DRIVERS)  return [...drivers, newRef];
-  if (drivers.includes(oldRef)) return drivers.map((id) => id === oldRef ? newRef : id);
   return [...drivers.slice(0,-1), newRef];
 }
 
@@ -20,6 +20,10 @@ export function onChange(fn) {
 }
 
 export function setState(patch) {
+  // a new driver chosen from any chart joins the comparison group too
+  if (patch.driver != null && !patch.drivers && state.drivers.length) {
+    patch = { ...patch, drivers: withRef(state.drivers, state.driver, patch.driver) };
+  }
   if (Object.keys(patch).every((k) => state[k] === patch[k])) return;
   Object.assign(state, patch);
   writeUrl();
