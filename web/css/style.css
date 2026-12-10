@@ -317,6 +317,9 @@ g[aria-label="tip"] text { font-size: 12px; }
 .pit-median-label { fill: var(--text); font-size: 10px; }
 .pit-f { fill: var(--muted); fill-opacity: 0.45; transition: fill-opacity 0.15s; }
 .pit-sel { fill: var(--pit-highlight); stroke: var(--card); stroke-width: 1.5; }
+.pit-mate { fill: var(--card); stroke: var(--pit-highlight); stroke-width: 2; }  /* teammate: ring, same colour */
+.pit-out.mate { fill: var(--card); stroke: var(--pit-highlight); stroke-width: 1.5; }
+.pit-mate-label { fill: var(--text); }
 .pit-out.f { fill: var(--muted); }
 .pit-out.sel { fill: var(--pit-highlight); }
 .pit-sel-label { fill: var(--text); font-weight: 600; }
