@@ -1,7 +1,5 @@
 import { d3, latestOnly, cssColor } from "../lib.js";
 import { loadTrack, loadRace, loadFranken } from "../data.js";
-import { setState, MAX_DRIVERS } from "../state.js";
-import { preferB } from "./telemetryStrip.js";
 
 export function createCombinedBestLap(el) {
   let raf = null;
@@ -88,8 +86,7 @@ export function createCombinedBestLap(el) {
       .attr("d", piecePath).attr("fill", "none").attr("stroke-width", (p) => (isMe(p) ? 15 : 12)).attr("stroke", (p) => edgeOf(p.owner));
     const pieces = svg.append("g").selectAll("path").data(P).join("path")
       .attr("d", piecePath).attr("fill", "none").attr("stroke-width", (p) => (isMe(p) ? 13 : 11))
-      .attr("stroke", (p) => color(p.owner))
-      .style("cursor", "pointer");
+      .attr("stroke", (p) => color(p.owner));
     svg.append("g").selectAll("line").data(P).join("line").each(function (p) {
       const q = at(p.from);
       d3.select(this).attr("x1", q.x - q.nx * 8).attr("y1", q.y - q.ny * 8).attr("x2", q.x + q.nx * 8).attr("y2", q.y + q.ny * 8);
@@ -137,16 +134,7 @@ export function createCombinedBestLap(el) {
         `<table>${shown.map((r) => `<tr${r.id === me ? ' class="me"' : ""}><td><i ${swatch(r.id)}></i>${abbr(r.id)}</td>` +
           `<td>${r.t.toFixed(3)}</td><td>${r.t === t0 ? "" : "+" + (r.t - t0).toFixed(3)}</td></tr>`).join("")}</table>`;
     };
-    pieces.on("pointerenter", (_, p) => focus(p, P.indexOf(p))).on("pointerleave", overview)
-      .on("click", (_, p) => {
-        const j = P.indexOf(p);
-        const rival = p.owner !== state.driver ? p.owner
-          : Object.entries(fr.drivers).filter(([id]) => id !== state.driver).sort((a, b) => a[1].piece[j] - b[1].piece[j])[0]?.[0];
-        if (!rival) return;
-        preferB(rival);
-        const rest = state.drivers.filter((id) => id !== state.driver && id !== rival).slice(0, MAX_DRIVERS - 2);
-        setState({ page: "compare", drivers: [state.driver, ...rest, rival] });
-      });
+    pieces.on("pointerenter", (_, p) => focus(p, P.indexOf(p))).on("pointerleave", overview);
     overview();
 
     // ---------- ghost race: Franken car against the selected driver's fastest lap ----------

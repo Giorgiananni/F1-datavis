@@ -1,6 +1,5 @@
 import { d3, Plot, latestOnly, cssColor } from "../lib.js";
-import { loadRace, loadDrivers, loadTrack, loadOvertakes } from "../data.js";
-import { carMarker } from "./unrolledLap.js";
+import { loadRace, loadDrivers, loadTrack, loadOvertakes, loadTelemetry } from "../data.js";
 
 const MARGIN = { marginLeft: 64, marginRight: 16, style: { fontSize: "12px", color: "var(--text)" } };
 const SIDE_W = 300; 
@@ -9,14 +8,9 @@ const OT_TYPES = [
   ["track", "Track", "overtakes on track under green flag"],
   ["pit", "Pits", "position changes within 2 s of a pit stop of either driver"],
   ["neutralized", "SC/VSC", "position changes under safety car, VSC or red flag"],
-  ["retirement", "DNF", "passing a car that had already stopped"],
+  ["retirement", "DNF", "overtaking a car that had already stopped"],
 ];
 
-// Another view (the Franken-lap) can ask for B; used once, on the next draw.
-let preferred = null;
-export function preferB(id) {
-  preferred = id;
-}
 
 export function createTelemetryStrip(el) {
   let pickedB = null; // kept while the year stays the same
@@ -32,17 +26,17 @@ export function createTelemetryStrip(el) {
     const byId = Object.fromEntries(race.results.map((r) => [r.DriverId, r]));
     const idA = state.driver;
     const others = race.results.map((r) => r.DriverId).filter((id) => id !== idA && state.drivers.includes(id));
-    if (preferred && others.includes(preferred)) pickedB = preferred;
-    preferred = null;
     if (!others.includes(pickedB)) pickedB = others[0] ?? null;
 
     const picker = bPicker(others, byId, pickedB, (id) => { pickedB = id; update(state); });
-    const a = fastestLap(drivers, byId, idA);
-    const b = pickedB && fastestLap(drivers, byId, pickedB);
+    const [a, b] = await Promise.all([chooseLap(state, drivers, byId, idA), pickedB && chooseLap(state, drivers, byId, pickedB)]);
+    if (!isCurrent()) return;
     if (!a || !b) {
       const who = !a ? byId[idA]?.Abbreviation : byId[pickedB]?.Abbreviation;
+      const where = state.pick != null ? `on lap ${state.pick}`
+        : state.range ? `in laps ${state.range[0]}–${state.range[1]}` : `in ${state.year}`;
       return el.replaceChildren(picker, note(pickedB
-        ? `No fastest-lap telemetry for ${who} in ${state.year}.`
+        ? `No timed lap with telemetry for ${who} ${where}.`
         : "Choose a second driver in Gaps & tyres to compare telemetry."));
     }
 
@@ -98,14 +92,14 @@ export function createTelemetryStrip(el) {
       ((o.overtaking === idA && o.overtaken === pickedB) || (o.overtaking === pickedB && o.overtaken === idA)))
       .map((o) => ({ ...o, d: o.place * lapLength, corner: nearestCorner(corners, o.place * lapLength, lapLength) }));
     const marks = events.map((o) => { const w = who.find((x) => x.id === o.overtaking); return { d: o.d, who: w.abbr, color: w.color, o }; });
-    const otRow = Plot.plot({ width, height: 46, ...MARGIN, marginTop: 6, marginBottom: 6, x,
-      y: { label: "Passes", domain: [a.abbr, b.abbr] },
+    const otRow = Plot.plot({ width, height: 70, ...MARGIN, marginTop: 6, marginBottom: 6, x,
+      y: { label: "Overtakes", domain: [a.abbr, b.abbr] },
       marks: [cornerRules,
         Plot.dot(marks, { x: "d", y: "who", r: 4.5, fill: "color", title: (m) => describe(m.o, byId) })] });
 
     const readout = Object.assign(document.createElement("div"), { className: "tele-readout" });
     const plots = [speed, throttle, brake, otRow, gapPlot];
-    const onMap = { show() {}, hide() {} }; // filled in by the map
+    const onMap = { show() {}, hide() {} }; // hook for the map; it draws no cursor of its own
     const cursor = linkCursor(plots, readout, onMap, (d) => {
       const at = (rows, key) => interpolate(rows, d, key);
       const g = interpolate(gap, d, "gap");
@@ -120,7 +114,9 @@ export function createTelemetryStrip(el) {
     head.innerHTML =
       `<span class="tele-key"><i style="border-color:${colorA}"></i><b>${a.abbr}</b> lap ${a.lap} · ${fmt(a.time)} · ${a.compound}</span>` +
       `<span class="tele-key"><i class="dashed" style="border-color:${colorB}"></i><b>${b.abbr}</b> lap ${b.lap} · ${fmt(b.time)} · ${b.compound}</span>` +
-      `<span class="tele-delta">${b.abbr} ${b.time >= a.time ? "+" : "−"}${Math.abs(b.time - a.time).toFixed(3)} s</span>`;
+      `<span class="tele-delta">${b.abbr} ${b.time >= a.time ? "+" : "−"}${Math.abs(b.time - a.time).toFixed(3)} s</span>` +
+      `<span class="tele-delta">${state.pick != null ? `lap ${state.pick}, picked in Gaps &amp; tyres`
+        : state.range ? `fastest laps in laps ${state.range[0]}–${state.range[1]} (Gaps &amp; tyres zoom)` : "fastest laps of the race"}</span>`;
 
     const strip = Object.assign(document.createElement("div"), { className: "tele-strip" });
     strip.append(readout, ...plots);
@@ -132,6 +128,23 @@ export function createTelemetryStrip(el) {
     el.replaceChildren(picker, head, body);
   });
   return update;
+}
+
+// Which lap to draw, following Gaps & tyres: the lap clicked there, else the driver's fastest lap inside its
+// zoom (from the per-lap telemetry file), else their fastest lap of the race.
+async function chooseLap(state, drivers, byId, id) {
+  if (state.pick == null && !state.range) return fastestLap(drivers, byId, id);
+  const [from, to] = state.pick != null ? [state.pick, state.pick] : state.range;
+  const tels = await loadTelemetry(state.year, id).catch(() => null);
+  const lap = (drivers[id]?.laps ?? [])
+    .filter((l) => l.lapNumber >= from && l.lapNumber <= to && l.lapTime && tels?.[l.lapNumber]?.Distance?.length)
+    .sort((p, q) => p.lapTime - q.lapTime)[0];
+  if (!lap) return null;
+  const tel = tels[lap.lapNumber];
+  return {
+    abbr: byId[id].Abbreviation, lap: lap.lapNumber, time: lap.lapTime,
+    compound: (lap.compound ?? "?").toLowerCase(), tel, length: tel.Distance[tel.Distance.length - 1],
+  };
 }
 
 function fastestLap(drivers, byId, id) {
@@ -200,7 +213,7 @@ function linkCursor(plots, readout, onMap, text) {
 }
 
 // Where A and B passed each other: dots on the track outline in the colour of who passed.
-// The car follows the strip cursor; hovering a dot moves the cursor to the same point of the lap.
+// Hovering a dot moves the strip cursor to the same point of the lap.
 function overtakesMap({ ot, track, who, events, types, lapLength, cursor, onMap, byId, width, redraw }) {
   const title = Object.assign(document.createElement("div"), { className: "tele-side-title", textContent: "Where they overtook" });
   if (!ot) return [title, note("No overtakes data for this year.")];
@@ -216,7 +229,7 @@ function overtakesMap({ ot, track, who, events, types, lapLength, cursor, onMap,
   const [A, B] = who;
   // empty unless a dot is hovered; a short note when there is nothing to show
   const summary = () => show(events.length ? []
-    : [[null, `${A.abbr} and ${B.abbr} never passed each other`]]);
+    : [[null, `${A.abbr} and ${B.abbr} never overtook each other`]]);
 
   const chips = Object.assign(document.createElement("div"), { className: "gap-picker tele-types" });
   for (const [k, name, about] of OT_TYPES) {
@@ -278,16 +291,17 @@ function overtakesMap({ ot, track, who, events, types, lapLength, cursor, onMap,
       .attr("fill", muted).text(c.Number + c.Letter);
   }
 
-  // one dot per pass, in the colour of who passed; dots in the same spot stack outwards
-  const used = new Map();
+  // one dot per overtake, on the track line, in the colour of who overtook; dots in the same spot are
+  // spread along the track (tangent = normal turned by 90°) so none hides another
+  const bins = d3.group(events, (o) => Math.round(o.place * 120));
   const dots = events.map((o) => {
-    const bin = Math.round(o.place * 120), n = used.get(bin) ?? 0;
-    used.set(bin, n + 1);
-    const p = at(o.place), off = 8 + n * 9;
-    return { o, w: who.find((w) => w.id === o.overtaking), x: p.x + p.nx * off, y: p.y + p.ny * off };
+    const same = bins.get(Math.round(o.place * 120)), n = same.indexOf(o);
+    const p = at(o.place), off = (n - (same.length - 1) / 2) * 9;
+    return { o, w: who.find((w) => w.id === o.overtaking), x: p.x + p.ny * off, y: p.y - p.nx * off };
   });
   svg.append("g").selectAll("circle").data(dots).join("circle")
-    .attr("cx", (m) => m.x).attr("cy", (m) => m.y).attr("r", 4.5).attr("fill", (m) => m.w.color).style("cursor", "pointer")
+    .attr("cx", (m) => m.x).attr("cy", (m) => m.y).attr("r", 4.5).attr("fill", (m) => m.w.color)
+    .attr("stroke", cssColor("--card")).attr("stroke-width", 1.5).style("cursor", "pointer")
     .on("pointerenter", function (_, m) {
       d3.select(this).attr("r", 6.5);
       cursor.show(m.o.d);
@@ -295,17 +309,9 @@ function overtakesMap({ ot, track, who, events, types, lapLength, cursor, onMap,
     })
     .on("pointerleave", function () { d3.select(this).attr("r", 4.5); cursor.hide(); summary(); });
 
-  // car of the reference (team colour, as in the unrolled lap) at the cursor's point of the lap
-  const car = carMarker(svg, A.team ?? A.color, 0.9);
-  onMap.show = (d) => {
-    const share = d / lapLength, p = at(share), p1 = at(share - 0.004), p2 = at(share + 0.004);
-    car.show(p.x, p.y, (Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180) / Math.PI);
-  };
-  onMap.hide = car.hide;
-
   const key = document.createElement("div");
   key.className = "tele-side-key";
-  key.innerHTML = who.map((w) => `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${w.color}"/></svg>${w.abbr} passed</span>`).join("");
+  key.innerHTML = who.map((w) => `<span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="${w.color}"/></svg>${w.abbr} overtook</span>`).join("");
 
   summary();
   return [title, chips, svg.node(), key, info];
@@ -320,12 +326,12 @@ function nearestCorner(corners, d, lapLength) {
   return best ? { label: best.label, before: d < best.d && dist < lapLength / 2, dist } : null;
 }
 
-// "NOR passed PIA · into turn 7" (near a corner) or "· 300 m before turn 2" (on a straight)
+// "NOR overtook PIA · into turn 7" (near a corner) or "· 300 m before turn 2" (on a straight)
 function describe(o, byId) {
   const n = (id) => byId[id]?.Abbreviation ?? id;
   const c = o.corner;
   const where = !c ? "" : c.dist < 60 ? ` · at turn ${c.label}` : ` · ${Math.round(c.dist / 10) * 10} m ${c.before ? "before" : "after"} turn ${c.label}`;
-  return `${n(o.overtaking)} passed ${n(o.overtaken)}${where}`;
+  return `${n(o.overtaking)} overtook ${n(o.overtaken)}${where}`;
 }
 
 function bPicker(ids, byId, current, onPick) {
