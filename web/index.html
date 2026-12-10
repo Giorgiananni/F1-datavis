@@ -56,68 +56,68 @@
 
   <main>
     <section class="card" id="track-card" data-page="overview">
-      <h2>Track &amp; weather <small id="track-note"></small></h2>
+      <h2>Track &amp; weather <button class="help-btn" type="button" popovertarget="help-track-weather" aria-label="What this chart shows">i</button><span class="help-pop" id="help-track-weather" popover>The track map with the selected driver's lap drawn on it, coloured by speed, and the weather during that lap above it. Change the lap with the slider or the arrows in the header.</span><small id="track-note"></small></h2>
       <div id="weather"></div>
       <div id="track"></div>
     </section>
 
     <section class="card" id="results-card" data-page="overview">
-      <h2>Results <small>click a driver to select them</small><span id="results-order" class="gap-picker"></span></h2>
+      <h2>Results <button class="help-btn" type="button" popovertarget="help-results" aria-label="What this chart shows">i</button><span class="help-pop" id="help-results" popover>The final classification of the race: position, team, grid position, status (finished, lapped or retired) and points.</span><small>click a driver to select them</small><span id="results-order" class="gap-picker"></span></h2>
       <div id="results"></div>
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Overtakes <small>click a driver to select them</small></h2>
+      <h2>Overtakes <button class="help-btn" type="button" popovertarget="help-overtakes" aria-label="What this chart shows">i</button><span class="help-pop" id="help-overtakes" popover>For each driver: how many times they passed another car (bars to the right) and were passed (bars to the left), on one scale from the centre. The thin inner bar is the difference. The buttons choose which passes count: on track, during pit stops, under safety car, or of a car that had already stopped.</span><small>click a driver to select them</small></h2>
       <div id="overtakes"></div>
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Combined best lap<small>hover a piece for its ranking · click it to see telemetry</small></h2>
+      <h2>Combined best lap <button class="help-btn" type="button" popovertarget="help-combined-best-lap" aria-label="What this chart shows">i</button><span class="help-pop" id="help-combined-best-lap" popover>The lap cut into corner pieces. Each piece is coloured by the driver who was fastest there, measured over their five fastest green-flag laps. Put together, the pieces make a lap that no single driver drove. A faded piece means the owner was fastest in fewer than half of 400 re-samples, so the win is uncertain. The ghost race plays this lap against the selected driver's fastest lap.</span><small>hover a piece for its ranking · click it to see telemetry</small></h2>
       <div id="combined-best-lap"></div>
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Positions by lap <small>click a lap to select it</small></h2>
+      <h2>Positions by lap <button class="help-btn" type="button" popovertarget="help-positions-by-lap" aria-label="What this chart shows">i</button><span class="help-pop" id="help-positions-by-lap" popover>The race position of every driver on every lap, starting from the grid. Shaded bands mark safety car, virtual safety car and red flag periods, which often explain sudden changes.</span><small>click a lap to select it</small></h2>
       <div id="positions-by-lap"></div>
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Factor correlation <small> hover a line to read every value · click to select that driver</small></h2>
+      <h2>Factor correlation <button class="help-btn" type="button" popovertarget="help-factor-correlation" aria-label="What this chart shows">i</button><span class="help-pop" id="help-factor-correlation" popover>Parallel coordinates: one line per driver across grid position, length of the first stint, pit stops, average pit lane time, places won or lost in the pits, places gained and finishing position. Lines running in parallel between two axes show factors that go together. The pit lane axis is broken, so one very slow stop does not squash all the others.</span><small> hover a line to read every value · click to select that driver</small></h2>
       <div id="factor-correlation"></div>
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Weather &amp; tyres <small>hover a lap to read every value · click a lap to select it</small></h2>
+      <h2>Weather &amp; tyres <button class="help-btn" type="button" popovertarget="help-weather-tyres" aria-label="What this chart shows">i</button><span class="help-pop" id="help-weather-tyres" popover>Air and track temperature, humidity, wind and the share of cars on each tyre compound, all on one lap axis. Rain is a light background column. The scales are the same every year, so you can compare races by switching the year.</span><small>hover a lap to read every value · click a lap to select it</small></h2>
       <div id="weather-tyres"></div>
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Pit times <small>hover a dot for details · click a dot to select that driver</small></h2>
+      <h2>Pit times <button class="help-btn" type="button" popovertarget="help-pit-times" aria-label="What this chart shows">i</button><span class="help-pop" id="help-pit-times" popover>Time in the pit lane for every stop, by lap. Typical stops sit in a zoomed box so close times can be told apart; unusually slow stops are drawn in their own boxes above it.</span><small>hover a dot for details · click a dot to select that driver</small></h2>
       <div id="pit-times"></div>
     </section>
 
     <section class="card wide" data-page="overview">
-      <h2>Car-to-car proximity <small>click a driver to pin their arcs · click an arc to compare the pair</small></h2>
+      <h2>Car-to-car proximity <button class="help-btn" type="button" popovertarget="help-car-to-car-proximity" aria-label="What this chart shows">i</button><span class="help-pop" id="help-car-to-car-proximity" popover>How long drivers spent less than one second behind another car, and what it cost them: lap time lost compared with their own pace in clean air, on the same tyres. Arcs connect who followed whom; a thicker arc means more laps.</span><small>click a driver to pin their arcs · click an arc to compare the pair</small></h2>
       <div id="car-proximity"></div>
     </section>
 
     <section class="card wide" data-page="compare">
-      <h2>Telemetry strip <small>hover to read both </small></h2>
+      <h2>Telemetry strip <button class="help-btn" type="button" popovertarget="help-telemetry-strip" aria-label="What this chart shows">i</button><span class="help-pop" id="help-telemetry-strip" popover>The fastest laps of two drivers against distance: speed, throttle, braking and the running gap (how far behind or ahead B is at each point of the lap). Corner numbers are on the axis. The map on the right shows where on the track the two cars passed each other during the race.</span><small>hover to read both </small></h2>
       <div id="telemetry-strip"></div>
     </section>
 
     <section class="card wide" data-page="compare">
-      <h2>Gaps &amp; tyres <small>drag on the chart to zoom · double-click to reset</small></h2>
+      <h2>Gaps &amp; tyres <button class="help-btn" type="button" popovertarget="help-gaps-tyres" aria-label="What this chart shows">i</button><span class="help-pop" id="help-gaps-tyres" popover>The gap of each driver to the reference driver (the first one chosen), lap by lap, with tyre stints, pit stops and race status underneath. Gaps range from tenths of a second to minutes, so each row is split into bands with their own scale (scale-stack bars). Drag across laps to zoom; the zoom also sets the laps used by the views below.</span><small>drag on the chart to zoom · double-click to reset</small></h2>
       <div id="gaps-tyres"></div>
     </section>
 
     <section class="card wide" data-page="compare">
-      <h2>Unrolled lap <small>click a lap in Gaps &amp; tyres to see it alone</small></h2>
+      <h2>Unrolled lap <button class="help-btn" type="button" popovertarget="help-unrolled-lap" aria-label="What this chart shows">i</button><span class="help-pop" id="help-unrolled-lap" popover>The lap laid out as a straight line, one row per driver. Every 50 m is coloured by the time that driver gained or lost against the reference there, averaged over the laps chosen in Gaps &amp; tyres.</span><small>click a lap in Gaps &amp; tyres to see it alone</small></h2>
       <div id="unrolled-lap"></div>
     </section>
 
     <section class="card wide" data-page="compare">
-      <h2>Stint trends<small> hover to read all drivers on the same lap · click a lap to pick it · zoom in Gaps &amp; tyres to choose the laps</small></h2>
+      <h2>Stint trends <button class="help-btn" type="button" popovertarget="help-stint-trends" aria-label="What this chart shows">i</button><span class="help-pop" id="help-stint-trends" popover>Lap times of the compared drivers, one panel per driver. Each stint is split into straight segments where the pace changed; a steepening dashed line can mean the tyres are wearing out (a tyre cliff).</span><small> hover to read all drivers on the same lap · click a lap to pick it · zoom in Gaps &amp; tyres to choose the laps</small></h2>
       <div id="stint-trends"></div>
     </section>
 

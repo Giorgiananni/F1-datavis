@@ -72,7 +72,7 @@ export function createOvertakes(el) {
     const select = (id) => setState({ driver: id, lap: validLap(drivers[id], state.lap) });
     box.append(chart({ width: el.clientWidth || 900, race, rows, selected: state.driver, info, name, showTip, tip, select }), tip);
 
-    el.replaceChildren(controls(options, redraw), caption(options, events.length), legend(), box);
+    el.replaceChildren(controls(options, redraw), caption(options), legend(), box);
   });
   return update;
 }
@@ -140,14 +140,12 @@ function tipHtml(r, info, name) {
     + `passed by most: ${top3(r.lost, "overtaking")}`;
 }
 
-// one line saying what is counted, so the numbers can't be read as "all position changes" by mistake
-function caption(options, total) {
+// a warning only when no kind of position change is switched on (the buttons already say what is counted)
+function caption(options) {
+  if (TYPES.some(([t]) => options.types.has(t))) return "";
   const p = document.createElement("p");
   p.className = "ot-note";
-  const counted = TYPES.filter(([t]) => options.types.has(t)).map(([, , what]) => what);
-  p.textContent = counted.length === 0
-    ? "Nothing selected: switch on at least one kind of position change."
-    : `Counting ${counted.join("; ")} · ${total} in total`;
+  p.textContent = "Nothing selected: switch on at least one kind of position change.";
   return p;
 }
 
