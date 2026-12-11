@@ -7,8 +7,10 @@ import fastf1
 from fastf1.core import Session, Laps, Lap, Telemetry, SessionResults, DriverResult
 from fastf1.events import EventSchedule, Event
 
-os.makedirs("cache", exist_ok=True)  # cache/ is not in git, create it on first run
-fastf1.Cache.enable_cache("cache")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")  # repo root, whatever the working folder
+CACHE_DIR = os.path.join(ROOT, "cache")  # same cache as the export pipeline, not in git
+os.makedirs(CACHE_DIR, exist_ok=True)
+fastf1.Cache.enable_cache(CACHE_DIR)
 
 YEAR = 2024 
 

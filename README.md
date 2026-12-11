@@ -1,7 +1,14 @@
 # Imola F1 Explorer
 
 Interactive visualization of the Formula 1 Emilia Romagna Grand Prix at Imola, 2020–2025
-(no race in 2023: it was cancelled). Data Visualization course project, Aarhus University.
+(no race in 2023: it was cancelled), for fans who know the sport and want to check what really decided a race.
+Thirteen linked views on two pages: an **Overview** of one race (the whole field) and a **Comparison** of two to
+four drivers, from the result down to the laps and corners where it was decided.
+
+Data Visualization course project, Aarhus University, 2026, by Francesco Soru, Giorgia Nanni,
+Gustav Magnus við Streym K Thomsen and Vladyslav Buzilov.
+
+**Video**: [demo on YouTube](https://www.youtube.com/watch?v=JWff_cgjrJI)
 
 Data comes from [FastF1](https://docs.fastf1.dev/) and the [OpenF1](https://openf1.org/) API, is exported once
 by Python scripts into JSON files, and is drawn in the browser with D3 and Observable Plot.
@@ -43,7 +50,8 @@ The first run downloads everything (a few minutes); FastF1 and OpenF1 answers ar
     export scripts/      Python: FastF1 / OpenF1 -> JSON (common.py = shared helpers)
     data/imola/          the exported JSON, used by the page
     web/                 the page (see "Web page")
-    debug files/         scripts used to explore the data, not part of the pipeline
+    exploration/         first weeks: scripts used to explore FastF1 and OpenF1 before the pipeline, and the
+                         first data dump (data.json); not needed to run the page or the export
     cache/               FastF1 / OpenF1 download cache, created automatically, not in git
     requirements.txt     Python packages (fastf1 3.8.3, pandas, numpy, requests, requests-cache)
 
@@ -90,7 +98,9 @@ type: `track` (on track), `pit` (within 2 s of a pit stop of either driver), `ne
 `retirement` (the overtaken car had already stopped).
 Method: every car is projected on a reference line (lap 10 of the first driver with clean X/Y); a new order counts
 only if it lasts at least 1 s and the lead reaches one car length (5.5 m). From lap 2 on it finds 100% of the
-OpenF1 `/overtakes` of 2024 (118/118) and 2025 (208/208).
+OpenF1 `/overtakes` of 2024 (118/118) and 2025 (208/208), plus 6–7 events per race that OpenF1 does not list
+(quick pass-and-repass swaps); lap 1 is not comparable, because OpenF1 starts from the first timing point.
+Over the five races: 1 510 changes of order, 824 of them on track under green flag.
 
 **YEARfranken.json**: `year, length, top, boot, greenLaps, pieces [{name, from, to, owner}], curveStep,
 drivers {ID: {abbr, laps, best {lap, time}, piece [s], se [s], wins [share], curve [s]}}, ideal, idealRange [5 %, 95 %], bestLap {driver, lap, time}`.
@@ -158,8 +168,8 @@ and the strongest status wins (red > SC > VSC > yellow > clear). Session status 
 (Inactive, Finalised and Ends are not in the messages). Checked against the real FastF1 status of 2020–2024:
 every SC, VSC and red flag within 1–2 s. Restarts after a red flag checked on OpenF1 Australia 2023.
 
-**Telemetry**: one file per driver (~1 MB, ~20 MB per year), so the page loads only the selected driver.
-Car sensor samples, ~4 per second (~300 per lap) for every year; X/Y = nearest position sample within 300 ms.
+**Telemetry**: one file per driver and race (~1 MB; 100 files, 112 MB in total), so the page loads only the selected driver.
+Car sensor samples, ~4 per second (~350 per lap, about 2.06 million in total) for every year; X/Y = nearest position sample within 300 ms.
 Laps are cut with `lapStart` / `lapEnd` from `YEARdrivers.json`. Checked: green-lap distance ~4860 m
 (`track.json` 4875 m), fastest-lap top speed equal to `drivers.json`. The `fastestLap.telemetry` in
 `drivers.json` has more samples (~620 per lap, FastF1 `get_telemetry`).
@@ -200,7 +210,9 @@ web/
   css/style.css
   js/
     main.js           fills the selectors, keeps the selection valid, redraws all views; menu button at the top left: a side panel listing the cards of the open page (built from their titles) that pushes the page right
-    state.js          shared selection {year, driver, drivers, lap}, kept in the URL (?year=2021&driver=hamilton&drivers=hamilton,norris&lap=22)
+    state.js          shared selection {page, year, driver, lap, drivers, range, pick}, kept in the URL
+                      (?page=compare&year=2024&driver=hamilton&lap=12&drivers=hamilton,norris&range=10,40&pick=23);
+                      drivers = the 2–4 compared drivers, range = laps zoomed in Gaps & tyres, pick = lap clicked there
     data.js           loads and caches the JSON files
     lib.js            D3 + Plot imports, track status colours, latestOnly helper
     views/            one file per card, named after the card title (Overview page first, then Comparison, in page order)
@@ -222,7 +234,7 @@ web/
                       hover = one tooltip with every value, click = select the lap; the selected driver's tyre on the selected lap is highlighted
       pitTimes.js     Pit times (D3, Overview page): pit lane time of every stop by lap, full scale break (typical stops in a framed,
                       zoomed box, outliers in their own boxes, stops over 60 s as arrows), SC / VSC / red flag bands;
-                      selected driver highlighted, click a dot = select that driver
+                      selected driver highlighted, a Teammate switch adds the other driver of the same team, click a dot = select that driver
       carProximity.js Car-to-car proximity (D3, Overview page): laps each driver spent less than 1 s behind another car and with one
                       less than 1 s behind, arcs = who followed whom, cost = lap time lost against their own clean-air pace;
                       hover a driver = their arcs, click = select them and pin their arcs (click again or on empty space to unpin), click an arc = the pair in Comparison
@@ -230,7 +242,7 @@ web/
                       against distance: speed, throttle, brake zones, running gap (time B - time A at the same point);
                       corner numbers on the x axis, one hover cursor through all rows; a Passes row and, on the right, a track map of where A and B passed each other over the whole race (dot in the colour of who passed), with a car that follows the cursor;
                       hovering a dot moves the strip cursor there; choice of kinds shown, counts and field average below
-      gapsTyres.js    Gaps & tyres (Plot): 2–6 drivers vs a reference, cumulative gap or lap time drawn as a scale-stack bar chart (Hlawatsch et al., EuroVis 2013: each driver row split into linear bands such as 0–2 s and 0–50 s, scales picked per driver; only red-flag laps left out), race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
+      gapsTyres.js    Gaps & tyres (Plot): 2–4 drivers vs a reference, cumulative gap or lap time drawn as a scale-stack bar chart (Hlawatsch et al., EuroVis 2013: each driver row split into linear bands such as 0–2 s and 0–50 s, scales picked per driver; only red-flag laps left out), race status lane, pit stops, brush to zoom, tooltip on every lap; its driver buttons sit in the page header (#compare-drivers) so they stay visible on the whole Comparison page
       unrolledLap.js  Unrolled lap (Plot, Comparison page): the lap laid out flat, one row per compared driver, each 50 m cell
                       coloured by the time gained or lost on the reference; default = average of the comparable laps in the
                       Gaps & tyres zoom, a lap clicked there = that lap alone
@@ -250,9 +262,5 @@ Papers whose methods are used in the views:
 - **Gaps & tyres** (`gapsTyres.js`): M. Hlawatsch, F. Sadlo, M. Burch, D. Weiskopf. *Scale-Stack Bar Charts*. Computer Graphics Forum 32(3), EuroVis 2013. doi:10.1111/cgf.12105. Scale-stack bars with negative values below zero; as in fig. 3c, a bar fills every band it overflows and is drawn to scale in the bands it fits. Scale ranges: own choice (highest mean bar height, up to 3 scales per sign) instead of the paper's greedy merge.
 - **Factor correlation** (`factorCorrelation.js`): R. Thorsøe, P. Locher, H. Rathish, H.-J. Schulz. *A Framework for Axis Breaks in Charts*. VMV 2024. doi:10.2312/vmv.20241198. Broken "Avg pit lane" axis: dynamic optimisation of the squared skew (φ = 0.9), data size scaling, nice bounds (w = 0.9).
 - **Pit times** (`pitTimes.js`): W. S. Cleveland. *Graphical Methods for Data Presentation: Full Scale Breaks, Dot Charts, and Multibased Logging*. The American Statistician 38(4), 1984, 270–280. doi:10.1080/00031305.1984.10483224. Full scale break: the typical stops (inside the Tukey fences) in their own framed panel, outliers in separate panels with a gap between them.
-- **Stint trends** (`stintTrends.js`): R. Killick, P. Fearnhead, I. A. Eckley. *Optimal Detection of Changepoints With a Linear Computational Cost*. Journal of the American Statistical Association 107(500), 2012. Changepoints inside each stint (optimal partitioning with a BIC-like penalty, the optimum PELT finds).
+- **Stint trends** (`stintTrends.js`): R. Killick, P. Fearnhead, I. A. Eckley. *Optimal Detection of Changepoints With a Linear Computational Cost*. Journal of the American Statistical Association 107(500), 2012, 1590–1598. doi:10.1080/01621459.2012.737745. Changepoints inside each stint (optimal partitioning with a BIC-like penalty, the optimum PELT finds).
 - **Car-to-car proximity** (`carProximity.js`): idea of an exposure / contact network from M. Salathé et al. *A high-resolution human contact network for infectious disease transmission*. PNAS 107(51), 2010. Contact = crossing the line less than 1 s behind another car.
-
- ## Initial plan docs
-
-[Google Doc](https://docs.google.com/document/d/1-coPe2yPsCshXQa4goQK2VJBtAFUExewNO0QOS5cv7M/edit?tab=t.0)

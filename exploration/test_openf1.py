@@ -1,4 +1,5 @@
 # trying to find out if the missing data in fastf1 can be found in openf1
+import os
 import time
 import requests
 import requests_cache
@@ -9,8 +10,10 @@ GP = "Imola"          # circuit_short_name
 DRIVER = "VER"        # name_acronym
 BASE = "https://api.openf1.org/v1"
 
-# persistent cache (creates openf1_cache.sqlite next to the script), never expires
-http = requests_cache.CachedSession("openf1_cache", backend="sqlite", expire_after=-1)
+# persistent cache in the repo's cache/ folder (not in git), never expires
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")  # repo root, whatever the working folder
+os.makedirs(os.path.join(ROOT, "cache"), exist_ok=True)
+http = requests_cache.CachedSession(os.path.join(ROOT, "cache", "openf1_explore"), backend="sqlite", expire_after=-1)
 
 MIN_INTERVAL = 2.2    # seconds between *uncached* requests -> stays under 30/min
 
