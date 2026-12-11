@@ -8,7 +8,7 @@ four drivers, from the result down to the laps and corners where it was decided.
 Data Visualization course project, Aarhus University, 2026, by Francesco Soru, Giorgia Nanni,
 Gustav Magnus við Streym K Thomsen and Vladyslav Buzilov.
 
-**Video**: [demo on YouTube](https://www.youtube.com/watch?v=JWff_cgjrJI)
+**Report**: [Imola_F1_Explorer_report.pdf](docs/Imola_F1_Explorer_report.pdf) · **Video**: [demo on YouTube](https://www.youtube.com/watch?v=JWff_cgjrJI)
 
 Data comes from [FastF1](https://docs.fastf1.dev/) and the [OpenF1](https://openf1.org/) API, is exported once
 by Python scripts into JSON files, and is drawn in the browser with D3 and Observable Plot.
@@ -50,6 +50,7 @@ The first run downloads everything (a few minutes); FastF1 and OpenF1 answers ar
     export scripts/      Python: FastF1 / OpenF1 -> JSON (common.py = shared helpers)
     data/imola/          the exported JSON, used by the page
     web/                 the page (see "Web page")
+    docs/                the project report (PDF)
     exploration/         first weeks: scripts used to explore FastF1 and OpenF1 before the pipeline, and the
                          first data dump (data.json); not needed to run the page or the export
     cache/               FastF1 / OpenF1 download cache, created automatically, not in git
